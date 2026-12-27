@@ -1,0 +1,19 @@
+{
+  "id": "08-live-2d",
+  "num": "08",
+  "title": {
+    "zh": "2D 活图重算与 11 单元沙盒",
+    "en": "Live-Recompute 2D & 11-Cell Sandbox"
+  },
+  "lead": {
+    "zh": "拖动任意模块实时重算 DAG 与最长路径，体验传递边裁剪、反例直达与 11 单元顺序压缩沙盒。",
+    "en": "Drag cells to live-recompute the constraint DAG, inspect transitive pruning, and experiment with an 11-cell sandbox."
+  },
+  "facts": [
+    { "k": { "zh": "对象", "en": "Instance" }, "v": { "zh": "可拖动活图 · 11 单元沙盒", "en": "Live DAG · 11-cell sandbox" } },
+    { "k": { "zh": "内容", "en": "Contains" }, "v": { "zh": "互动讲解 · 6m 视频 · CPython", "en": "Interactive · 6m video · CPython" } },
+    { "k": { "zh": "作者", "en": "Source" }, "v": { "zh": "FanqinZeng", "en": "FanqinZeng" } }
+  ],
+  "kind": "iframe-stage",
+  "stageEmbed": "lessons/08-live-2d/index.html?embed=1"
+}

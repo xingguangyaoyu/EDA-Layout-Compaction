@@ -1,0 +1,26 @@
+{
+  "id": "shear-lab",
+  "name": "channel_relief_4cell",
+  "chip": { "x0": 0, "y0": 0, "x1": 22, "y1": 10 },
+  "min_gap": 1,
+  "objects": [
+    { "id": "P", "x0": 1, "y0": 1, "x1": 5, "y1": 4, "kind": "cell" },
+    { "id": "Q", "x0": 6, "y0": 1, "x1": 10, "y1": 3, "kind": "cell" },
+    { "id": "R", "x0": 7, "y0": 4, "x1": 11, "y1": 6, "kind": "cell" },
+    { "id": "U", "x0": 14, "y0": 3, "x1": 19, "y1": 6, "kind": "cell" },
+    { "id": "M", "x0": 2, "y0": 8, "x1": 9, "y1": 8, "kind": "wire", "layer": "M1" }
+  ],
+  "goal": {
+    "descriptionZh": "选中合适 X 窗口与纵向偏移 Δy，使 R 相对 Q 的纵向间距至少达到 2，同时不移动 P 与 U，且不让导线 M 撞上顶轨 y ≥ 9（也不允许所有单元越界或非法重叠）。",
+    "descriptionEn": "Pick an X band and delta_y so vertical gap between R and Q is at least 2, without moving P or U, keeping wire M below the top rail y = 9, and keeping all cells legal and inside the chip.",
+    "targetPair": ["Q", "R"],
+    "minTargetGap": 2,
+    "keepFixed": ["P", "U"],
+    "wireMaxY": 8
+  },
+  "traps": [
+    { "name": "drag_wire_m", "x_lo": 6, "x_hi": 12, "delta_y": 1 },
+    { "name": "move_p_too", "x_lo": 3, "x_hi": 12, "delta_y": 1 },
+    { "name": "shift_down_collide", "x_lo": 9, "x_hi": 12, "delta_y": -1 }
+  ]
+}

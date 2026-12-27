@@ -1,0 +1,412 @@
+{
+ "id": "story",
+ "kind": "music",
+ "music": "wenever",
+ "title": {
+  "zh": "科普 · 把布局推紧",
+  "en": "Popular science · Squeezing a layout"
+ },
+ "chapters": {
+  "00": {
+   "zh": "空白",
+   "en": "Whitespace"
+  },
+  "01": {
+   "zh": "一 · 规则",
+   "en": "I · The rule"
+  },
+  "02": {
+   "zh": "二 · 推一推",
+   "en": "II · Push"
+  },
+  "03": {
+   "zh": "三 · 量一量",
+   "en": "III · Measure"
+  },
+  "04": {
+   "zh": "四 · 小心",
+   "en": "IV · Careful"
+  },
+  "05": {
+   "zh": "五 · 小结",
+   "en": "V · Summary"
+  }
+ },
+ "cues": [
+  {
+   "id": "s01",
+   "scene": "city_story",
+   "chapter": "00",
+   "layout": "wide",
+   "title": {
+    "zh": "留白的布局",
+    "en": "A layout with gaps"
+   },
+   "lines": [
+    {
+     "zh": "芯片上的每一块面积都要花钱。",
+     "en": "Every bit of chip area costs money.",
+     "hold": 3.5
+    },
+    {
+     "zh": "可布局里常常留着空白。",
+     "en": "Yet layouts often leave empty space.",
+     "hold": 3.5
+    }
+   ],
+   "at": 0
+  },
+  {
+   "id": "s02",
+   "scene": "squeeze_story",
+   "chapter": "00",
+   "layout": "wide",
+   "title": {
+    "zh": "能推紧吗？",
+    "en": "Can we squeeze it?"
+   },
+   "lines": [
+    {
+     "zh": "能不能把单元推紧，又不让它们相碰？",
+     "en": "Can we push the cells together without letting them touch?",
+     "hold": 4.5
+    }
+   ],
+   "at": 10.75
+  },
+  {
+   "id": "s03",
+   "scene": "rule_story",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "一条规则",
+    "en": "One rule"
+   },
+   "lines": [
+    {
+     "zh": "规则：任意两个单元，至少在一个方向上隔开 gap。",
+     "en": "The rule: any two cells are at least gap apart in one direction.",
+     "hold": 4
+    },
+    {
+     "zh": "恰好等于 gap，也算合法。",
+     "en": "Exactly gap apart still counts as legal.",
+     "hold": 3
+    },
+    {
+     "zh": "两个方向都太近：违规。",
+     "en": "Too close in both directions: a violation.",
+     "hold": 3.5
+    }
+   ],
+   "at": 17.41
+  },
+  {
+   "id": "s04",
+   "scene": "title_story",
+   "chapter": "01",
+   "layout": "title",
+   "title": {
+    "zh": "二维压缩",
+    "en": "2-D compaction"
+   },
+   "lines": [
+    {
+     "zh": "",
+     "en": "",
+     "hold": 6
+    }
+   ],
+   "at": 32.03
+  },
+  {
+   "id": "s05",
+   "scene": "x_story",
+   "chapter": "02",
+   "layout": "wide",
+   "title": {
+    "zh": "先沿 X",
+    "en": "First along X"
+   },
+   "lines": [
+    {
+     "zh": "先沿 X：每个单元往左推，",
+     "en": "First along X: push every cell to the left,",
+     "hold": 3
+    },
+    {
+     "zh": "直到碰到左边挡着它的单元。",
+     "en": "until it meets the cell that blocks it.",
+     "hold": 3.5
+    }
+   ],
+   "at": 40.6
+  },
+  {
+   "id": "s06",
+   "scene": "edge_story",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "一条约束",
+    "en": "One constraint"
+   },
+   "lines": [
+    {
+     "zh": "x_Q ≥ x_P + 宽 + gap = 0 + 2 + 1 = 3",
+     "en": "x_Q ≥ x_P + width + gap = 0 + 2 + 1 = 3",
+     "hold": 3.5
+    }
+   ],
+   "at": 49.06
+  },
+  {
+   "id": "s07",
+   "scene": "longest_story",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "取最大值",
+    "en": "Take the maximum"
+   },
+   "lines": [
+    {
+     "zh": "每条约束是一个下界，",
+     "en": "Each constraint is a lower bound;",
+     "hold": 2.8
+    },
+    {
+     "zh": "满足全部：取最大。",
+     "en": "to meet them all, take the largest:",
+     "hold": 2.8
+    },
+    {
+     "zh": "这就是最长路径。",
+     "en": "a longest path.",
+     "hold": 2.6
+    }
+   ],
+   "at": 53.3
+  },
+  {
+   "id": "s08",
+   "scene": "y_story",
+   "chapter": "02",
+   "layout": "wide",
+   "title": {
+    "zh": "再沿 Y",
+    "en": "Then along Y"
+   },
+   "lines": [
+    {
+     "zh": "再沿 Y：谁挡谁？",
+     "en": "Then Y: who blocks whom?",
+     "hold": 2.2
+    },
+    {
+     "zh": "往下推。",
+     "en": "Push down.",
+     "hold": 1.8
+    }
+   ],
+   "at": 63.15
+  },
+  {
+   "id": "s09",
+   "scene": "result_story",
+   "chapter": "03",
+   "layout": "wide",
+   "title": {
+    "zh": "量一量",
+    "en": "Measure"
+   },
+   "lines": [
+    {
+     "zh": "包围盒：17 × 7 → 14 × 5。",
+     "en": "Bounding box: 17 × 7 → 14 × 5.",
+     "hold": 3
+    },
+    {
+     "zh": "面积 119 → 70，单元总面积始终是 40。",
+     "en": "Area 119 → 70; the cells' own area stays 40.",
+     "hold": 4
+    },
+    {
+     "zh": "单元一个没少，尺寸一个没变。",
+     "en": "No cell lost, no size changed.",
+     "hold": 3
+    }
+   ],
+   "at": 68.2
+  },
+  {
+   "id": "s10",
+   "scene": "order_story",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "顺序有关",
+    "en": "Order matters"
+   },
+   "lines": [
+    {
+     "zh": "先 X 后 Y：5 × 5 = 25。",
+     "en": "X then Y: 5 × 5 = 25.",
+     "hold": 3
+    },
+    {
+     "zh": "先 Y 后 X：8 × 2 = 16。",
+     "en": "Y then X: 8 × 2 = 16.",
+     "hold": 3
+    },
+    {
+     "zh": "更窄的那个，面积反而更大。",
+     "en": "The narrower one has the larger area.",
+     "hold": 4
+    }
+   ],
+   "at": 80.16
+  },
+  {
+   "id": "s11",
+   "scene": "missed_story",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "漏一条边",
+    "en": "One edge missing"
+   },
+   "lines": [
+    {
+     "zh": "少一条约束，",
+     "en": "Drop one constraint,",
+     "hold": 2.2
+    },
+    {
+     "zh": "C 就压到了 A 上。",
+     "en": "and C lands on A.",
+     "hold": 2.2
+    }
+   ],
+   "at": 97.19
+  },
+  {
+   "id": "s12",
+   "scene": "wire_story",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "真实芯片更复杂",
+    "en": "Real chips are harder"
+   },
+   "lines": [
+    {
+     "zh": "导线、引脚、成百条设计规则……",
+     "en": "Wires, pins, hundreds of design rules…",
+     "hold": 4
+    },
+    {
+     "zh": "这里的导线 W 只是背景，不跟着动。",
+     "en": "Here the wire W is only context; it does not move.",
+     "hold": 4
+    },
+    {
+     "zh": "真实的压缩要考虑得多得多。",
+     "en": "Real compaction has to handle much more.",
+     "hold": 4
+    }
+   ],
+   "at": 102.5
+  },
+  {
+   "id": "s13",
+   "scene": "limits_story",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "没有万能顺序",
+    "en": "No universal order"
+   },
+   "lines": [
+    {
+     "zh": "这一次先 X 更好：42 对 60。",
+     "en": "This time X first wins: 42 against 60.",
+     "hold": 4
+    },
+    {
+     "zh": "两遍推挤不保证面积最小。",
+     "en": "Two passes do not guarantee the smallest area.",
+     "hold": 4
+    }
+   ],
+   "at": 119.27
+  },
+  {
+   "id": "s14",
+   "scene": "chip_story",
+   "chapter": "05",
+   "layout": "wide",
+   "title": {
+    "zh": "两遍一维",
+    "en": "Two 1-D passes"
+   },
+   "lines": [
+    {
+     "zh": "建约束：挡着的每一对都要一条边，",
+     "en": "Build constraints: one edge for every blocking pair,",
+     "hold": 3.5
+    },
+    {
+     "zh": "按拓扑序求最长路径，",
+     "en": "solve longest paths in topological order,",
+     "hold": 3.5
+    },
+    {
+     "zh": "沿一个轴移动，尺寸不变，",
+     "en": "move along one axis, sizes unchanged,",
+     "hold": 3
+    },
+    {
+     "zh": "重建约束，再沿另一个轴，",
+     "en": "rebuild, then the other axis,",
+     "hold": 3.5
+    },
+    {
+     "zh": "每一步都检查合法，",
+     "en": "check legality after every step,",
+     "hold": 3.5
+    },
+    {
+     "zh": "二维压缩：两遍一维。",
+     "en": "2-D compaction: two 1-D passes.",
+     "hold": 4
+    }
+   ],
+   "at": 134.16
+  },
+  {
+   "id": "s15",
+   "scene": "end_story",
+   "chapter": "05",
+   "layout": "title",
+   "title": {
+    "zh": "去实验台",
+    "en": "To the lab"
+   },
+   "lines": [
+    {
+     "zh": "去实验台，自己推一推。",
+     "en": "Go to the lab and push the cells yourself.",
+     "hold": 3.5
+    },
+    {
+     "zh": "音乐：We Never (Remix)（若如初见）· Hi Noise / 秋成",
+     "en": "Music: We Never (Remix) · Hi Noise / Qiucheng",
+     "hold": 4
+    }
+   ],
+   "at": 170.6
+  }
+ ]
+}

@@ -1,0 +1,602 @@
+{
+  "id": "01-leaf-spacing",
+  "num": "01",
+  "title": {
+    "zh": "叶单元、包围盒与间距规则",
+    "en": "Leaf Cells, Bounding Boxes & Spacing Rules"
+  },
+  "lead": {
+    "zh": "看懂标准单元、导线 W 与包围盒计算，学会检查并修复最小间距违例。",
+    "en": "Read cell/wire coordinates, compute bounding boxes, and check or repair minimum spacing violations."
+  },
+  "facts": [
+    {
+      "k": {
+        "zh": "对象",
+        "en": "Instance"
+      },
+      "v": {
+        "zh": "3 单元 A/B/C + 导线 W",
+        "en": "3 cells A/B/C + wire W"
+      }
+    },
+    {
+      "k": {
+        "zh": "内容",
+        "en": "Contains"
+      },
+      "v": {
+        "zh": "视频 4:12 · 2.5D 实验 · Python",
+        "en": "4:12 film · 2.5D Lab · Python"
+      }
+    },
+    {
+      "k": {
+        "zh": "作者",
+        "en": "Source"
+      },
+      "v": {
+        "zh": "muranfei",
+        "en": "muranfei"
+      }
+    }
+  ],
+  "kind": "video",
+  "video": "lessons/01-leaf-spacing/lesson.mp4?v=2",
+  "duration": 252.0,
+  "burnedCaptions": true,
+  "chapters": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "title": {
+        "en": "What is compaction?",
+        "zh": "什么是版图压缩？"
+      }
+    },
+    {
+      "id": 2,
+      "start": 40,
+      "title": {
+        "en": "Leaf cells",
+        "zh": "叶单元"
+      }
+    },
+    {
+      "id": 3,
+      "start": 57.51,
+      "title": {
+        "en": "Two corners",
+        "zh": "对角坐标"
+      }
+    },
+    {
+      "id": 4,
+      "start": 81.44,
+      "title": {
+        "en": "Wire model",
+        "zh": "导线模型"
+      }
+    },
+    {
+      "id": 5,
+      "start": 90.0,
+      "title": {
+        "en": "Four limits",
+        "zh": "四个边界"
+      }
+    },
+    {
+      "id": 6,
+      "start": 112.36,
+      "title": {
+        "en": "Whitespace",
+        "zh": "空白面积"
+      }
+    },
+    {
+      "id": 7,
+      "start": 125.61,
+      "title": {
+        "en": "Raise the wire",
+        "zh": "上移导线"
+      }
+    },
+    {
+      "id": 8,
+      "start": 135.06,
+      "title": {
+        "en": "Follow W",
+        "zh": "沿导线飞行"
+      }
+    },
+    {
+      "id": 9,
+      "start": 143.58,
+      "title": {
+        "en": "Gap rule",
+        "zh": "最小间距"
+      }
+    },
+    {
+      "id": 10,
+      "start": 154.31,
+      "title": {
+        "en": "Project onto Y",
+        "zh": "投影到 Y 轴"
+      }
+    },
+    {
+      "id": 11,
+      "start": 165.1,
+      "title": {
+        "en": "Read the gap",
+        "zh": "测量间距"
+      }
+    },
+    {
+      "id": 12,
+      "start": 178.62,
+      "title": {
+        "en": "Touch and overlap",
+        "zh": "接触与重叠"
+      }
+    },
+    {
+      "id": 13,
+      "start": 197.35,
+      "title": {
+        "en": "Vertical test",
+        "zh": "纵向检查"
+      }
+    },
+    {
+      "id": 14,
+      "start": 210.32,
+      "title": {
+        "en": "Diagonal pair",
+        "zh": "对角分离"
+      }
+    },
+    {
+      "id": 15,
+      "start": 224.46,
+      "title": {
+        "en": "Compact the row",
+        "zh": "压缩布局"
+      }
+    },
+    {
+      "id": 16,
+      "start": 236.53,
+      "title": {
+        "en": "Verify all pairs",
+        "zh": "检查全部单元对"
+      }
+    }
+  ],
+  "transcript": [
+    {
+      "start": 41.25,
+      "end": 43.92,
+      "en": "How much of this chip do we really need?",
+      "zh": "这块芯片上，我们到底需要多大的空间？"
+    },
+    {
+      "start": 44.41,
+      "end": 47.67,
+      "en": "Let's fly down to a single row of leaf cells.",
+      "zh": "把镜头拉近，观察一排叶单元。"
+    },
+    {
+      "start": 48.16,
+      "end": 52.28,
+      "en": "At this scale, we treat each cell as a fixed rectangle.",
+      "zh": "在这个尺度上，每个单元都视作固定的矩形。"
+    },
+    {
+      "start": 52.77,
+      "end": 56.71,
+      "en": "Three cells. One wire. Four objects in all.",
+      "zh": "三个单元，一根导线，共四个对象。"
+    },
+    {
+      "start": 57.51,
+      "end": 60.11,
+      "en": "Watch cell A rise out of the layout.",
+      "zh": "观察单元 A 从版图中升起。"
+    },
+    {
+      "start": 60.6,
+      "end": 63.7,
+      "en": "Its lower left corner is at zero, two.",
+      "zh": "它的左下角坐标是 (0, 2)。"
+    },
+    {
+      "start": 64.19,
+      "end": 67.05,
+      "en": "Its opposite corner is at four, five.",
+      "zh": "右上角坐标是 (4, 5)。"
+    },
+    {
+      "start": 67.54,
+      "end": 72.0,
+      "en": "Four units wide, three high. That's twelve square units.",
+      "zh": "宽 4，高 3，面积为 12 平方单位。"
+    },
+    {
+      "start": 72.76,
+      "end": 76.79,
+      "en": "Cell B has the same size. Cell C is taller.",
+      "zh": "B 和 A 一样大，C 更高。"
+    },
+    {
+      "start": 77.28,
+      "end": 80.95,
+      "en": "Together, the cells cover forty-four square units.",
+      "zh": "三个单元的总面积是 44 平方单位。"
+    },
+    {
+      "start": 81.44,
+      "end": 84.78,
+      "en": "The wire at row seven has zero geometric height.",
+      "zh": "第 7 行的导线，几何高度为零。"
+    },
+    {
+      "start": 85.27,
+      "end": 89.2,
+      "en": "For area estimates, the solver counts it as one row.",
+      "zh": "计算面积估值时，参考程序将它按一行计。"
+    },
+    {
+      "start": 90.0,
+      "end": 93.58,
+      "en": "Slide four guides inward until each touches an object.",
+      "zh": "从四边向内移动辅助线，直到接触对象。"
+    },
+    {
+      "start": 94.07,
+      "end": 97.92,
+      "en": "The left edge stops at zero. The right stops at twenty.",
+      "zh": "左边界停在 0，右边界停在 20。"
+    },
+    {
+      "start": 98.41,
+      "end": 103.06,
+      "en": "Cell C sets the bottom at one. The wire sets the top at seven.",
+      "zh": "C 决定下界 1，导线决定上界 7。"
+    },
+    {
+      "start": 103.55,
+      "end": 107.29,
+      "en": "Remove the wire for a moment. The height drops to five.",
+      "zh": "暂时移除导线，包围盒高度就降到 5。"
+    },
+    {
+      "start": 107.78,
+      "end": 111.46,
+      "en": "Restore it, and the box measures twenty by six.",
+      "zh": "恢复导线后，包围盒宽 20，高 6。"
+    },
+    {
+      "start": 112.36,
+      "end": 115.13,
+      "en": "The chip itself measures twenty-four by ten.",
+      "zh": "芯片本身的尺寸是 24 × 10。"
+    },
+    {
+      "start": 115.62,
+      "end": 120.14,
+      "en": "Add twelve for the wire. Our estimated footprint is fifty-six.",
+      "zh": "导线按 12 计入，估算的占用面积为 56。"
+    },
+    {
+      "start": 120.63,
+      "end": 124.67,
+      "en": "Two hundred forty minus fifty-six leaves one hundred eighty-four.",
+      "zh": "芯片面积 240 减去 56，估算空白面积为 184。"
+    },
+    {
+      "start": 125.61,
+      "end": 130.22,
+      "en": "In the lab, drag the wire up one row. Which number changes?",
+      "zh": "在实验中把导线上移一行，哪个数会改变？"
+    },
+    {
+      "start": 130.71,
+      "end": 134.57,
+      "en": "The box grows taller. Chip whitespace stays the same.",
+      "zh": "包围盒变高，芯片空白面积保持不变。"
+    },
+    {
+      "start": 135.06,
+      "end": 138.93,
+      "en": "Now follow the wire back toward the space between A and B.",
+      "zh": "现在沿着导线，回到 A 和 B 之间的空隙。"
+    },
+    {
+      "start": 139.42,
+      "end": 142.46,
+      "en": "How much of this gap can we safely remove?",
+      "zh": "这段空隙，最多可以安全地缩小多少？"
+    },
+    {
+      "start": 144.71,
+      "end": 147.24,
+      "en": "There are four units between these two cells.",
+      "zh": "这两个单元之间相隔 4 个单位。"
+    },
+    {
+      "start": 147.73,
+      "end": 151.37,
+      "en": "Our rule asks for at least one. Can we reclaim three?",
+      "zh": "规则要求至少保留 1 个单位，能省下 3 个吗？"
+    },
+    {
+      "start": 151.86,
+      "end": 153.82,
+      "en": "First, look straight down the gap.",
+      "zh": "先沿着间隙向里看。"
+    },
+    {
+      "start": 154.31,
+      "end": 157.32,
+      "en": "Project both cells onto the vertical axis.",
+      "zh": "把两个单元投影到纵轴上。"
+    },
+    {
+      "start": 157.81,
+      "end": 161.3,
+      "en": "Both shadows run from two to five. They overlap.",
+      "zh": "两段投影都从 2 延伸到 5，彼此重叠。"
+    },
+    {
+      "start": 161.79,
+      "end": 164.32,
+      "en": "That means we need to check the horizontal gap.",
+      "zh": "因此需要检查水平方向的间距。"
+    },
+    {
+      "start": 165.1,
+      "end": 168.58,
+      "en": "Subtract the right edge of A from the left edge of B.",
+      "zh": "用 B 的左边界减去 A 的右边界。"
+    },
+    {
+      "start": 169.07,
+      "end": 173.28,
+      "en": "Eight minus four gives four. Now slide B to the left.",
+      "zh": "8 减 4 得到 4。现在把 B 向左移动。"
+    },
+    {
+      "start": 173.77,
+      "end": 178.13,
+      "en": "Stop at five. One unit remains, exactly on the limit.",
+      "zh": "停在 5，剩下 1 个单位，刚好满足规则。"
+    },
+    {
+      "start": 178.62,
+      "end": 182.64,
+      "en": "One more step makes the edges touch. That fails.",
+      "zh": "再走一步，两边接触，检查失败。"
+    },
+    {
+      "start": 183.13,
+      "end": 186.34,
+      "en": "Push farther, and the rectangles overlap.",
+      "zh": "继续向左，两个矩形发生重叠。"
+    },
+    {
+      "start": 186.83,
+      "end": 189.95,
+      "en": "Back up to five. The gap is legal again.",
+      "zh": "退回到 5，间距重新合法。"
+    },
+    {
+      "start": 190.81,
+      "end": 192.68,
+      "en": "What if the required gap doubles?",
+      "zh": "如果要求的最小间距翻倍呢？"
+    },
+    {
+      "start": 193.17,
+      "end": 196.86,
+      "en": "The same layout now fails. Move B right by one.",
+      "zh": "同一布局现在违规了，把 B 向右移一格。"
+    },
+    {
+      "start": 197.35,
+      "end": 201.01,
+      "en": "Now lift B into a different row, directly above A.",
+      "zh": "现在将 B 移到另一行，放在 A 的正上方。"
+    },
+    {
+      "start": 201.5,
+      "end": 205.47,
+      "en": "Their horizontal projections overlap, so measure vertically.",
+      "zh": "它们的水平投影重叠，因此要检查垂直间距。"
+    },
+    {
+      "start": 205.96,
+      "end": 209.83,
+      "en": "Seven minus five gives two. That meets the new rule.",
+      "zh": "7 减去 5 等于 2，满足新规则。"
+    },
+    {
+      "start": 210.32,
+      "end": 214.34,
+      "en": "Move diagonally apart. Both projections are now separated.",
+      "zh": "沿斜向分开，两个轴上的投影都已分离。"
+    },
+    {
+      "start": 214.82,
+      "end": 218.97,
+      "en": "This simple rule skips the pair, even with a small diagonal gap.",
+      "zh": "即使斜向间隔很小，这条简化规则也会跳过这一对。"
+    },
+    {
+      "start": 219.8,
+      "end": 223.97,
+      "en": "The wire still counts for bounds. We skip it in this cell check.",
+      "zh": "导线仍参与包围盒计算，但不参与本次单元检查。"
+    },
+    {
+      "start": 224.46,
+      "end": 227.42,
+      "en": "Reset the gap to one and bring the row back.",
+      "zh": "把最小间距恢复到 1，回到初始行。"
+    },
+    {
+      "start": 227.91,
+      "end": 231.65,
+      "en": "In the lab, try moving B and C as far left as allowed.",
+      "zh": "在实验里，试着把 B 和 C 尽量向左移动。"
+    },
+    {
+      "start": 232.14,
+      "end": 236.04,
+      "en": "Five for B. Ten for C. Both gaps are one.",
+      "zh": "B 的左边界在 5，C 在 10。两处间距均为 1。"
+    },
+    {
+      "start": 236.53,
+      "end": 241.06,
+      "en": "The cells span fourteen units. The wire still reaches sixteen.",
+      "zh": "单元跨度为 14，导线仍延伸到 16。"
+    },
+    {
+      "start": 241.55,
+      "end": 246.08,
+      "en": "So the full box is sixteen units wide. Check every pair.",
+      "zh": "所以完整包围盒宽 16。别忘了检查所有单元对。"
+    },
+    {
+      "start": 246.57,
+      "end": 249.75,
+      "en": "Each legal gap becomes a constraint for the next move.",
+      "zh": "每一处合法间距，都会成为下一步移动的约束。"
+    }
+  ],
+  "notes": {
+    "zh": [
+      "单元用左下角 (x0, y0) 与右上角 (x1, y1) 定义。",
+      "是否计入导线 W 会改变包围盒高度（20×5 vs 20×6）。",
+      "正交投影重叠时，对应轴上的间距必须 ≥ min_gap。"
+    ],
+    "en": [
+      "Each cell is defined by (x0, y0) and (x1, y1).",
+      "Counting wire W changes bbox height (20×5 vs 20×6).",
+      "When orthogonal projections overlap, axis gap must be ≥ min_gap."
+    ]
+  },
+  "labEmbed": "lessons/01-leaf-spacing/index.html?embed=1&view=lab",
+  "extraLink": {
+    "url": "lessons/01-leaf-spacing/index.html#python",
+    "label": {
+      "zh": "打开本课 Skulpt Python 与课件 ↗",
+      "en": "Open Skulpt Python & slides ↗"
+    }
+  },
+  "quiz": [
+    {
+      "q": {
+        "zh": "1. 在 tiny_compact.json 中，单元 A (0,2)→(4,5) 的面积是多少？",
+        "en": "1. In tiny_compact.json, what is the area of cell A (0,2)→(4,5)?"
+      },
+      "opts": [
+        {
+          "zh": "12",
+          "en": "12"
+        },
+        {
+          "zh": "16",
+          "en": "16"
+        },
+        {
+          "zh": "20",
+          "en": "20"
+        }
+      ],
+      "ans": 0,
+      "why": {
+        "zh": "宽 4−0=4，高 5−2=3，面积为 4×3=12。",
+        "en": "Width 4−0=4, height 5−2=3, so area = 12."
+      },
+      "review": 60
+    },
+    {
+      "q": {
+        "zh": "2. 加入位于 y=7 的导线 W 后，初始包围盒（含 W）的宽高是多少？",
+        "en": "2. Including wire W at y=7, what is the initial bounding box (W×H)?"
+      },
+      "opts": [
+        {
+          "zh": "20 × 5",
+          "en": "20 × 5"
+        },
+        {
+          "zh": "20 × 6",
+          "en": "20 × 6"
+        },
+        {
+          "zh": "24 × 10",
+          "en": "24 × 10"
+        }
+      ],
+      "ans": 1,
+      "why": {
+        "zh": "x 从 0 到 20（宽 20），y 从单元底边 1 到导线 W 的 7（高 6）。",
+        "en": "x spans 0..20 (width 20) and y spans cell C bottom 1 to wire W at 7 (height 6)."
+      },
+      "review": 125
+    },
+    {
+      "q": {
+        "zh": "3. 最小间距规则 min_gap = 1 时，两个水平投影重叠的单元如果恰好贴边（gap = 0），是否合法？",
+        "en": "3. With min_gap = 1, is it legal for two Y-overlapping cells to touch (gap = 0)?"
+      },
+      "opts": [
+        {
+          "zh": "合法",
+          "en": "Legal"
+        },
+        {
+          "zh": "违例（需至少留出 1）",
+          "en": "Violation (must leave ≥ 1)"
+        }
+      ],
+      "ans": 1,
+      "why": {
+        "zh": "必须至少隔开 min_gap = 1；仅当 min_gap = 0 时才允许贴边。",
+        "en": "They must be separated by at least min_gap = 1; touching is illegal."
+      },
+      "review": 178
+    },
+    {
+      "q": {
+        "zh": "4. 将 A、B、C 横向间隙从 4 压缩到 1 后，总宽度从 20 降到多少？",
+        "en": "4. Compressing both X gaps from 4 down to 1 shrinks total width from 20 to what?"
+      },
+      "opts": [
+        {
+          "zh": "12",
+          "en": "12"
+        },
+        {
+          "zh": "14",
+          "en": "14"
+        },
+        {
+          "zh": "16",
+          "en": "16"
+        }
+      ],
+      "ans": 1,
+      "why": {
+        "zh": "单元总宽 4+4+4=12，加两处间距 1+1=2，总宽 14。",
+        "en": "Three widths (4+4+4=12) plus two gaps (1+1=2) equals 14."
+      },
+      "review": 220
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "voice": "en-GB-SoniaNeural",
+  "rate": "+0%",
+  "dictVersion": "reading-rules-2026-12-12.1",
+  "text": "Place the band right against B's edge at 12 to 16: because the interval is open, B is skipped and only W moves. Always re-check legality after a shear: rigid shifts do not insert wire jogs automatically, and they can break spacing or chip bounds. Keep the scope honest: shear channel lite is a teaching rigid shift, whereas production tools also preserve connectivity and via stacks.",
+  "sha256": "169e7fa61ec98ff40a9c32e49fd46dd32209ea0bb0efd50c60f50743a49f296e",
+  "events": [
+    {
+      "type": "WordBoundary",
+      "offset": 1000000,
+      "duration": 3250000,
+      "text": "Place"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 4375000,
+      "duration": 1250000,
+      "text": "the"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 5750000,
+      "duration": 3125000,
+      "text": "band"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 9000000,
+      "duration": 2625000,
+      "text": "right"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 11750000,
+      "duration": 4375000,
+      "text": "against"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 16250000,
+      "duration": 3500000,
+      "text": "B's"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 19875000,
+      "duration": 2750000,
+      "text": "edge"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 22750000,
+      "duration": 1125000,
+      "text": "at"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 24000000,
+      "duration": 3750000,
+      "text": "12"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 27875000,
+      "duration": 1125000,
+      "text": "to"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 29125000,
+      "duration": 6500000,
+      "text": "16"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 38250000,
+      "duration": 3000000,
+      "text": "because"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 41375000,
+      "duration": 875000,
+      "text": "the"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 42375000,
+      "duration": 4750000,
+      "text": "interval"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 47250000,
+      "duration": 1625000,
+      "text": "is"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 49000000,
+      "duration": 4750000,
+      "text": "open"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 56625000,
+      "duration": 1250000,
+      "text": "B"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 58000000,
+      "duration": 1125000,
+      "text": "is"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 59250000,
+      "duration": 4125000,
+      "text": "skipped"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 63500000,
+      "duration": 1375000,
+      "text": "and"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 65000000,
+      "duration": 2625000,
+      "text": "only"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 67750000,
+      "duration": 4125000,
+      "text": "W"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 72000000,
+      "duration": 5500000,
+      "text": "moves"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 86125000,
+      "duration": 4500000,
+      "text": "Always"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 90750000,
+      "duration": 4375000,
+      "text": "re-check"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 95250000,
+      "duration": 6000000,
+      "text": "legality"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 101375000,
+      "duration": 3250000,
+      "text": "after"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 104750000,
+      "duration": 625000,
+      "text": "a"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 105500000,
+      "duration": 4125000,
+      "text": "shear"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 112625000,
+      "duration": 3250000,
+      "text": "rigid"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 116000000,
+      "duration": 4375000,
+      "text": "shifts"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 120500000,
+      "duration": 1750000,
+      "text": "do"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 122375000,
+      "duration": 2250000,
+      "text": "not"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 124750000,
+      "duration": 4125000,
+      "text": "insert"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 129000000,
+      "duration": 3000000,
+      "text": "wire"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 132125000,
+      "duration": 3375000,
+      "text": "jogs"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 135625000,
+      "duration": 8625000,
+      "text": "automatically"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 147625000,
+      "duration": 1000000,
+      "text": "and"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 148750000,
+      "duration": 1125000,
+      "text": "they"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 150000000,
+      "duration": 2000000,
+      "text": "can"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 152125000,
+      "duration": 3000000,
+      "text": "break"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 155250000,
+      "duration": 5500000,
+      "text": "spacing"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 160875000,
+      "duration": 1250000,
+      "text": "or"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 162250000,
+      "duration": 3000000,
+      "text": "chip"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 165375000,
+      "duration": 5500000,
+      "text": "bounds"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 179500000,
+      "duration": 2625000,
+      "text": "Keep"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 182250000,
+      "duration": 1125000,
+      "text": "the"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 183500000,
+      "duration": 3750000,
+      "text": "scope"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 187375000,
+      "duration": 4625000,
+      "text": "honest"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 194375000,
+      "duration": 3125000,
+      "text": "shear"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 197625000,
+      "duration": 3875000,
+      "text": "channel"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 201625000,
+      "duration": 2750000,
+      "text": "lite"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 204500000,
+      "duration": 1125000,
+      "text": "is"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 205750000,
+      "duration": 750000,
+      "text": "a"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 206625000,
+      "duration": 4500000,
+      "text": "teaching"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 211250000,
+      "duration": 3250000,
+      "text": "rigid"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 214625000,
+      "duration": 4375000,
+      "text": "shift"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 221125000,
+      "duration": 3625000,
+      "text": "whereas"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 224875000,
+      "duration": 5625000,
+      "text": "production"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 230625000,
+      "duration": 3125000,
+      "text": "tools"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 233875000,
+      "duration": 3500000,
+      "text": "also"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 237500000,
+      "duration": 4750000,
+      "text": "preserve"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 242375000,
+      "duration": 7625000,
+      "text": "connectivity"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 250125000,
+      "duration": 1625000,
+      "text": "and"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 251875000,
+      "duration": 2875000,
+      "text": "via"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 254875000,
+      "duration": 6000000,
+      "text": "stacks"
+    }
+  ]
+}

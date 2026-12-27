@@ -1,0 +1,503 @@
+{
+ "id": "concise",
+ "kind": "voice",
+ "title": {
+  "zh": "精讲 · 二维顺序压缩",
+  "en": "Concise · Sequential 2-D compaction"
+ },
+ "chapters": {
+  "01": {
+   "zh": "问题",
+   "en": "The problem"
+  },
+  "02": {
+   "zh": "一遍压缩",
+   "en": "One pass"
+  },
+  "03": {
+   "zh": "两遍与指标",
+   "en": "Two passes and metrics"
+  },
+  "04": {
+   "zh": "为什么对",
+   "en": "Why it works"
+  },
+  "05": {
+   "zh": "陷阱",
+   "en": "Pitfalls"
+  },
+  "06": {
+   "zh": "小结",
+   "en": "Summary"
+  }
+ },
+ "cues": [
+  {
+   "id": "k01",
+   "scene": "title",
+   "chapter": "01",
+   "layout": "title",
+   "title": {
+    "zh": "开场",
+    "en": "Opening"
+   },
+   "lines": [
+    {
+     "zh": "这一讲：二维版图压缩。先沿 X 把单元推紧，再在新布局上重建约束，沿 Y 推紧。",
+     "en": "This lesson: two-dimensional layout compaction. Push the cells together along X, rebuild the constraints on the new layout, then push along Y.",
+     "hold": 3
+    },
+    {
+     "zh": "我们看清它算什么、为什么合法，以及它不保证什么。",
+     "en": "We will see what it computes, why the result is legal, and what it does not promise.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "scene": "problem",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "输入与输出",
+    "en": "Input and output"
+   },
+   "lines": [
+    {
+     "zh": "输入：一组矩形单元，每个有唯一的名字、整数左下角 x、y，宽 w 和高 h；还有最小间距 gap 和原点。",
+     "en": "Input: a set of rectangular cells, each with a unique name, an integer lower-left corner x, y, a width w and a height h; plus a minimum gap and an origin.",
+     "hold": 3,
+     "speak_zh": "输入：一组矩形单元，每个有唯一的名字、整数左下角 x、y，宽 w 和高 h；还有最小间距和原点。"
+    },
+    {
+     "zh": "输出：每个单元的新位置。单元只能平移，不能改尺寸、不能旋转，也不能消失。",
+     "en": "Output: a new position for every cell. Cells only translate; they are never resized, rotated or dropped.",
+     "hold": 3
+    },
+    {
+     "zh": "这条导线 W 只作背景：它没有面积，不参与计算。",
+     "en": "The wire W is context only: it has no area and takes no part in the computation.",
+     "hold": 3,
+     "speak_zh": "这条导线 W 只作背景：它没有面积，不参与计算。",
+     "speak_en": "The wire W is context only. It has no area and takes no part in the computation."
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "scene": "legal",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "什么叫合法",
+    "en": "What legal means"
+   },
+   "lines": [
+    {
+     "zh": "合法：任意两个单元，至少在 X 或 Y 一个方向上隔开 gap。这里 gap 是 1，A 和 B 恰好隔开 1，合法。",
+     "en": "Legal: any two cells are at least gap apart along X or along Y. Here gap is 1 and A and B are exactly 1 apart: legal.",
+     "hold": 3,
+     "speak_zh": "合法：任意两个单元，至少在 X 或 Y 一个方向上隔开间距。这里间距是一，A 和 B 恰好隔开一，合法。",
+     "speak_en": "Legal: any two cells are at least gap apart along X or along Y. Here the gap is one, and A and B are exactly one apart: legal."
+    },
+    {
+     "zh": "gap 为 0 时，贴边、贴角都允许；真正有面积的重叠不允许。",
+     "en": "With gap 0, touching edges or corners is allowed; an overlap with positive area is not.",
+     "hold": 3,
+     "speak_zh": "间距为零时，贴边、贴角都允许；真正有面积的重叠不允许。",
+     "speak_en": "With a gap of zero, touching edges or corners is allowed; an overlap with positive area is not."
+    },
+    {
+     "zh": "两个方向都太近，就是违规。这是本课的教学模型，不是完整的设计规则检查。",
+     "en": "Too close in both directions is a violation. This is the lesson's teaching model, not a full design-rule check.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "scene": "onex",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "一遍 X",
+    "en": "One X pass"
+   },
+   "lines": [
+    {
+     "zh": "先看一维。P 和 Q 在同一行，Q 在右边。Q 要保持在右边，并且隔开 gap。",
+     "en": "Start in one dimension. P and Q share a row, Q on the right. Q must stay on the right, at least gap away.",
+     "hold": 3,
+     "speak_zh": "先看一维。P 和 Q 在同一行，Q 在右边。Q 要保持在右边，并且隔开间距。"
+    },
+    {
+     "zh": "于是有一条约束：x_Q ≥ x_P + 2 + 1。画成一条边 P → Q，权是 3。",
+     "en": "That gives a constraint: x_Q ≥ x_P + 2 + 1. Draw it as an edge P → Q with weight 3.",
+     "hold": 3,
+     "speak_zh": "于是有一条约束：Q 的 x 大于等于 P 的 x 加二加一。画成一条从 P 到 Q 的边，权是三。",
+     "speak_en": "That gives a constraint: x of Q is at least x of P plus two plus one. Draw it as an edge from P to Q, with weight three."
+    },
+    {
+     "zh": "每个单元还有一条来自原点的边：x ≥ 0。P 推到 0，Q 推到 0 + 3 = 3，宽度从 7 变成 5。",
+     "en": "Every cell also has an edge from the origin: x ≥ 0. P goes to 0, Q to 0 + 3 = 3, and the width drops from 7 to 5.",
+     "hold": 3,
+     "speak_zh": "每个单元还有一条来自原点的边：x 大于等于零。P 推到零，Q 推到零加三等于三，宽度从七变成五。",
+     "speak_en": "Every cell also has an edge from the origin: x at least zero. P goes to zero, Q to zero plus three, which is three, and the width drops from seven to five."
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "scene": "pairs",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "哪些对要约束",
+    "en": "Which pairs need a constraint"
+   },
+   "lines": [
+    {
+     "zh": "三个单元时，要逐对看。A 和 B 在 Y 上有重叠：加边 A → B，权 4 + 1 = 5。",
+     "en": "With three cells, check every pair. A and B overlap in Y: add A → B, weight 4 + 1 = 5.",
+     "hold": 3,
+     "speak_zh": "三个单元时，要逐对看。A 和 B 在 Y 上有重叠：加一条 A 到 B 的边，权是四加一等于五。",
+     "speak_en": "With three cells, check every pair. A and B overlap in Y: add an edge from A to B, weight four plus one, five."
+    },
+    {
+     "zh": "A 和 C 也在 Y 上重叠，哪怕中间隔着 B：加边 A → C，权也是 5。",
+     "en": "A and C overlap in Y too, even with B in between: add A → C, weight 5 as well.",
+     "hold": 3,
+     "speak_zh": "A 和 C 也在 Y 上重叠，哪怕中间隔着 B：加一条 A 到 C 的边，权也是五。",
+     "speak_en": "A and C overlap in Y too, even with B in between: add an edge from A to C, weight five as well."
+    },
+    {
+     "zh": "B 和 C 在 Y 上已经隔开 2，不小于 gap：X 方向怎么动都不会让它们违规，所以不需要边。",
+     "en": "B and C are already 2 apart in Y, no less than gap: nothing along X can make them illegal, so no edge is needed.",
+     "hold": 3,
+     "speak_zh": "B 和 C 在 Y 上已经隔开二，不小于间距：X 方向怎么动都不会让它们违规，所以不需要边。",
+     "speak_en": "B and C are already two apart in Y, no less than the gap: nothing along X can make them illegal, so no edge is needed."
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "scene": "longest",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "最长路径",
+    "en": "Longest paths"
+   },
+   "lines": [
+    {
+     "zh": "回到源课程的例子。每条边都是一个下界：x_v ≥ x_u + w。",
+     "en": "Back to the source example. Every edge is a lower bound: x_v ≥ x_u + w.",
+     "hold": 3,
+     "speak_zh": "回到源课程的例子。每条边都是一个下界：v 的 x 大于等于 u 的 x 加 w。",
+     "speak_en": "Back to the source example. Every edge is a lower bound: x of v is at least x of u plus w."
+    },
+    {
+     "zh": "按拓扑顺序处理：轮到 u 时，它的下界已经是最终值；对每条出边算候选值 lb[u] + w。",
+     "en": "Process nodes in topological order: when u's turn comes its bound is final; for each outgoing edge compute the candidate lb[u] + w.",
+     "hold": 3,
+     "speak_zh": "按拓扑顺序处理：轮到 u 时，它的下界已经是最终值；对每条出边，算候选值：u 的下界加 w。",
+     "speak_en": "Process nodes in topological order: when u's turn comes its bound is final; for each outgoing edge compute the candidate, u's bound plus w."
+    },
+    {
+     "zh": "要同时满足所有下界，就取最大值。C 收到 5 和 10，取 10：这就是最长路径。",
+     "en": "To satisfy every bound at once, take the maximum. C receives 5 and 10 and keeps 10: that is the longest path.",
+     "hold": 3,
+     "speak_zh": "要同时满足所有下界，就取最大值。C 收到五和十，取十：这就是最长路径。",
+     "speak_en": "To satisfy every bound at once, take the maximum. C receives five and ten and keeps ten: that is the longest path."
+    }
+   ]
+  },
+  {
+   "id": "k07",
+   "scene": "trace",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "执行表",
+    "en": "The execution table"
+   },
+   "lines": [
+    {
+     "zh": "这张表是 X 步的每一次松弛：原点给每个单元 0，A → B 给 B 5，B → C 给 C 10。",
+     "en": "This table lists every relaxation of the X pass: the origin gives each cell 0, A → B gives B 5, B → C gives C 10.",
+     "hold": 3,
+     "speak_zh": "这张表是 X 步的每一次松弛：原点给每个单元零，A 到 B 给 B 五，B 到 C 给 C 十。",
+     "speak_en": "This table lists every relaxation of the X pass: the origin gives each cell zero, A to B gives B five, B to C gives C ten."
+    },
+    {
+     "zh": "然后一起移动：B 从 8 到 5，C 从 16 到 10。宽度从 20 变成 14，高度没有变。",
+     "en": "Then move them all: B from 8 to 5, C from 16 to 10. The width drops from 20 to 14; the height is unchanged.",
+     "hold": 3,
+     "speak_zh": "然后一起移动：B 从八到五，C 从十六到十。宽度从二十变成十四，高度没有变。",
+     "speak_en": "Then move them all: B from eight to five, C from sixteen to ten. The width drops from twenty to fourteen; the height is unchanged."
+    }
+   ]
+  },
+  {
+   "id": "k08",
+   "scene": "ypass",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "重建，再沿 Y",
+    "en": "Rebuild, then Y"
+   },
+   "lines": [
+    {
+     "zh": "现在沿 Y。约束要在 X 步之后的布局上重新建：三对单元在 X 上都已隔开，Y 上不需要单元之间的边。",
+     "en": "Now along Y. The constraints are rebuilt on the layout after the X pass: all three pairs are already apart in X, so Y needs no edge between cells.",
+     "hold": 3
+    },
+    {
+     "zh": "只剩原点的边：每个单元的下界都是 0。",
+     "en": "Only the origin edges remain: every cell's bound is 0.",
+     "hold": 3,
+     "speak_zh": "只剩原点的边：每个单元的下界都是零。",
+     "speak_en": "Only the origin edges remain: every cell's bound is zero."
+    },
+    {
+     "zh": "A、B、C 都落到 y = 0。结果是 14 × 5。",
+     "en": "A, B and C all drop to y = 0. The result is 14 × 5.",
+     "hold": 3,
+     "speak_zh": "A、B、C 都落到 y 等于零。结果是十四乘五。",
+     "speak_en": "A, B and C all drop to y equals zero. The result is fourteen by five."
+    }
+   ]
+  },
+  {
+   "id": "k09",
+   "scene": "metrics",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "指标分开看",
+    "en": "Metrics, separately"
+   },
+   "lines": [
+    {
+     "zh": "包围盒只算单元：20 × 5 = 100，压缩后 14 × 5 = 70。",
+     "en": "The bounding box counts cells only: 20 × 5 = 100 before, 14 × 5 = 70 after.",
+     "hold": 3,
+     "speak_zh": "包围盒只算单元：二十乘五等于一百，压缩后十四乘五等于七十。",
+     "speak_en": "The bounding box counts cells only: twenty by five, one hundred, before; fourteen by five, seventy, after."
+    },
+    {
+     "zh": "单元总面积 44 不变；包围盒里的空白从 56 降到 26。",
+     "en": "The cells' total area stays 44; whitespace inside the box falls from 56 to 26.",
+     "hold": 3,
+     "speak_zh": "单元总面积四十四不变；包围盒里的空白从五十六降到二十六。",
+     "speak_en": "The cells' total area stays forty-four; whitespace inside the box falls from fifty-six to twenty-six."
+    },
+    {
+     "zh": "芯片边框是固定的 24 × 10：它里面的空白一直是 196。压缩改变包围盒，不改变固定画布。",
+     "en": "The chip outline is a fixed 24 × 10: its whitespace stays 196. Compaction changes the bounding box, not the fixed canvas.",
+     "hold": 3,
+     "speak_zh": "芯片边框是固定的二十四乘十：它里面的空白一直是一百九十六。压缩改变包围盒，不改变固定画布。",
+     "speak_en": "The chip outline is a fixed twenty-four by ten: its whitespace stays one hundred and ninety-six. Compaction changes the bounding box, not the fixed canvas."
+    }
+   ]
+  },
+  {
+   "id": "k10",
+   "scene": "pseudo",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "伪代码",
+    "en": "Pseudocode"
+   },
+   "lines": [
+    {
+     "zh": "伪代码：先检查输入，然后对每个轴：原点向每个单元连一条权 0 的边。",
+     "en": "The pseudocode: validate, then for each axis connect the origin to every cell with weight 0.",
+     "hold": 3,
+     "speak_zh": "伪代码：先检查输入，然后对每个轴：原点向每个单元连一条权为零的边。",
+     "speak_en": "The pseudocode: validate, then for each axis connect the origin to every cell with weight zero."
+    },
+    {
+     "zh": "枚举每一对：另一轴已隔开就跳过，否则从低侧连到高侧，权是尺寸加 gap。",
+     "en": "Enumerate every pair: skip it if the other axis already separates it, otherwise connect the low side to the high side with size plus gap.",
+     "hold": 3,
+     "speak_zh": "枚举每一对：另一轴已隔开就跳过，否则从低侧连到高侧，权是尺寸加间距。"
+    },
+    {
+     "zh": "拓扑排序，按顺序取最大值松弛。",
+     "en": "Sort topologically and relax in that order, keeping the maximum.",
+     "hold": 3
+    },
+    {
+     "zh": "把单元移到下界，再用独立的检查器检查每一对。",
+     "en": "Move each cell to its bound, then check every pair with an independent checker.",
+     "hold": 3
+    },
+    {
+     "zh": "然后在新布局上重建，换另一个轴。",
+     "en": "Then rebuild on the new layout and switch to the other axis.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k11",
+   "scene": "proof",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "为什么合法",
+    "en": "Why it is legal"
+   },
+   "lines": [
+    {
+     "zh": "在另一轴上已隔开的对：这一遍不改那个坐标，它们仍然隔开。",
+     "en": "Pairs already apart on the other axis: this pass never changes that coordinate, so they stay apart.",
+     "hold": 3
+    },
+    {
+     "zh": "其余每一对都有一条边：新坐标满足这条边，就保持了次序和 gap。",
+     "en": "Every other pair has an edge: the new coordinates satisfy it, which keeps the order and the gap.",
+     "hold": 3,
+     "speak_zh": "其余每一对都有一条边：新坐标满足这条边，就保持了次序和间距。"
+    },
+    {
+     "zh": "最长路径给出每个单元最小的可行坐标：在这张固定的约束图下，一维是最优的。",
+     "en": "Longest paths give each cell its smallest feasible coordinate: for this fixed constraint graph the pass is optimal in one dimension.",
+     "hold": 3
+    },
+    {
+     "zh": "但两遍一维合起来，只是启发式，不保证二维面积最小。",
+     "en": "But two 1-D passes together are a heuristic; they do not guarantee the smallest 2-D area.",
+     "hold": 3,
+     "speak_en": "But two one-dimensional passes together are a heuristic; they do not guarantee the smallest two-dimensional area."
+    }
+   ]
+  },
+  {
+   "id": "k12",
+   "scene": "complexity",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "复杂度",
+    "en": "Complexity"
+   },
+   "lines": [
+    {
+     "zh": "n 个单元，逐对建约束是 O(n²)，边最多 O(n²) 条。",
+     "en": "With n cells, building constraints pair by pair is O(n²), with up to O(n²) edges.",
+     "hold": 3,
+     "speak_zh": "n 个单元，逐对建约束是 n 平方，边最多也是 n 平方条。",
+     "speak_en": "With n cells, building constraints pair by pair takes order n squared, with up to order n squared edges."
+    },
+    {
+     "zh": "拓扑排序加松弛是 O(V + E)；排序列出单元另加 O(n log n)。两遍合起来仍是 O(n²)。",
+     "en": "Topological sort and relaxation are O(V + E); sorting the cells for listing adds O(n log n). Two passes together remain O(n²).",
+     "hold": 3,
+     "speak_zh": "拓扑排序加松弛是 V 加 E 的线性时间；给单元排序另加 n log n。两遍合起来仍是 n 平方。",
+     "speak_en": "Topological sort and relaxation take time linear in V plus E; sorting the cells adds n log n. Two passes together remain order n squared."
+    },
+    {
+     "zh": "记录轨迹、快照和画图另算，不算进算法本身。",
+     "en": "Logging the trace, snapshots and drawing are counted separately, not as the algorithm.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k13",
+   "scene": "bug",
+   "chapter": "05",
+   "layout": "board",
+   "title": {
+    "zh": "漏掉的约束",
+    "en": "The missing constraint"
+   },
+   "lines": [
+    {
+     "zh": "源代码建图时，碰到第一个在投影上重叠的邻居就 break。这里它只加了 A → B，漏掉了 A → C。",
+     "en": "The source code breaks after the first neighbour that overlaps in projection. Here it adds only A → B and misses A → C.",
+     "hold": 3,
+     "speak_zh": "源代码建图时，碰到第一个在投影上重叠的邻居就跳出循环。这里它只加了 A 到 B，漏掉了 A 到 C。",
+     "speak_en": "The source code breaks out after the first neighbour that overlaps in projection. Here it adds only A to B and misses A to C."
+    },
+    {
+     "zh": "结果 C 被推到 x = 0，压在 A 上。包围盒更窄，但布局不合法。",
+     "en": "So C is pushed to x = 0, right on top of A. The box is narrower, but the layout is illegal.",
+     "hold": 3,
+     "speak_zh": "结果 C 被推到 x 等于零，压在 A 上。包围盒更窄，但布局不合法。",
+     "speak_en": "So C is pushed to x equals zero, right on top of A. The box is narrower, but the layout is illegal."
+    },
+    {
+     "zh": "枚举所有需要的对，C 停在 x = 5。一个更窄但违规的结果，绝不能算成功。",
+     "en": "With every needed pair, C stops at x = 5. A narrower but illegal result must never count as success.",
+     "hold": 3,
+     "speak_zh": "枚举所有需要的对，C 停在 x 等于五。一个更窄但违规的结果，绝不能算成功。",
+     "speak_en": "With every needed pair, C stops at x equals five. A narrower but illegal result must never count as success."
+    }
+   ]
+  },
+  {
+   "id": "k14",
+   "scene": "order",
+   "chapter": "05",
+   "layout": "board",
+   "title": {
+    "zh": "顺序有关",
+    "en": "Order matters"
+   },
+   "lines": [
+    {
+     "zh": "三个 2 × 2 的单元。先 X 后 Y：结果 5 × 5，面积 25。",
+     "en": "Three 2 × 2 cells. X then Y: the result is 5 × 5, area 25.",
+     "hold": 3,
+     "speak_zh": "三个二乘二的单元。先 X 后 Y：结果五乘五，面积二十五。",
+     "speak_en": "Three two-by-two cells. X then Y: the result is five by five, area twenty-five."
+    },
+    {
+     "zh": "先 Y 后 X：结果 8 × 2，面积 16。",
+     "en": "Y then X: the result is 8 × 2, area 16.",
+     "hold": 3,
+     "speak_zh": "先 Y 后 X：结果八乘二，面积十六。",
+     "speak_en": "Y then X: the result is eight by two, area sixteen."
+    },
+    {
+     "zh": "两个都合法。先 X 的更窄，面积却更大：只看宽度不够，要把宽、高、面积一起报。",
+     "en": "Both are legal. X first is narrower but larger in area: width alone is not enough; report width, height and area together.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k15",
+   "scene": "takeaway",
+   "chapter": "06",
+   "layout": "board",
+   "title": {
+    "zh": "小结",
+    "en": "Summary"
+   },
+   "lines": [
+    {
+     "zh": "每一遍：所有需要的对建边，拓扑序求最长路径，只沿一个轴移动。",
+     "en": "Each pass: an edge for every needed pair, longest paths in topological order, movement along one axis only.",
+     "hold": 3
+    },
+    {
+     "zh": "两遍之间重建约束；每一遍之后独立检查。",
+     "en": "Rebuild the constraints between passes; check independently after each one.",
+     "hold": 3
+    },
+    {
+     "zh": "指标分开报，顺序要写明；去实验台和 Python 练习里自己试一试。",
+     "en": "Report the metrics separately and state the order; then try it yourself in the lab and the Python practice.",
+     "hold": 3
+    }
+   ]
+  }
+ ]
+}

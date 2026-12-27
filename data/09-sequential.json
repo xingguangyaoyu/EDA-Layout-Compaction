@@ -1,0 +1,19 @@
+{
+  "id": "09-sequential",
+  "num": "09",
+  "title": {
+    "zh": "综合顺序压缩与多目标权衡",
+    "en": "Sequential Compaction Capstone"
+  },
+  "lead": {
+    "zh": "在 3 个时间轴实验里亲历“竖直压紧面积反增”，再用命令台与三关挑战平衡面积、总线长与关键线长。",
+    "en": "Experience the Y-pass area surprise across 3 inline labs, then balance area, wirelength, and max-net limits in 3 challenges."
+  },
+  "facts": [
+    { "k": { "zh": "对象", "en": "Instance" }, "v": { "zh": "3 内嵌实验 · 3 关挑战", "en": "3 inline labs · 3 challenges" } },
+    { "k": { "zh": "内容", "en": "Contains" }, "v": { "zh": "4m 互动讲解 · 双语配音", "en": "4m interactive · Bilingual audio" } },
+    { "k": { "zh": "作者", "en": "Source" }, "v": { "zh": "GateUltra", "en": "GateUltra" } }
+  ],
+  "kind": "iframe-stage",
+  "stageEmbed": "lessons/09-sequential/index.html?embed=1"
+}

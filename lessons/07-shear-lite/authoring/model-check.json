@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "lecture": {
+    "demoMoved": [
+      "B",
+      "W"
+    ],
+    "demoLegal": true,
+    "boundaryMoved": [
+      "W"
+    ],
+    "badMoved": [
+      "B",
+      "W"
+    ],
+    "demoWireY": 8
+  },
+  "lab": {
+    "initialLegal": true,
+    "initialQrGap": 1,
+    "validCount": 10,
+    "sampleSolutions": [
+      {
+        "x_lo": 5,
+        "x_hi": 7,
+        "delta_y": -1,
+        "moved": [
+          "Q",
+          "M"
+        ]
+      },
+      {
+        "x_lo": 6,
+        "x_hi": 7,
+        "delta_y": -1,
+        "moved": [
+          "Q",
+          "M"
+        ]
+      },
+      {
+        "x_lo": 10,
+        "x_hi": 11,
+        "delta_y": 1,
+        "moved": [
+          "R"
+        ]
+      },
+      {
+        "x_lo": 10,
+        "x_hi": 11,
+        "delta_y": 2,
+        "moved": [
+          "R"
+        ]
+      },
+      {
+        "x_lo": 10,
+        "x_hi": 12,
+        "delta_y": 1,
+        "moved": [
+          "R"
+        ]
+      },
+      {
+        "x_lo": 10,
+        "x_hi": 12,
+        "delta_y": 2,
+        "moved": [
+          "R"
+        ]
+      }
+    ]
+  },
+  "jsParity": "0-DELTA PASS"
+}

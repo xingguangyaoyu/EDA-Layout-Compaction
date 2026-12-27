@@ -1,0 +1,43 @@
+{
+  "lang": "zh",
+  "duration": 149.414,
+  "scenes": [
+    {
+      "key": "why-shear",
+      "start": 0.0,
+      "end": 37.798,
+      "speechStart": 0.32,
+      "speechEnd": 36.47
+    },
+    {
+      "key": "hit-rule",
+      "start": 37.798,
+      "end": 66.092,
+      "speechStart": 38.118,
+      "speechEnd": 64.768
+    },
+    {
+      "key": "wire-surprise",
+      "start": 66.092,
+      "end": 91.986,
+      "speechStart": 66.412,
+      "speechEnd": 90.662
+    },
+    {
+      "key": "legality",
+      "start": 91.986,
+      "end": 125.152,
+      "speechStart": 92.306,
+      "speechEnd": 123.8185
+    },
+    {
+      "key": "to-lab",
+      "start": 125.152,
+      "end": 149.414,
+      "speechStart": 125.472,
+      "speechEnd": 148.097
+    }
+  ],
+  "utterances": 15,
+  "cueCount": 14
+}

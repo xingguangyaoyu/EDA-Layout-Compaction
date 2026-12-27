@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" data-lc-root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f2f3ed">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232d685f'/><text x='16' y='21' text-anchor='middle' font-size='14' font-family='monospace' fill='%23fcfcf8'>LC</text></svg>">
+  <title>关于课程与鸣谢 · Layout Compaction Studio</title>
+  <link rel="stylesheet" href="assets/studio-theme.css?v=6">
+</head>
+<body class="lc-page">
+  <main class="lc-wrap">
+    <section class="lc-hero" style="grid-template-columns:1fr">
+      <div>
+        <p class="lc-eyebrow">CREDITS, LICENSES &amp; EXTERNAL MEDIA</p>
+        <h1 id="cr-title">关于课程与鸣谢</h1>
+        <p class="lc-lead" id="cr-lead">本课程汇总整理自 <code>yongfu-li/eda-learning</code> 的 Layout Compaction 系列（CC BY 4.0）及各位作者的原创课次。</p>
+      </div>
+    </section>
+
+    <section class="lc-section">
+      <div class="lc-table-wrap">
+        <table class="lc-table" id="cr-table"></table>
+      </div>
+      <div class="lc-callout" id="cr-note" style="margin-top:20px"></div>
+    </section>
+  </main>
+
+  <footer class="lc-footer">
+    <div class="lc-wrap lc-footer-in">
+      <span>Layout Compaction Studio · yongfu-li/eda-learning #108</span>
+      <a href="index.html" id="back-home">← 返回路线图</a>
+    </div>
+  </footer>
+
+  <script src="assets/studio-data.js?v=3"></script>
+  <script>
+    window.applyLcLang = function (lang) {
+      const isEn = lang === "en";
+      document.documentElement.lang = isEn ? "en" : "zh-CN";
+      document.getElementById("cr-title").textContent = isEn ? "About & Credits" : "关于课程与鸣谢";
+      document.getElementById("cr-lead").innerHTML = isEn
+        ? "Curated from the <code>yongfu-li/eda-learning</code> Layout Compaction curriculum (CC BY 4.0) and original lesson contributions. Below you can find source repositories, licenses, and links to additional full-length recordings."
+        : "本课程汇总整理自 <code>yongfu-li/eda-learning</code> 的 Layout Compaction 系列（CC BY 4.0）及各位作者的原创课次。下方提供各课原始仓库、开源许可及完整扩展视频链接。";
+      document.getElementById("back-home").textContent = isEn ? "← Back to Lessons" : "← 返回课程目录";
+      document.getElementById("cr-note").innerHTML = isEn
+        ? "<strong>License note:</strong> Lesson 05 (Su3037, MIT) and Lesson 08 (FanqinZeng, MIT) include explicit MIT licenses. Other lessons are credited with their original repositories and issue links."
+        : "<strong>许可说明：</strong>第 05 课（Su3037）与第 08 课（FanqinZeng）采用 MIT 许可；其余课次均完整保留原作者署名与原仓库链接。";
+
+      const rows = (window.LC_CURRICULUM || []).map((l) => {
+        const links = [
+          l.repoUrl ? `<a href="${l.repoUrl}" target="_blank" rel="noopener">${isEn ? "Source" : "源码"} ↗</a>` : "",
+          l.siteUrl ? `<a href="${l.siteUrl}" target="_blank" rel="noopener">${isEn ? "Original" : "原站"} ↗</a>` : "",
+          l.externalVideo ? `<a href="${l.externalVideo}" target="_blank" rel="noopener"><strong>${isEn ? "More videos" : "扩展视频"} ↗</strong></a>` : ""
+        ].filter(Boolean).join(" · ");
+        return `<tr>
+          <td><span class="lc-num">${l.num}</span></td>
+          <td><strong>${isEn ? l.titleEn : l.titleZh}</strong></td>
+          <td>${l.author}</td>
+          <td>${isEn ? l.metaEn : l.metaZh}</td>
+          <td>${isEn ? l.licenseEn : l.license}</td>
+          <td>${links}</td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("cr-table").innerHTML = `<thead><tr>
+        <th>#</th><th>${isEn ? "Lesson" : "课次"}</th><th>${isEn ? "Author" : "作者"}</th>
+        <th>${isEn ? "Format" : "形式"}</th><th>${isEn ? "License" : "许可"}</th><th>${isEn ? "Links" : "链接"}</th>
+      </tr></thead><tbody>${rows}</tbody>`;
+    };
+  </script>
+  <script src="assets/studio-nav.js?v=3"></script>
+</body>
+</html>

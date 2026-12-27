@@ -1,0 +1,19 @@
+{
+  "id": "05-compact-2d",
+  "num": "05",
+  "title": {
+    "zh": "二维顺序压缩（X→Y vs Y→X）",
+    "en": "2-D Sequential Compaction (X→Y vs Y→X)"
+  },
+  "lead": {
+    "zh": "理解两趟顺序压缩的建图—求解—重建流程，比较顺序敏感性并用 13 场景实验与 Python 验证。",
+    "en": "Trace two sequential 1-D passes, compare pass-order sensitivity, and verify with 13 lab scenes and Python."
+  },
+  "facts": [
+    { "k": { "zh": "对象", "en": "Instance" }, "v": { "zh": "13 场景 · X→Y vs Y→X", "en": "13 scenes · X→Y vs Y→X" } },
+    { "k": { "zh": "内容", "en": "Contains" }, "v": { "zh": "4 影片 · 8 挑战 · Pyodide", "en": "4 films · 8 challenges · Pyodide" } },
+    { "k": { "zh": "作者", "en": "Source" }, "v": { "zh": "Su3037", "en": "Su3037" } }
+  ],
+  "kind": "iframe-stage",
+  "stageEmbed": "lessons/05-compact-2d/index.html?embed=1"
+}

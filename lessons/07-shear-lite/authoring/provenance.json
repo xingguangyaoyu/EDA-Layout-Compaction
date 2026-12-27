@@ -1,0 +1,17 @@
+{
+  "voices": {
+    "zh": "zh-CN-XiaoyiNeural",
+    "en": "en-GB-SoniaNeural"
+  },
+  "rate": "+0%",
+  "readingDictVersion": "reading-rules-2026-12-12.1",
+  "captionMode": "utterance-sentence-real",
+  "scenes": "50040ff2465e8ecfb4e0408ee5f08077e68380e9a91c0eb01252411f6711045e",
+  "script": "864ded2fe283f33fed7cc9ba7cb102e1f27672a97ed70e5f9e67dcb3a6857dd8",
+  "media": {
+    "zh": "b60be2edd5bb8737a94ed7d8e9ea0c0621a3d2da58eca302d9d2bb961949bc2a",
+    "en": "70d8250925c1f384c2c0d67e98bf2fdc6852349ef37e1f7d591f913a4f58fb1e"
+  },
+  "lead": 0.22,
+  "tail": 0.45
+}

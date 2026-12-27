@@ -1,0 +1,19 @@
+{
+  "id": "04-compact-1d",
+  "num": "04",
+  "title": {
+    "zh": "一维压缩（X 轴单趟）",
+    "en": "1-D Compaction (X Pass)"
+  },
+  "lead": {
+    "zh": "跑完 X 轴单趟压缩（20 → 14），体验 min_gap 权衡滑块、固定模块与 Y 坐标不变性。",
+    "en": "Run the X-axis compaction pass (20 → 14), test min_gap trade-offs, pin cells, and verify Y stays unchanged."
+  },
+  "facts": [
+    { "k": { "zh": "对象", "en": "Instance" }, "v": { "zh": "X 轴单趟 · 20 → 14", "en": "X pass · 20 → 14" } },
+    { "k": { "zh": "内容", "en": "Contains" }, "v": { "zh": "5 段动画 · 9 挑战 · EN/FR/中", "en": "5 lessons · 9 challenges · EN/FR/ZH" } },
+    { "k": { "zh": "作者", "en": "Source" }, "v": { "zh": "Capeur", "en": "Capeur" } }
+  ],
+  "kind": "iframe-stage",
+  "stageEmbed": "lessons/04-compact-1d/index.html?embed=1"
+}

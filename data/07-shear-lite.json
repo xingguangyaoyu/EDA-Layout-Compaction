@@ -1,0 +1,19 @@
+{
+  "id": "07-shear-lite",
+  "num": "07",
+  "title": {
+    "zh": "通道剪切（Shear / Channel Lite）",
+    "en": "Shear / Channel Lite"
+  },
+  "lead": {
+    "zh": "用 X 窗口 [x_lo, x_hi] 局部纵向平移相交对象，看清跨窗导线误卷入与剪切后间距违例。",
+    "en": "Shift objects intersecting an X band vertically, spot spanning-wire side effects, and solve a local shear lab."
+  },
+  "facts": [
+    { "k": { "zh": "对象", "en": "Instance" }, "v": { "zh": "X 窗口 [x_lo, x_hi] · dy 平移", "en": "X band [x_lo, x_hi] · dy shift" } },
+    { "k": { "zh": "内容", "en": "Contains" }, "v": { "zh": "互动动画 2:29 · 双语 · 4 题", "en": "2:29 interactive · Bilingual · 4-item quiz" } },
+    { "k": { "zh": "作者", "en": "Source" }, "v": { "zh": "Compaction Studio", "en": "Compaction Studio" } }
+  ],
+  "kind": "iframe-stage",
+  "stageEmbed": "lessons/07-shear-lite/index.html?embed=1"
+}

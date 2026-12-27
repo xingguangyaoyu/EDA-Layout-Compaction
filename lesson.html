@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN" data-lc-root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f2f3ed">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232d685f'/><text x='16' y='21' text-anchor='middle' font-size='14' font-family='monospace' fill='%23fcfcf8'>LC</text></svg>">
+  <title>Layout Compaction</title>
+  <link rel="stylesheet" href="assets/studio-theme.css?v=6">
+  <link rel="stylesheet" href="assets/lesson-shell.css?v=4">
+</head>
+<body class="lc-page ls-page">
+  <main id="ls-main">
+    <header class="ls-hero-band">
+      <div class="ls-hero ls-wrap">
+        <div class="ls-hero-main">
+          <div class="ls-kicker-row">
+            <span class="ls-num-pill" id="ls-num-pill">01 / 09</span>
+            <p class="lc-eyebrow" id="ls-eyebrow">LAYOUT COMPACTION</p>
+          </div>
+          <h1 id="ls-title">—</h1>
+          <p class="ls-lead" id="ls-lead"></p>
+        </div>
+        <aside class="ls-hero-side" aria-label="Lesson metadata">
+          <div class="ls-chips" id="ls-chips"></div>
+          <div class="ls-hero-actions">
+            <button type="button" class="ls-jump-lab-btn" id="ls-jump-lab">跳至实验 ↓</button>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- Exact same dark cinema player band for every video lesson -->
+    <section id="watch" class="ls-band-dark" hidden>
+      <div class="ls-wrap">
+        <div id="ls-player" class="ls-player">
+          <div class="ls-player-grid">
+            <div class="ls-player-main">
+              <div class="ls-stage-wrap" id="ls-stage-wrap">
+                <video id="ls-video" playsinline webkit-playsinline preload="metadata"></video>
+                <button type="button" id="ls-big-play" class="ls-big-play" aria-label="Play">▶</button>
+                <p id="ls-caption" class="ls-caption" hidden></p>
+              </div>
+              <div class="ls-controls">
+                <div class="ls-seek-row">
+                  <input id="ls-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progress">
+                  <span id="ls-clock" class="lc-mono">0:00 / 0:00</span>
+                </div>
+                <div class="ls-ctrl-row">
+                  <button type="button" id="ls-play" class="ls-play-btn">播放</button>
+                  <label class="ls-ctl"><span id="ls-lbl-speed">速度</span>
+                    <select id="ls-speed">
+                      <option value="0.75">0.75×</option>
+                      <option value="1" selected>1×</option>
+                      <option value="1.25">1.25×</option>
+                      <option value="1.5">1.5×</option>
+                      <option value="2">2×</option>
+                    </select>
+                  </label>
+                  <label class="ls-ctl" id="ls-sub-wrap"><span id="ls-lbl-sub">字幕</span>
+                    <select id="ls-sub">
+                      <option value="zh">中文</option>
+                      <option value="en">English</option>
+                      <option value="both" selected>双语</option>
+                      <option value="off">关闭</option>
+                    </select>
+                  </label>
+                  <span class="ls-spacer"></span>
+                  <button type="button" id="ls-focus">专注 (F)</button>
+                  <button type="button" id="ls-mute">静音</button>
+                  <button type="button" id="ls-fs">全屏</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="ls-side">
+              <div class="ls-side-tabs" role="tablist">
+                <button type="button" class="ls-tab active" data-tab="chapters" id="ls-tab-ch">章节</button>
+                <button type="button" class="ls-tab" data-tab="transcript" id="ls-tab-tr">字幕稿</button>
+                <button type="button" class="ls-tab" data-tab="notes" id="ls-tab-no">笔记</button>
+              </div>
+              <div class="ls-side-body">
+                <div class="ls-pane active" id="ls-pane-chapters">
+                  <div id="ls-chapters" class="ls-chapters"></div>
+                </div>
+                <div class="ls-pane" id="ls-pane-transcript">
+                  <input id="ls-tx-search" class="ls-tx-search" type="search" placeholder="搜索字幕…">
+                  <div id="ls-transcript" class="ls-transcript"></div>
+                </div>
+                <div class="ls-pane" id="ls-pane-notes">
+                  <ul id="ls-key-notes" class="ls-key-notes"></ul>
+                  <textarea id="ls-note-box" rows="6" placeholder="记录本课要点（仅存本机）…"></textarea>
+                  <button type="button" id="ls-note-stamp" class="ls-note-stamp">插入当前时间</button>
+                </div>
+              </div>
+              <div class="ls-side-foot">
+                <span id="ls-ch-count" class="lc-mono"></span>
+                <button type="button" id="ls-side-next" class="ls-side-next">02 交互实验 →</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- For real-time interactive-stage lessons (e.g. L03/L07) -->
+    <section id="ls-stage-embed-sec" class="ls-stage-embed-sec" hidden>
+      <iframe id="ls-stage-iframe" class="ls-stage-iframe" allow="fullscreen" allowfullscreen title="Interactive lesson"></iframe>
+    </section>
+
+    <!-- Exact same 02 Lab band directly below 01 Watch -->
+    <section id="lab" class="ls-wrap ls-section" hidden>
+      <div class="ls-sec-head">
+        <div>
+          <p class="lc-eyebrow" id="ls-lab-kicker">02 交互实验</p>
+          <h2 id="ls-lab-title">动手验证与实验</h2>
+        </div>
+        <a id="ls-extra-link" class="lc-btn" target="_blank" rel="noopener" hidden></a>
+      </div>
+      <div class="ls-embed-box">
+        <iframe id="ls-lab-iframe" class="ls-lab-iframe" allow="fullscreen" title="Interactive lab"></iframe>
+      </div>
+    </section>
+
+    <!-- Exact same 03 Quiz band -->
+    <section id="quiz" class="ls-wrap ls-section" hidden>
+      <p class="lc-eyebrow" id="ls-quiz-kicker">03 随堂自测</p>
+      <h2 id="ls-quiz-title">检查理解</h2>
+      <div id="ls-quiz-list" class="ls-quiz-list"></div>
+    </section>
+  </main>
+
+  <script src="assets/studio-data.js?v=5"></script>
+  <script src="assets/studio-nav.js?v=4"></script>
+  <script src="assets/lesson-shell.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+// The one pseudocode listing used by the lesson text, the lab, the films and the slides. Line numbers match the
+// `line` field of every operation produced by domain.operations().
+export const PSEUDO = {
+  zh: [
+    'validate(layout, gap)          // 整数坐标、正尺寸、ID 唯一、输入本身合法',
+    'ref ← 不可变副本(layout)；cur ← 副本(layout)',
+    'for axis in 顺序（默认 X, Y）:',
+    '    G ← 原点 O → 每个单元，权 0          // 坐标 ≥ 原点',
+    '    for 每一对 (a, b)：若在另一轴已隔开 ≥ gap：跳过',
+    '        否则加边 a → b，权 = size(a) + gap   // a 在 b 的低侧',
+    '    order ← 拓扑排序(G)；有环：报错',
+    '    lb[O] ← 原点；其余 lb ← −∞',
+    '    for u in order：for (u → v, w)：lb[v] ← max(lb[v], lb[u] + w)',
+    '    把每个单元沿 axis 移到 lb（尺寸不变）',
+    '    独立检查所有单元对是否合法',
+    'return cur、每一步的证据、指标、合法性',
+  ],
+  en: [
+    'validate(layout, gap)          // integers, positive sizes, unique ids, legal input',
+    'ref ← immutable copy(layout); cur ← copy(layout)',
+    'for axis in the order (default X, Y):',
+    '    G ← origin O → every cell, weight 0      // coordinate ≥ origin',
+    '    for every pair (a, b): if already ≥ gap apart on the other axis: skip',
+    '        else add edge a → b, weight = size(a) + gap   // a on the low side',
+    '    order ← topological sort(G); a cycle is an error',
+    '    lb[O] ← origin; every other lb ← −∞',
+    '    for u in order: for (u → v, w): lb[v] ← max(lb[v], lb[u] + w)',
+    '    move every cell along axis to its lb (size unchanged)',
+    '    independently check every pair of cells',
+    'return cur, per-pass evidence, metrics, legality',
+  ],
+};
+/** Plain-language notes for each line (lesson section 03 and slides). */
+export const PSEUDO_NOTES = {
+  zh: [
+    '<b>第 1 行</b>：间距 gap 是非负整数；每个单元有唯一 ID、整数左下角 (x, y)、正整数宽 w 和高 h，并且不低于原点。输入本身必须合法（每对单元在某一轴上至少隔开 gap）；不合法就报出是哪一对，不去“修”它——这个算法不是去重叠。',
+    '<b>第 2 行</b>：参考布局保持不变，后面每一步都在副本上做，所以“之前/之后”的对比总有依据。',
+    '<b>第 3 行</b>：一次只沿一个轴移动。默认先 X 后 Y；顺序是参数，换顺序可能换结果。',
+    '<b>第 4 行</b>：虚拟原点 O 给每个单元一条权为 0 的边：x ≥ ox。没有它，下界就没有起点。',
+    '<b>第 5 行</b>：若 a、b 在另一轴上已经隔开至少 gap，这一轴怎么移都不会让它们违规（另一轴坐标不变），不需要约束。',
+    '<b>第 6 行</b>：其余每一对都要保持原来的左右（或上下）次序：x[b] ≥ x[a] + w[a] + gap。要枚举<b>所有</b>这样的对，不能像源代码那样碰到第一个邻居就 break。',
+    '<b>第 7 行</b>：所有边都从低坐标指向高坐标，所以图无环；仍然用 Kahn 算法排序，遇到环（例如错误的输入或学生的图）就报错，而不是迭代固定次数后返回一个数。',
+    '<b>第 8 行</b>：lb 是“目前已知的最小可行坐标”。原点是唯一的起点。',
+    '<b>第 9 行</b>：每条边都是一个下界不等式；同时满足所有下界，取的是最大值，所以叫最长路径。按拓扑序处理，u 被处理时 lb[u] 已经是最终值，每条边只看一次。',
+    '<b>第 10 行</b>：只改这一轴的坐标；宽、高、另一轴坐标、ID 都不变。',
+    '<b>第 11 行</b>：用一个独立的检查器（不看图、不看求解器的结论）检查每一对，确认尺寸没变、没有单元丢失。',
+    '<b>第 12 行</b>：返回最终布局和每一步的证据：约束、拓扑序、下界、紧边、每次移动后的指标。指标分开报：包围盒宽、高、面积、单元面积、空白，以及是否合法。',
+  ],
+  en: [
+    '<b>Line 1</b>: the gap is a non-negative integer; every cell has a unique id, an integer lower-left corner (x, y), positive integer width w and height h, and lies at or above the origin. The input itself must be legal (every pair at least gap apart on some axis); if not, the offending pair is reported, not "fixed" — this is not an overlap remover.',
+    '<b>Line 2</b>: the reference layout never changes; every step works on a copy, so before/after comparisons always have a baseline.',
+    '<b>Line 3</b>: cells move along one axis at a time. X then Y by default; the order is a parameter and changing it can change the result.',
+    '<b>Line 4</b>: the virtual origin O gives every cell an edge of weight 0: x ≥ ox. Without it the lower bounds have no starting point.',
+    '<b>Line 5</b>: if a and b are already at least gap apart on the other axis, nothing this pass does can make them illegal (that coordinate does not change): no constraint is needed.',
+    '<b>Line 6</b>: every other pair keeps its left/right (or bottom/top) order: x[b] ≥ x[a] + w[a] + gap. Enumerate <b>all</b> such pairs — do not stop at the first neighbour with a `break` as the source code does.',
+    '<b>Line 7</b>: every edge points from a lower to a higher coordinate, so the graph is acyclic; Kahn\'s algorithm still checks, and a cycle (a malformed input or a learner\'s graph) is reported instead of iterating a fixed number of times and returning a number.',
+    '<b>Line 8</b>: lb is the smallest coordinate known to be feasible so far. The origin is the only starting point.',
+    '<b>Line 9</b>: every edge is a lower-bound inequality; meeting all of them means taking the maximum, hence a longest path. In topological order lb[u] is final when u is processed, so each edge is looked at once.',
+    '<b>Line 10</b>: only this axis\'s coordinate changes; width, height, the other coordinate and the id stay.',
+    '<b>Line 11</b>: an independent checker (which reads neither the graph nor the solver\'s verdict) checks every pair and confirms no cell was resized or lost.',
+    '<b>Line 12</b>: return the final layout and the evidence of every step: constraints, topological order, lower bounds, tight edges and the metrics after each pass — width, height, area, cell area, whitespace and legality reported separately.',
+  ],
+};

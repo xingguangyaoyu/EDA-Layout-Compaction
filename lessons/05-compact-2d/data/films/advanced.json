@@ -1,0 +1,272 @@
+{
+ "id": "advanced",
+ "kind": "reading",
+ "title": {
+  "zh": "进阶 · 约定、反例与局限",
+  "en": "Advanced · Conventions, counterexamples, limits"
+ },
+ "chapters": {
+  "01": {
+   "zh": "约定",
+   "en": "Conventions"
+  },
+  "02": {
+   "zh": "源代码",
+   "en": "The source code"
+  },
+  "03": {
+   "zh": "反例",
+   "en": "Counterexamples"
+  },
+  "04": {
+   "zh": "边界与扩展",
+   "en": "Edge cases and extensions"
+  }
+ },
+ "cues": [
+  {
+   "id": "a01",
+   "scene": "conv",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "本课的间距规则",
+    "en": "This lesson's spacing rule"
+   },
+   "lines": [
+    {
+     "zh": "合法 ⇔ 在 X 或 Y 上至少隔开 gap（逐对检查）。",
+     "en": "Legal ⇔ at least gap apart along X or along Y (checked for every pair)."
+    },
+    {
+     "zh": "gap = 0：贴边、贴角合法；有面积的重叠不合法。",
+     "en": "gap = 0: touching edges or corners is legal; positive-area overlap is not."
+    },
+    {
+     "zh": "这是教学用的轴向间距模型，不是欧氏距离，也不是完整 DRC。",
+     "en": "This is a teaching model of axis spacing, not Euclidean spacing and not a full DRC."
+    }
+   ]
+  },
+  {
+   "id": "a02",
+   "scene": "scopes",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "包围盒算什么",
+    "en": "What the box counts"
+   },
+   "lines": [
+    {
+     "zh": "源 Python 把导线 W 也算进包围盒：初始报 20 × 6。",
+     "en": "The source Python includes wire W in the box: it reports 20 × 6 at first."
+    },
+    {
+     "zh": "源浏览器只算单元：20 × 5；XY 之后 Python 报 14 × 7，浏览器报 14 × 5。",
+     "en": "The source browser counts cells only: 20 × 5; after XY Python reports 14 × 7, the browser 14 × 5."
+    },
+    {
+     "zh": "本课只算单元：20 × 5 → 14 × 5；W 单独标出。范围不同，不是谁错。",
+     "en": "This lesson counts cells only: 20 × 5 → 14 × 5, with W labelled separately. Different scopes, not a contradiction."
+    }
+   ]
+  },
+  {
+   "id": "a03",
+   "scene": "nodes",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "源代码的图",
+    "en": "The source's graph"
+   },
+   "lines": [
+    {
+     "zh": "源代码的节点是边界：L_A、R_A；元组 (目标, 源, 权)。",
+     "en": "The source's nodes are boundaries: L_A, R_A; tuples are (destination, source, weight)."
+    },
+    {
+     "zh": "宽度边 (R_A, L_A, 4)；间距边 (L_B, R_A, 1)：方向都是 目标 ≥ 源 + 权。",
+     "en": "Width edge (R_A, L_A, 4); gap edge (L_B, R_A, 1): both mean destination ≥ source + weight."
+    },
+    {
+     "zh": "投影只检查重叠，并且第一个邻居后就 break：A → C 被漏掉。",
+     "en": "Projection only checks overlap, and it breaks after the first neighbour: A → C is lost."
+    }
+   ]
+  },
+  {
+   "id": "a04",
+   "scene": "relaxrep",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "反复松弛 vs 拓扑序",
+    "en": "Repeated sweeps vs topological order"
+   },
+   "lines": [
+    {
+     "zh": "源代码把全部边扫很多遍，直到不再变化（最多 |E| + |V| + 1 遍）。",
+     "en": "The source sweeps all edges again and again until nothing changes (at most |E| + |V| + 1 sweeps)."
+    },
+    {
+     "zh": "实验台场景：拓扑序每条边看 1 次；反复扫描要看几倍的次数。",
+     "en": "Lab scene: topological order looks at each edge once; repeated sweeps look several times as often."
+    },
+    {
+     "zh": "有环时，反复扫描只会停在次数上限，返回一个数；拓扑排序会报错。",
+     "en": "With a cycle, repeated sweeps just stop at the cap and return a number; a topological sort reports an error."
+    }
+   ]
+  },
+  {
+   "id": "a05",
+   "scene": "order2",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "窄 ≠ 小",
+    "en": "Narrow ≠ small"
+   },
+   "lines": [
+    {
+     "zh": "XY：5 × 5 = 25。YX：8 × 2 = 16。",
+     "en": "XY: 5 × 5 = 25. YX: 8 × 2 = 16."
+    },
+    {
+     "zh": "穷举这三个单元的所有合法摆法：最小面积就是 16。",
+     "en": "Exhaustively trying every legal placement of these three cells: the smallest area is 16."
+    },
+    {
+     "zh": "所以一遍 XY 不是全局最优；换个布局，赢家也可能反过来。",
+     "en": "So one XY sequence is not a global optimum; with another layout the winner can flip."
+    }
+   ]
+  },
+  {
+   "id": "a06",
+   "scene": "rebuild",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "为什么要重建",
+    "en": "Why rebuild"
+   },
+   "lines": [
+    {
+     "zh": "X 步之后，A 和 B 落在同一列。",
+     "en": "After the X pass, A and B share a column."
+    },
+    {
+     "zh": "如果沿用输入上建的 Y 图：那时 A、B 在 X 上隔开，没有边 → B 落到 0，压在 A 上。",
+     "en": "Reuse the Y graph built on the input: there A and B were apart in X, no edge → B drops to 0, on top of A."
+    },
+    {
+     "zh": "在 X 之后的布局上重建：A → B，权 3，B 停在 y = 3。",
+     "en": "Rebuild on the layout after X: A → B with weight 3, and B stops at y = 3."
+    }
+   ]
+  },
+  {
+   "id": "a07",
+   "scene": "degenerate",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "边界情况",
+    "en": "Edge cases"
+   },
+   "lines": [
+    {
+     "zh": "空布局：0 个单元，包围盒为空，宽高面积都是 0。",
+     "en": "Empty layout: 0 cells, an empty box, width, height and area 0."
+    },
+    {
+     "zh": "一个单元：移到原点，尺寸不变。",
+     "en": "One cell: moved to the origin, size unchanged."
+    },
+    {
+     "zh": "原点不是 (0, 0) 时，下界从原点开始：A 到 (2, 1)。",
+     "en": "With an origin other than (0, 0) the bounds start there: A goes to (2, 1)."
+    }
+   ]
+  },
+  {
+   "id": "a08",
+   "scene": "repeat",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "扩展：重复到稳定",
+    "en": "Extension: repeat until stable"
+   },
+   "lines": [
+    {
+     "zh": "扩展（不是源算法）：把 XY 重复，直到没有单元再动，最多 4 轮。",
+     "en": "Extension (not the source algorithm): repeat XY until no cell moves, at most 4 rounds."
+    },
+    {
+     "zh": "这个例子第 2 轮就不动了：仍是 5 × 5。",
+     "en": "Here round 2 moves nothing: still 5 × 5."
+    },
+    {
+     "zh": "重复不会自动找到 8 × 2：每一遍都保留当前次序。",
+     "en": "Repeating does not find 8 × 2 by itself: every pass keeps the current order."
+    }
+   ]
+  },
+  {
+   "id": "a09",
+   "scene": "wires",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "导线不是单元",
+    "en": "A wire is not a cell"
+   },
+   "lines": [
+    {
+     "zh": "W 是零高度的导线：不移动，不算面积，不进约束。",
+     "en": "W is a zero-height wire: it does not move, has no area and is in no constraint."
+    },
+    {
+     "zh": "单元移动后，W 原来连的位置不再对得上：本课不声称保持电气连接。",
+     "en": "After the cells move, W no longer lines up with what it connected: this lesson does not claim to keep connections."
+    },
+    {
+     "zh": "导线的拉伸和拐弯，是下一个模块的内容。",
+     "en": "Stretching and jogging wires is the next module."
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "scene": "limits",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "局限",
+    "en": "Limits"
+   },
+   "lines": [
+    {
+     "zh": "只有平移：不改尺寸、不旋转、不换层。",
+     "en": "Translation only: no resizing, rotation or layer change."
+    },
+    {
+     "zh": "输入必须合法：这不是去重叠算法。",
+     "en": "The input must be legal: this is not an overlap remover."
+    },
+    {
+     "zh": "一次 XY 是启发式：不保证二维面积最小。",
+     "en": "One XY sequence is a heuristic: no guarantee of the smallest 2-D area."
+    },
+    {
+     "zh": "间距是简化模型：真实芯片还有更多设计规则。",
+     "en": "Spacing is a simplified model: real chips have many more design rules."
+    }
+   ]
+  }
+ ]
+}

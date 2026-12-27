@@ -1,0 +1,18 @@
+WIRE JOGS - narration script (English)
+Times are when each line starts in the video.
+
+[0:00.80]  Wire jogs. When cells move during compaction, wires must bend or stretch to stay connected.
+[0:07.60]  add_jog inserts a bend in a wire.
+[0:11.30]  stretch_wire_to_bbox retargets a horizontal wire to the union of the cells.
+[0:19.00]  Wire W runs from pin P on cell A to pin Q on cell C, from x equals 4 to 16.
+[0:26.00]  Compaction squeezes each gap from 4 to 1, so the chip shrinks from 20 to 14. But W is left dangling.
+[0:34.60]  Stretch fixes it. The end of W follows the moved cell, so Q x goes from 16 to 10.
+[0:42.50]  A wire is a list of points.
+[0:46.30]  Add jog inserts a new vertex above B, so W steps over the cell instead of grazing it.
+[0:54.60]  Now the challenge. Drag block C left to shrink W to 14, and keep the layout legal.
+[1:02.60]  A sweep line scans left to right. At each event, a constraint opens or closes.
+[1:08.40]  The constraint with no slack is the bottleneck. Here, it is the jog.
+[1:16.60]  In code: call add_jog on W, run compact_1d, then stretch_wire_to_bbox.
+[1:24.60]  Pitfall one: never delete the wire, or the net opens.
+[1:30.00]  Pitfall two: update y when you stretch, or the end misses the pin.
+[1:35.60]  Your turn: stretch, jog, and check the rules. Next lesson: shear lite.

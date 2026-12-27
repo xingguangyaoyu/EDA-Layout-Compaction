@@ -1,0 +1,19 @@
+{
+  "id": "06-wire-jogs",
+  "num": "06",
+  "title": {
+    "zh": "导线弯折与拉伸",
+    "en": "Wire Jogs & Stretch"
+  },
+  "lead": {
+    "zh": "在模块紧缩后修复连线跨度与弯折，完成视频检查点、扫描线回放与合法性复核。",
+    "en": "Repair wire spans and jogs after compaction with sequential checkpoints, sweep-line replay, and legality checks."
+  },
+  "facts": [
+    { "k": { "zh": "对象", "en": "Instance" }, "v": { "zh": "连线弯折 · 4 必做检查点", "en": "Wire jogs · 4 checkpoints" } },
+    { "k": { "zh": "内容", "en": "Contains" }, "v": { "zh": "视频检查点 · 挑战 · Python", "en": "Video · Challenges · Python" } },
+    { "k": { "zh": "作者", "en": "Source" }, "v": { "zh": "thy031", "en": "thy031" } }
+  ],
+  "kind": "iframe-stage",
+  "stageEmbed": "lessons/06-wire-jogs/index.html?embed=1"
+}

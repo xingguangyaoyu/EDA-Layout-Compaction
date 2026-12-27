@@ -1,0 +1,119 @@
+/* Generic, theme-token-driven unified video player skin.
+ * Override --uvp-* variables from your course theme — no hardcoded topic colors. */
+:root {
+  --uvp-bg: #111917;
+  --uvp-surface: #ffffff;
+  --uvp-ink: #172b29;
+  --uvp-muted: #5c706a;
+  --uvp-line: #d8dfd6;
+  --uvp-accent: #2d685f;
+  --uvp-accent-soft: #e6eee3;
+  --uvp-radius: 10px;
+}
+
+.uvp-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--uvp-surface);
+  border: 1px solid var(--uvp-line);
+  border-radius: var(--uvp-radius);
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.uvp-shell * { box-sizing: border-box; }
+.uvp-stage {
+  position: relative;
+  background: var(--uvp-bg);
+  line-height: 0;
+  cursor: pointer;
+}
+.uvp-stage video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  margin: 0 auto;
+  background: var(--uvp-bg);
+}
+.uvp-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--uvp-surface);
+  border-top: 1px solid var(--uvp-line);
+  color: var(--uvp-ink);
+  font-size: 13px;
+}
+.uvp-seek-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.uvp-seek {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--uvp-accent);
+  cursor: pointer;
+}
+.uvp-clock {
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--uvp-muted);
+  white-space: nowrap;
+}
+.uvp-ctrl-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.uvp-spacer { flex: 1 1 auto; }
+.uvp-btn, .uvp-speed {
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.2;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--uvp-line);
+  background: var(--uvp-surface);
+  color: var(--uvp-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.uvp-btn:hover, .uvp-speed:hover { background: var(--uvp-accent-soft); }
+.uvp-btn-play {
+  min-width: 68px;
+  font-weight: 650;
+  border-color: var(--uvp-accent);
+  background: var(--uvp-accent-soft);
+  color: var(--uvp-ink);
+}
+.uvp-shell:fullscreen {
+  background: var(--uvp-bg);
+  border: 0;
+  border-radius: 0;
+  height: 100vh;
+  width: 100vw;
+  justify-content: center;
+}
+.uvp-shell:fullscreen .uvp-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.uvp-shell:fullscreen .uvp-stage video {
+  max-height: calc(100vh - 96px);
+  max-width: 100%;
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .uvp-btn, .uvp-speed { min-height: 40px; }
+}

@@ -1,0 +1,98 @@
+{
+  "base": "http://127.0.0.1:8812/lessons/07-shear-lite/index.html",
+  "when": "2026-12-27T09:23:40.362Z",
+  "checks": [
+    {
+      "name": "host: #audio-lang and #sub-lang exist",
+      "pass": true,
+      "detail": "{\"audio\":[\"zh\",\"en\"],\"sub\":[\"zh\",\"en\",\"both\",\"off\"]}"
+    },
+    {
+      "name": "host: .stage-frame wraps #stage and #caption",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "host: seek max > 0",
+      "pass": true,
+      "detail": "duration=137.438"
+    },
+    {
+      "name": "caption: a speaking moment shows a visible caption",
+      "pass": true,
+      "detail": "t=43.98 text=\"换句话说，窗口使用的是严格开区间：只要对象的横向投影和窗口有正长度重叠，就会被"
+    },
+    {
+      "name": "caption: strip lies inside .stage-frame",
+      "pass": true,
+      "detail": "{\"fb\":850,\"ft\":284,\"ct\":797,\"cb\":850,\"fh\":567,\"ch\":53}"
+    },
+    {
+      "name": "subtitle: another language text appears, audio untouched",
+      "pass": true,
+      "detail": "{\"before\":\"换句话说，窗口使用的是严格开区间：只要对象的横向\",\"after\":\"In plain words, the band is a strict ope\",\"dt\":0,\"lang\":\"zh\"}"
+    },
+    {
+      "name": "subtitle: off hides the strip without touching audio",
+      "pass": true,
+      "detail": "{\"hidden\":true}"
+    },
+    {
+      "name": "audio: track changes, stage language follows, same scene is kept",
+      "pass": true,
+      "detail": "{\"scene\":\"hit-rule\",\"srcBefore\":\"zh.m4a?v=7a73e93372\",\"srcAfter\":\"en.m4a?v=f660893427\",\"lang\":\"en\",\"dur\":128.366}"
+    },
+    {
+      "name": "audio: caption language stays what the subtitle select says",
+      "pass": true,
+      "detail": "{\"sub\":\"zh\",\"audio\":\"en\"}"
+    },
+    {
+      "name": "fullscreen: 3:2 frame fits the viewport",
+      "pass": true,
+      "detail": "{\"frame\":{\"t\":7,\"l\":117,\"w\":1206,\"h\":804,\"b\":811},\"v\":[1440,900]}"
+    },
+    {
+      "name": "fullscreen: caption stays inside the viewport, above controls",
+      "pass": true,
+      "detail": "{\"cap\":{\"t\":749,\"l\":117,\"w\":1206,\"h\":62,\"b\":811},\"ctrl\":{\"t\":819,\"l\":0,\"w\":1440,\"h\":81,\"b\":900},\"hidden\":false,\"text\":\"换句话说，窗口使用的是严格开区间：只要对象的横向投影和窗口有正长度重叠，就会被选\"}"
+    },
+    {
+      "name": "fullscreen: frame aspect is 3:2 (960x640)",
+      "pass": true,
+      "detail": "aspect=1.500"
+    },
+    {
+      "name": "chapters: at least two chapter buttons exist",
+      "pass": true,
+      "detail": "{\"count\":5,\"label\":\"0:00 1. 为什么需要局部剪切0:25 2. 开区间相交\"}"
+    },
+    {
+      "name": "checkpoint: playing into it opens the question (thinking)",
+      "pass": true,
+      "detail": "{\"open\":true,\"phase\":\"thinking\",\"title\":\"执行 shear_channel_lite(tiny_compact, 7, 1\",\"choices\":3,\"capHidden\":true}"
+    },
+    {
+      "name": "mobile 390: no horizontal overflow",
+      "pass": true,
+      "detail": "{\"overflowX\":0,\"capFont\":14,\"frameW\":360,\"vw\":390}"
+    },
+    {
+      "name": "mobile 390: caption font >= 12px",
+      "pass": true,
+      "detail": "font=14"
+    },
+    {
+      "name": "console: no errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "network: no 4xx/5xx or failed requests",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "failures": 0,
+  "shots": "D:\\Documents\\SJTU\\classes\\VLSI\\compaction-studio\\site\\lessons\\07-shear-lite\\evidence\\r2"
+}

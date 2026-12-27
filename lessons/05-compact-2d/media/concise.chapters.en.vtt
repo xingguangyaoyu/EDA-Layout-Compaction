@@ -1,0 +1,53 @@
+WEBVTT
+
+k01
+00:00:00.000 --> 00:00:16.500
+The problem · Opening
+
+k02
+00:00:16.500 --> 00:00:44.450
+The problem · Input and output
+
+k03
+00:00:44.450 --> 00:01:08.800
+The problem · What legal means
+
+k06
+00:01:08.800 --> 00:01:08.950
+One pass · Longest paths
+
+k07
+00:01:08.950 --> 00:01:28.350
+One pass · The execution table
+
+k08
+00:01:28.350 --> 00:01:50.000
+Two passes and metrics · Rebuild, then Y
+
+k09
+00:01:50.000 --> 00:02:18.150
+Two passes and metrics · Metrics, separately
+
+k10
+00:02:18.150 --> 00:02:48.700
+Why it works · Pseudocode
+
+k11
+00:02:48.700 --> 00:03:19.000
+Why it works · Why it is legal
+
+k12
+00:03:19.000 --> 00:03:43.450
+Why it works · Complexity
+
+k13
+00:03:43.450 --> 00:04:07.500
+Pitfalls · The missing constraint
+
+k14
+00:04:07.500 --> 00:04:30.650
+Pitfalls · Order matters
+
+k15
+00:04:30.650 --> 00:04:53.300
+Summary · Summary

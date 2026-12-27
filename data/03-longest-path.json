@@ -1,0 +1,46 @@
+{
+  "id": "03-longest-path",
+  "num": "03",
+  "title": {
+    "zh": "最长路径、ALAP 松弛与正权环",
+    "en": "Longest Paths, ALAP Slack & Positive Cycles"
+  },
+  "lead": {
+    "zh": "理解为何压紧版图要求最长路径而非最短路，用 ALAP 算 Slack，并用 Bellman-Ford 判定上界负权边与正权环。",
+    "en": "See why compaction uses longest paths, compute ALAP slack, and detect infeasible positive cycles under upper bounds."
+  },
+  "facts": [
+    {
+      "k": {
+        "zh": "对象",
+        "en": "Instance"
+      },
+      "v": {
+        "zh": "讲解 5 模块 · 实验 6 模块",
+        "en": "5-cell lecture · 6-cell lab"
+      }
+    },
+    {
+      "k": {
+        "zh": "内容",
+        "en": "Contains"
+      },
+      "v": {
+        "zh": "互动动画 4:14 · 双语配音 · 6 题",
+        "en": "4:14 interactive · Bilingual · 6-item quiz"
+      }
+    },
+    {
+      "k": {
+        "zh": "作者",
+        "en": "Source"
+      },
+      "v": {
+        "zh": "xingguangyaoyu",
+        "en": "xingguangyaoyu"
+      }
+    }
+  ],
+  "kind": "iframe-stage",
+  "stageEmbed": "lessons/03-longest-path/index.html?embed=1"
+}

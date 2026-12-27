@@ -1,0 +1,492 @@
+{
+  "schema": "utterances-v1",
+  "id": "compaction-lesson07-shear-lite",
+  "readingRules": "reading-rules-2026-12-12.1",
+  "voices": {
+    "zh": "zh-CN-XiaoyiNeural",
+    "en": "en-GB-SoniaNeural"
+  },
+  "rate": "+0%",
+  "title": {
+    "zh": "Layout Compaction 第 07 课 · 通道剪切（Shear / Channel Lite）",
+    "en": "Layout Compaction Lesson 07 · Shear / Channel Lite"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": {
+        "zh": "为什么需要局部剪切",
+        "en": "Why local shear"
+      }
+    },
+    {
+      "id": 2,
+      "title": {
+        "zh": "开区间相交判定",
+        "en": "Strict overlap rule"
+      }
+    },
+    {
+      "id": 3,
+      "title": {
+        "zh": "导线误卷入（反直觉）",
+        "en": "Wire side-effect"
+      }
+    },
+    {
+      "id": 4,
+      "title": {
+        "zh": "边界与间距复核",
+        "en": "Boundaries & legality"
+      }
+    },
+    {
+      "id": 5,
+      "title": {
+        "zh": "换一张版图去实验",
+        "en": "Transfer lab handoff"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "key": "why-shear",
+      "chapter": 1,
+      "title": {
+        "zh": "为什么需要局部剪切",
+        "en": "Why local shear"
+      },
+      "view": "why",
+      "params": {
+        "allowTrial": false
+      },
+      "utterances": {
+        "zh": [
+          {
+            "id": "s1-0",
+            "displayText": "上一课我们学会了在单元移动后拉伸或弯折单根导线；但如果只是想给局部腾出一格空间、又不想再算一遍全芯片压缩，怎么办？",
+            "speechText": "上一课我们学会了在单元移动后拉伸或弯折单根导线；但如果只是想给局部腾出一格空间、又不想再算一遍全芯片压缩，怎么办？"
+          },
+          {
+            "id": "s1-1",
+            "displayText": "这时候，不需要把整张版图推倒重排，用一次局部的通道剪切就能搞定。",
+            "speechText": "这时候，不需要把整张版图推倒重排，用一次局部的通道剪切就能搞定。"
+          },
+          {
+            "id": "s1-2",
+            "displayText": "其实不用。在官方示例里，三个单元 A、B、C 和横跨第 7 行的导线 W 已经就位。",
+            "speechText": "其实不用。在官方示例里，三个单元 A、B、C 和横跨第 7 行的导线 W 已经就位。"
+          },
+          {
+            "id": "s1-3",
+            "displayText": "通道剪切只在横轴上划一个局部窗口，把窗口里的对象统一上下平移 delta y，做一次低成本的局部微调。",
+            "speechText": "通道剪切只在横轴上划一个局部窗口，把窗口里的对象统一上下平移 delta y，做一次低成本的局部微调。"
+          }
+        ],
+        "en": [
+          {
+            "id": "s1-0",
+            "displayText": "In the previous lesson we stretched and jogged a single wire after cells moved; what if we just need one local row of breathing room without re-compacting the whole chip?",
+            "speechText": "In the previous lesson we stretched and jogged a single wire after cells moved; what if we just need one local row of breathing room without re-compacting the whole chip?"
+          },
+          {
+            "id": "s1-1",
+            "displayText": "That is when a local channel shear shines — a targeted vertical shift instead of rebuilding the whole layout.",
+            "speechText": "That is when a local channel shear shines — a targeted vertical shift instead of rebuilding the whole layout."
+          },
+          {
+            "id": "s1-2",
+            "displayText": "Not always. On the official tiny compact layout, cells A, B, C and wire W along y equals 7 are already placed.",
+            "speechText": "Not always. On the official tiny compact layout, cells A, B, C and wire W along y equals 7 are already placed."
+          },
+          {
+            "id": "s1-3",
+            "displayText": "Channel shear picks a narrow horizontal band from x low to x high, and shifts intersecting objects vertically by delta y, a fast local tweak.",
+            "speechText": "Channel shear picks a narrow horizontal band from x low to x high, and shifts intersecting objects vertically by delta y, a fast local tweak."
+          }
+        ]
+      },
+      "cues": {
+        "zh": [
+          {
+            "action": "showBase",
+            "utterance": "s1-2",
+            "phrase": "三个单元 A"
+          },
+          {
+            "action": "sweepBand",
+            "utterance": "s1-3",
+            "phrase": "局部窗口"
+          },
+          {
+            "action": "nudgePreview",
+            "utterance": "s1-3",
+            "phrase": "上下平移"
+          }
+        ],
+        "en": [
+          {
+            "action": "showBase",
+            "utterance": "s1-2",
+            "phrase": "cells A"
+          },
+          {
+            "action": "sweepBand",
+            "utterance": "s1-3",
+            "phrase": "horizontal band"
+          },
+          {
+            "action": "nudgePreview",
+            "utterance": "s1-3",
+            "phrase": "shifts intersecting"
+          }
+        ]
+      }
+    },
+    {
+      "key": "hit-rule",
+      "chapter": 2,
+      "title": {
+        "zh": "开区间相交判定",
+        "en": "Strict overlap rule"
+      },
+      "view": "hit",
+      "params": {
+        "allowTrial": false
+      },
+      "utterances": {
+        "zh": [
+          {
+            "id": "s2-1",
+            "displayText": "先看剪切函数的判定条件：只有当对象右边界不大于左窗线，或者左边界不小于右窗线时，才会跳过。",
+            "speechText": "先看剪切函数的判定条件：只有当对象右边界不大于左窗线，或者左边界不小于右窗线时，才会跳过。"
+          },
+          {
+            "id": "s2-2",
+            "displayText": "换句话说，窗口使用的是严格开区间：只要对象的横向投影和窗口有正长度重叠，就会被选中。",
+            "speechText": "换句话说，窗口使用的是严格开区间：只要对象的横向投影和窗口有正长度重叠，就会被选中。"
+          },
+          {
+            "id": "s2-3",
+            "displayText": "如果把窗口定在 7 到 13，单元 A 的右边界是 4，跳过；单元 C 的左边界是 16，也跳过。",
+            "speechText": "如果把窗口定在 7 到 13，单元 A 的右边界是 4，跳过；单元 C 的左边界是 16，也跳过。"
+          }
+        ],
+        "en": [
+          {
+            "id": "s2-1",
+            "displayText": "Check the exact rule in solvers dot p y: skip an object only when x one is at most x low, or x zero is at least x high.",
+            "speechText": "Check the exact rule in solvers dot p y: skip an object only when x one is at most x low, or x zero is at least x high."
+          },
+          {
+            "id": "s2-2",
+            "displayText": "In plain words, the band is a strict open interval: any positive horizontal overlap gets selected.",
+            "speechText": "In plain words, the band is a strict open interval: any positive horizontal overlap gets selected."
+          },
+          {
+            "id": "s2-3",
+            "displayText": "For band 7 to 13, cell A ends at 4 so it is skipped, and cell C starts at 16 so it is skipped too.",
+            "speechText": "For band 7 to 13, cell A ends at 4 so it is skipped, and cell C starts at 16 so it is skipped too."
+          }
+        ]
+      },
+      "cues": {
+        "zh": [
+          {
+            "action": "showBand",
+            "utterance": "s2-2",
+            "phrase": "严格开区间"
+          },
+          {
+            "action": "skipA",
+            "utterance": "s2-3",
+            "phrase": "单元 A 的右边界是 4"
+          },
+          {
+            "action": "skipC",
+            "utterance": "s2-3",
+            "phrase": "单元 C 的左边界是 16"
+          }
+        ],
+        "en": [
+          {
+            "action": "showBand",
+            "utterance": "s2-2",
+            "phrase": "strict open interval"
+          },
+          {
+            "action": "skipA",
+            "utterance": "s2-3",
+            "phrase": "cell A ends at 4"
+          },
+          {
+            "action": "skipC",
+            "utterance": "s2-3",
+            "phrase": "cell C starts at 16"
+          }
+        ]
+      }
+    },
+    {
+      "key": "wire-surprise",
+      "chapter": 3,
+      "title": {
+        "zh": "导线误卷入（反直觉）",
+        "en": "Wire side-effect"
+      },
+      "view": "surprise",
+      "params": {
+        "allowTrial": false
+      },
+      "utterances": {
+        "zh": [
+          {
+            "id": "s3-1",
+            "displayText": "现在执行官方演示调用：窗口 7 到 13，纵向偏移加 1。你觉得只移动了单元 B 吗？",
+            "speechText": "现在执行官方演示调用：窗口 7 到 13，纵向偏移加 1。你觉得只移动了单元 B 吗？"
+          },
+          {
+            "id": "s3-2",
+            "displayText": "看上方第 7 行：导线 W 的横向区间是 4 到 16，完整横跨了这个窗口！",
+            "speechText": "看上方第 7 行：导线 W 的横向区间是 4 到 16，完整横跨了这个窗口！"
+          },
+          {
+            "id": "s3-3",
+            "displayText": "所以移动清单里其实是 B 和 W 两个对象：B 升到了第 3 到第 6 行，导线 W 也被一起拽到了第 8 行。",
+            "speechText": "所以移动清单里其实是 B 和 W 两个对象：B 升到了第 3 到第 6 行，导线 W 也被一起拽到了第 8 行。"
+          }
+        ],
+        "en": [
+          {
+            "id": "s3-1",
+            "displayText": "Now run the official call: shear from 7 to 13, shift plus 1. Did only cell B move?",
+            "speechText": "Now run the official call: shear from 7 to 13, shift plus 1. Did only cell B move?"
+          },
+          {
+            "id": "s3-2",
+            "displayText": "Look up at y equals 7: wire W spans 4 to 16, cutting straight across our window.",
+            "speechText": "Look up at y equals 7: wire W spans 4 to 16, cutting straight across our window."
+          },
+          {
+            "id": "s3-3",
+            "displayText": "So the moved list is actually B and W. Cell B lifts to rows 3 to 6, and wire W gets dragged up to y equals 8 as well.",
+            "speechText": "So the moved list is actually B and W. Cell B lifts to rows 3 to 6, and wire W gets dragged up to y equals 8 as well."
+          }
+        ]
+      },
+      "cues": {
+        "zh": [
+          {
+            "action": "highlightW",
+            "utterance": "s3-2",
+            "phrase": "导线 W 的横向区间"
+          },
+          {
+            "action": "shiftBW",
+            "utterance": "s3-3",
+            "phrase": "移动清单里其实是"
+          },
+          {
+            "action": "settleBW",
+            "utterance": "s3-3",
+            "phrase": "拽到了第 8 行"
+          }
+        ],
+        "en": [
+          {
+            "action": "highlightW",
+            "utterance": "s3-2",
+            "phrase": "wire W spans"
+          },
+          {
+            "action": "shiftBW",
+            "utterance": "s3-3",
+            "phrase": "moved list is actually"
+          },
+          {
+            "action": "settleBW",
+            "utterance": "s3-3",
+            "phrase": "dragged up to y"
+          }
+        ]
+      },
+      "question": {
+        "zh": {
+          "prompt": "执行 shear_channel_lite(tiny_compact, 7, 13, +1) 后，moved 列表包含哪些对象？",
+          "choices": [
+            "只有 B",
+            "B 和 W",
+            "A、B 和 W"
+          ],
+          "replies": [
+            "再抬头看第 7 行：导线 W 的横坐标是 4..16，与 (7, 13) 正好相交，所以它也会被一起平移。",
+            "答对了！函数遍历的是包含导线在内的全部对象，B 与 W 都和 (7, 13) 有正重叠。",
+            "A 的右边界在 4，严格小于窗口左边界 7，因此 A 不会动；只有 B 和 W 会动。"
+          ]
+        },
+        "en": {
+          "prompt": "After shear_channel_lite(tiny_compact, 7, 13, +1), which objects are in moved?",
+          "choices": [
+            "Only B",
+            "B and W",
+            "A, B, and W"
+          ],
+          "replies": [
+            "Look up at y = 7: wire W spans [4, 16], overlapping (7, 13), so it moves too.",
+            "Correct! The function iterates over every object including wires, so both B and W move.",
+            "Cell A ends at 4, strictly left of 7, so A stays put. Only B and W move."
+          ]
+        },
+        "answer": 1
+      }
+    },
+    {
+      "key": "legality",
+      "chapter": 4,
+      "title": {
+        "zh": "边界与间距复核",
+        "en": "Boundaries & legality"
+      },
+      "view": "legality",
+      "params": {
+        "allowTrial": false
+      },
+      "utterances": {
+        "zh": [
+          {
+            "id": "s4-1",
+            "displayText": "把窗口贴着 B 的右边界取 12 到 16：由于开区间不含端点，B 被跳过，最终只有 W 移动。",
+            "speechText": "把窗口贴着 B 的右边界取 12 到 16：由于开区间不含端点，B 被跳过，最终只有 W 移动。"
+          },
+          {
+            "id": "s4-2",
+            "displayText": "更关键的是，局部剪切后必须重新检查间距合法性：这个函数不会自动插入导线弯折，也可能和相邻单元冲突或越过芯片边界。",
+            "speechText": "更关键的是，局部剪切后必须重新检查间距合法性：这个函数不会自动插入导线弯折，也可能和相邻单元冲突或越过芯片边界。"
+          },
+          {
+            "id": "s4-3",
+            "displayText": "记住工程边界：参考代码里的剪切只是教学版刚体平移，真正的工业工具还会同步维护连线连通性和多层通孔约束。",
+            "speechText": "记住工程边界：参考代码里的剪切只是教学版刚体平移，真正的工业工具还会同步维护连线连通性和多层通孔约束。"
+          }
+        ],
+        "en": [
+          {
+            "id": "s4-1",
+            "displayText": "Place the band right against B's edge at 12 to 16: because the interval is open, B is skipped and only W moves.",
+            "speechText": "Place the band right against B's edge at 12 to 16: because the interval is open, B is skipped and only W moves."
+          },
+          {
+            "id": "s4-2",
+            "displayText": "Always re-check legality after a shear: rigid shifts do not insert wire jogs automatically, and they can break spacing or chip bounds.",
+            "speechText": "Always re-check legality after a shear: rigid shifts do not insert wire jogs automatically, and they can break spacing or chip bounds."
+          },
+          {
+            "id": "s4-3",
+            "displayText": "Keep the scope honest: shear channel lite is a teaching rigid shift, whereas production tools also preserve connectivity and via stacks.",
+            "speechText": "Keep the scope honest: shear channel lite is a teaching rigid shift, whereas production tools also preserve connectivity and via stacks."
+          }
+        ]
+      },
+      "cues": {
+        "zh": [
+          {
+            "action": "boundaryBand",
+            "utterance": "s4-1",
+            "phrase": "取 12 到 16"
+          },
+          {
+            "action": "showMargins",
+            "utterance": "s4-2",
+            "phrase": "重新检查间距合法性"
+          },
+          {
+            "action": "scopeNote",
+            "utterance": "s4-3",
+            "phrase": "教学版刚体平移"
+          }
+        ],
+        "en": [
+          {
+            "action": "boundaryBand",
+            "utterance": "s4-1",
+            "phrase": "12 to 16"
+          },
+          {
+            "action": "showMargins",
+            "utterance": "s4-2",
+            "phrase": "re-check legality"
+          },
+          {
+            "action": "scopeNote",
+            "utterance": "s4-3",
+            "phrase": "teaching rigid shift"
+          }
+        ]
+      }
+    },
+    {
+      "key": "to-lab",
+      "chapter": 5,
+      "title": {
+        "zh": "换一张版图去实验",
+        "en": "Transfer lab handoff"
+      },
+      "view": "handoff",
+      "params": {
+        "allowTrial": false
+      },
+      "utterances": {
+        "zh": [
+          {
+            "id": "s5-1",
+            "displayText": "接下来换一张全新的 4 单元版图，包含 P、Q、R、U 和导线 M。目标是把 Q 和 R 的纵向间距拉大到至少 2。",
+            "speechText": "接下来换一张全新的 4 单元版图，包含 P、Q、R、U 和导线 M。目标是把 Q 和 R 的纵向间距拉大到至少 2。"
+          },
+          {
+            "id": "s5-2",
+            "displayText": "限制很明确：不许移动 P 和 U，导线 M 不能顶出第 8 行，而且剪切后所有单元必须合法。往下拖窗口亲自试试吧。",
+            "speechText": "限制很明确：不许移动 P 和 U，导线 M 不能顶出第 8 行，而且剪切后所有单元必须合法。往下拖窗口亲自试试吧。"
+          }
+        ],
+        "en": [
+          {
+            "id": "s5-1",
+            "displayText": "Now switch to a new 4-cell layout with P, Q, R, U and wire M. Your goal is to open the vertical gap between Q and R to at least 2.",
+            "speechText": "Now switch to a new 4-cell layout with P, Q, R, U and wire M. Your goal is to open the vertical gap between Q and R to at least 2."
+          },
+          {
+            "id": "s5-2",
+            "displayText": "Constraints: keep P and U fixed, keep wire M at or below y equals 8, and stay legal inside the chip. Scroll down and find a clean shear band.",
+            "speechText": "Constraints: keep P and U fixed, keep wire M at or below y equals 8, and stay legal inside the chip. Scroll down and find a clean shear band."
+          }
+        ]
+      },
+      "cues": {
+        "zh": [
+          {
+            "action": "showLabChip",
+            "utterance": "s5-1",
+            "phrase": "全新的 4 单元版图"
+          },
+          {
+            "action": "highlightGoal",
+            "utterance": "s5-2",
+            "phrase": "导线 M 不能顶出"
+          }
+        ],
+        "en": [
+          {
+            "action": "showLabChip",
+            "utterance": "s5-1",
+            "phrase": "new 4-cell layout"
+          },
+          {
+            "action": "highlightGoal",
+            "utterance": "s5-2",
+            "phrase": "keep wire M"
+          }
+        ]
+      }
+    }
+  ]
+}

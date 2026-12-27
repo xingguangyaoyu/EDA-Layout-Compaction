@@ -1,0 +1,279 @@
+/* Subtle token alignment for already warm-paper lessons (L02, L04, L05, L08, L09) */
+:root {
+  --paper-ink-bg: #f2f3ed;
+  --paper-ink-card: #fcfcf8;
+  --paper-ink-text: #172b29;
+  --paper-ink-accent: #2d685f;
+}
+body {
+  background-color: #f2f3ed;
+}
+/* Ensure nested headers sit cleanly below the shared #lc-topbar */
+.lc-topbar + .lc-ext-banner + header,
+.lc-topbar + header {
+  position: relative !important;
+  top: 0 !important;
+}
+/* Never leave scroll-reveal sections invisible when jumping straight to #film or #lab */
+.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+/* Clean embed mode inside canonical lesson.html — strictly scoped per lesson */
+html.lc-embed, html.lc-embed body { height: auto !important; min-height: 0 !important; overflow: hidden !important; }
+html.lc-embed .lc-topbar,
+html.lc-embed .lc-lesson-footer,
+html.lc-embed .skip,
+html.lc-embed .skip-link {
+  display: none !important;
+}
+
+/* L02 Constraint Graphs embed: unified Option-B light paper-ink workbench */
+html.lc-embed[data-lc-lesson="02-constraint-graph"] header.topbar,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .hero,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .subnav,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .readbar,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] #film,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] #overview,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] #foundations,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] #longest-path,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] #pitfalls,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] #quiz,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] #studio .section-head,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] footer {
+  display: none !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] body { background: #fcfcf8 !important; color: #172b29 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] #studio {
+  display: block !important;
+  background: #fcfcf8 !important;
+  color: #172b29 !important;
+  padding: 0 !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] #studio .container {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-shell {
+  background: #fcfcf8 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 18px 22px 22px !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-top {
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid #e6eae2 !important;
+  margin-bottom: 14px !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .step-btn {
+  background: #f4f6f1 !important;
+  border: 1px solid #d5ddd3 !important;
+  color: #3d544d !important;
+  padding: 6px 12px 6px 8px !important;
+  font-size: 12.5px !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .step-btn b {
+  width: 19px !important; height: 19px !important; font-size: 10.5px !important;
+  background: #e1e8de !important; color: #2f4640 !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .step-btn:hover { border-color: #2d685f !important; color: #172b29 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .step-btn.active {
+  background: #fff8ea !important; border-color: #b45309 !important; color: #8a4a07 !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .step-btn.active b { background: #b45309 !important; color: #fcfcf8 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .step-btn.done:not(.active) b { background: #dceae2 !important; color: #1e4d46 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .st-btn {
+  background: #fcfcf8 !important; border: 1px solid #c6d0c6 !important; color: #172b29 !important;
+  border-radius: 7px !important; padding: 6px 13px !important; font-size: 12.5px !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .st-btn:hover { background: #edf3ec !important; border-color: #2d685f !important; }
+/* Amber current-step guide banner matching L03 .lab-now */
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-guide {
+  background: #fffaf0 !important;
+  border: 1px solid #e6d4b3 !important;
+  border-left: 4px solid #b45309 !important;
+  border-radius: 0 10px 10px 0 !important;
+  padding: 12px 16px !important;
+  margin-bottom: 14px !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .sg-index {
+  background: #f8e8c8 !important; color: #8a4a07 !important; border-radius: 5px !important; padding: 3px 8px !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-guide h3 {
+  font-family: system-ui, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif !important;
+  font-size: 16px !important; color: #172b29 !important; margin-bottom: 2px !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-guide p { color: #3d524c !important; font-size: 13.5px !important; }
+/* Light paper-ink workbench cards */
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-view,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-inspector,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-controls,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-table-wrap,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-tasks {
+  background: #fcfcf8 !important;
+  border: 1px solid #dde3da !important;
+  border-radius: 10px !important;
+  color: #172b29 !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .view-head,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .insp-kicker,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .ctrl-label,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-table-wrap .table-head,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-tasks .tasks-head { color: #5c706a !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .view-head span:last-child { color: #2d685f !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-table-wrap .table-head span:last-child,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .studio-tasks .tasks-head span:last-child { color: #b45309 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .node-text { fill: #172b29 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .coord-chip { fill: #b45309 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .axis-tick,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .axis-label { fill: #5c706a !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .gnode:hover .node-box { stroke: #b45309 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .gnode.selected .node-box { stroke: #b45309 !important; filter: none !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .edge:hover .edge-line,
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .edge.selected .edge-line { filter: none !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .edge.selected .edge-tag rect { stroke: #172b29 !important; }
+/* Inspector & Controls */
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .insp-eq { color: #172b29 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .insp-eq .num { color: #b45309 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .insp-eq .op { color: #2d685f !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .insp-values { color: #4a605a !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .insp-values b { color: #172b29 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .insp-note { color: #455b55 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .insp-slack { background: #fff4e5 !important; color: #92400e !important; border-color: #e6c697 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .insp-slack.tight { background: #e6eee7 !important; color: #1d4a43 !important; border-color: #b7ceb8 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .insp-empty-ic { background: #f8e8c8 !important; color: #b45309 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .insp-empty b {
+  font-family: system-ui, "Segoe UI", "Noto Sans SC", sans-serif !important;
+  font-size: 15.5px !important; color: #172b29 !important;
+}
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .insp-empty span { color: #526861 !important; font-size: 13px !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .fam-badge.size { background: #e6eee7 !important; color: #1f5c52 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .fam-badge.spacing { background: #fff4e5 !important; color: #92400e !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .fam-badge.anchor { background: #efeaf8 !important; color: #5b3f96 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .seg { background: #f1f4ee !important; border-color: #d5ddd3 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .seg button { color: #465d56 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .seg button:hover { color: #172b29 !important; background: #e5ece4 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .seg button.on { background: #2d685f !important; color: #fcfcf8 !important; }
+/* Ledger table & Tasks */
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .edge-table th { background: #f4f6f1 !important; color: #5c706a !important; border-bottom-color: #d8dfd6 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .edge-table td { color: #223834 !important; border-bottom-color: #e9ede6 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .edge-table tbody tr:hover { background: #f2f6f0 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .edge-table tbody tr.selected { background: #fff6e6 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .st.tight { background: #e6eee7 !important; color: #1d4a43 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .st.slack { background: #fff4e5 !important; color: #92400e !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .edge-table-empty { color: #617771 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .task { color: #465d56 !important; border-bottom-color: #e9ede6 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .task .box { border-color: #bcc8bd !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .task.done { color: #172b29 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .task.done .box { background: #2d685f !important; border-color: #2d685f !important; color: #fcfcf8 !important; }
+html.lc-embed[data-lc-lesson="02-constraint-graph"] .task-note { color: #6c807a !important; border-top-color: #dde3da !important; }
+
+/* L03 Longest Path embed: hide only inner header/hero/footer, keep #watch + #lab + #quiz-section */
+html.lc-embed[data-lc-lesson="03-longest-path"] header.topbar,
+html.lc-embed[data-lc-lesson="03-longest-path"] .hero,
+html.lc-embed[data-lc-lesson="03-longest-path"] footer {
+  display: none !important;
+}
+html.lc-embed[data-lc-lesson="03-longest-path"] body {
+  background: #f2f3ed !important;
+}
+html.lc-embed[data-lc-lesson="03-longest-path"] #watch {
+  background: linear-gradient(180deg, #0f211e 0%, #162c28 100%) !important;
+  padding: 20px 0 24px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+html.lc-embed[data-lc-lesson="03-longest-path"] .player {
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 22px 54px -24px rgba(0, 0, 0, 0.65) !important;
+}
+html.lc-embed[data-lc-lesson="03-longest-path"] .side-body {
+  padding: 4px 0 !important;
+}
+html.lc-embed[data-lc-lesson="03-longest-path"] .chapters {
+  gap: 0 !important;
+}
+html.lc-embed[data-lc-lesson="03-longest-path"] .chapters button {
+  border: 0 !important;
+  border-left: 3px solid transparent !important;
+  border-bottom: 1px solid #edf0ea !important;
+  border-radius: 0 !important;
+  padding: 9px 14px 9px 12px !important;
+}
+html.lc-embed[data-lc-lesson="03-longest-path"] .chapters button[aria-current=true] {
+  background: #e6efe7 !important;
+  border-left-color: #2d685f !important;
+  color: #14332e !important;
+}
+
+/* L04 1-D Compaction embed: keep 5 animated lessons + lab + implement + quiz */
+html.lc-embed[data-lc-lesson="04-compact-1d"] header.top,
+html.lc-embed[data-lc-lesson="04-compact-1d"] .hero,
+html.lc-embed[data-lc-lesson="04-compact-1d"] .lessons-head,
+html.lc-embed[data-lc-lesson="04-compact-1d"] footer { display: none !important; }
+html.lc-embed[data-lc-lesson="04-compact-1d"] #lessons { padding-top: 16px !important; }
+
+/* L05 2-D Sequential Compaction embed: hide duplicate topbar/hero/module-nav/footer */
+html.lc-embed[data-lc-lesson="05-compact-2d"] header.topbar,
+html.lc-embed[data-lc-lesson="05-compact-2d"] header.mod-hero,
+html.lc-embed[data-lc-lesson="05-compact-2d"] nav.module-nav,
+html.lc-embed[data-lc-lesson="05-compact-2d"] footer { display: none !important; }
+html.lc-embed[data-lc-lesson="05-compact-2d"] #films.dark,
+html.lc-embed[data-lc-lesson="05-compact-2d"] #lab.dark {
+  background: linear-gradient(180deg, #0f211e 0%, #162c28 100%) !important;
+}
+
+/* L06 Wire Jogs embed: preserve sequential 1->4 lab checkpoints inside video player */
+html.lc-embed[data-lc-lesson="06-wire-jogs"] header.site-header,
+html.lc-embed[data-lc-lesson="06-wire-jogs"] .hero,
+html.lc-embed[data-lc-lesson="06-wire-jogs"] footer { display: none !important; }
+html.lc-embed[data-lc-lesson="06-wire-jogs"] body { background: #f2f3ed !important; }
+html.lc-embed[data-lc-lesson="06-wire-jogs"] main { padding-top: 16px !important; }
+
+/* L07 Shear Lite embed: identical visual alignment to L03 */
+html.lc-embed[data-lc-lesson="07-shear-lite"] header.topbar,
+html.lc-embed[data-lc-lesson="07-shear-lite"] .hero,
+html.lc-embed[data-lc-lesson="07-shear-lite"] footer { display: none !important; }
+html.lc-embed[data-lc-lesson="07-shear-lite"] body { background: #f2f3ed !important; }
+html.lc-embed[data-lc-lesson="07-shear-lite"] #watch {
+  background: linear-gradient(180deg, #0f211e 0%, #162c28 100%) !important;
+  padding: 20px 0 24px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+html.lc-embed[data-lc-lesson="07-shear-lite"] .player {
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 22px 54px -24px rgba(0, 0, 0, 0.65) !important;
+}
+html.lc-embed[data-lc-lesson="07-shear-lite"] .side-body { padding: 4px 0 !important; }
+html.lc-embed[data-lc-lesson="07-shear-lite"] .chapters { gap: 0 !important; }
+html.lc-embed[data-lc-lesson="07-shear-lite"] .chapters button {
+  border: 0 !important;
+  border-left: 3px solid transparent !important;
+  border-bottom: 1px solid #edf0ea !important;
+  border-radius: 0 !important;
+  padding: 9px 14px 9px 12px !important;
+}
+html.lc-embed[data-lc-lesson="07-shear-lite"] .chapters button[aria-current=true] {
+  background: #e6efe7 !important;
+  border-left-color: #2d685f !important;
+  color: #14332e !important;
+}
+
+/* L08 Live 2D embed: hide duplicate header/intro/footer, keep live-drag DAG & sandbox */
+html.lc-embed[data-lc-lesson="08-live-2d"] header,
+html.lc-embed[data-lc-lesson="08-live-2d"] .intro,
+html.lc-embed[data-lc-lesson="08-live-2d"] footer { display: none !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] body { background: #f2f3ed !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #film { padding-top: 16px !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #filmFile { background: #2d685f !important; }
+
+/* L09 Sequential Capstone embed: hide duplicate header/intro/footer, keep Silicon Studio player + 3 inline labs */
+html.lc-embed[data-lc-lesson="09-sequential"] header,
+html.lc-embed[data-lc-lesson="09-sequential"] .intro,
+html.lc-embed[data-lc-lesson="09-sequential"] footer { display: none !important; }
+html.lc-embed[data-lc-lesson="09-sequential"] body { background: #f2f3ed !important; }
+html.lc-embed[data-lc-lesson="09-sequential"] main.wrap { padding-top: 16px !important; }

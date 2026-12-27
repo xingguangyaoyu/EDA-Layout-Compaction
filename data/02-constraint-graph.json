@@ -1,0 +1,528 @@
+{
+  "id": "02-constraint-graph",
+  "num": "02",
+  "title": {
+    "zh": "约束图建模",
+    "en": "Constraint Graph Modeling"
+  },
+  "lead": {
+    "zh": "把版图矩形左右边界拆成节点，将尺寸、间距与锚点翻译成有向不等式 dst ≥ src + w。",
+    "en": "Split cell edges into L/R nodes and turn size, spacing, and anchor rules into directed edges dst ≥ src + w."
+  },
+  "facts": [
+    {
+      "k": {
+        "zh": "对象",
+        "en": "Instance"
+      },
+      "v": {
+        "zh": "双节点 L/R · 9 节点 10 边",
+        "en": "L/R edge nodes · 9 nodes, 10 edges"
+      }
+    },
+    {
+      "k": {
+        "zh": "内容",
+        "en": "Contains"
+      },
+      "v": {
+        "zh": "视频 4:34 · 图工作室 · 8 题自测",
+        "en": "4:34 film · Graph studio · 8-item quiz"
+      }
+    },
+    {
+      "k": {
+        "zh": "作者",
+        "en": "Source"
+      },
+      "v": {
+        "zh": "stephQ-lab",
+        "en": "stephQ-lab"
+      }
+    }
+  ],
+  "kind": "video",
+  "video": "lessons/02-constraint-graph/film.mp4",
+  "duration": 273.8,
+  "burnedCaptions": false,
+  "chapters": [
+    {
+      "id": 1,
+      "start": 0.53,
+      "title": {
+        "en": "Two nodes per object",
+        "zh": "每个对象拆为两个节点"
+      }
+    },
+    {
+      "id": 2,
+      "start": 37.68,
+      "title": {
+        "en": "Three families of edges",
+        "zh": "三类约束边"
+      }
+    },
+    {
+      "id": 3,
+      "start": 109.24,
+      "title": {
+        "en": "Reading the graph",
+        "zh": "读懂约束图与松弛量"
+      }
+    },
+    {
+      "id": 4,
+      "start": 162.34,
+      "title": {
+        "en": "Longest-path compaction",
+        "zh": "最长路径求解压缩"
+      }
+    },
+    {
+      "id": 5,
+      "start": 220.36,
+      "title": {
+        "en": "Pitfalls and wrap-up",
+        "zh": "常见误区与总结"
+      }
+    }
+  ],
+  "transcript": [
+    {
+      "start": 0.53,
+      "end": 9.81,
+      "en": "We work on one axis at a time. For the X axis, every object gets two nodes: a left edge, L, and a right edge, R.",
+      "zh": "我们每次只处理一个坐标轴。在 X 轴上，每个对象都有两个节点：左边界 L 和右边界 R。"
+    },
+    {
+      "start": 10.15,
+      "end": 19.01,
+      "en": "The distance between them is the object's width. Cell A is four units wide, so R A must sit at least four units to the right of L A.",
+      "zh": "两者之间的距离就是对象的宽度。单元 A 宽 4 个单位，所以 R_A 必须至少在 L_A 右边 4 个单位处。"
+    },
+    {
+      "start": 19.35,
+      "end": 28.01,
+      "en": "We also add one anchor node, SRC X, fixed at coordinate zero. It represents the left boundary of the chip.",
+      "zh": "我们还会加一个锚点节点 SRC_X，固定在坐标 0 处，代表芯片的左边界。"
+    },
+    {
+      "start": 28.35,
+      "end": 36.49,
+      "en": "Count them with me. Four objects give eight edge nodes. Add the anchor, and the starter graph has nine nodes in total.",
+      "zh": "一起数一数：4 个对象给出 8 个边界节点；再加上锚点，起始示例的图一共有 9 个节点。"
+    },
+    {
+      "start": 37.68,
+      "end": 44.9,
+      "en": "Every directed edge carries the same meaning: the destination must be at least the source plus the edge weight.",
+      "zh": "每条有向边表达的含义都一样：终点的坐标至少等于起点的坐标加上边的权重。"
+    },
+    {
+      "start": 45.24,
+      "end": 53.48,
+      "en": "In symbols, x of v is greater than or equal to x of u plus w. Read it as a minimum separation rule.",
+      "zh": "写成符号就是：x_v ≥ x_u + w。可以把它读作一条“最小间距规则”。"
+    },
+    {
+      "start": 53.82,
+      "end": 63.34,
+      "en": "The first family is size. A size edge runs from L to R, with weight equal to the object's width. Four objects, four size edges.",
+      "zh": "第一类是尺寸边。尺寸边从 L 指向 R，权重等于对象的宽度。4 个对象，就有 4 条尺寸边。"
+    },
+    {
+      "start": 63.68,
+      "end": 75.06,
+      "en": "The second family is spacing. When two objects overlap in Y, the right edge of the left object must stay at least the minimum gap before the left edge of the right object.",
+      "zh": "第二类是间距边。当两个对象在 Y 方向上有重叠时，左边对象的右边界，必须与右边对象的左边界保持至少一个最小间距。"
+    },
+    {
+      "start": 75.4,
+      "end": 82.48,
+      "en": "In our row, A blocks B, and B blocks C. That gives two spacing edges, each with weight one.",
+      "zh": "在这一行里，A 挡住 B，B 又挡住 C。于是得到两条间距边，权重都是 1。"
+    },
+    {
+      "start": 82.82,
+      "end": 91.0,
+      "en": "Notice there is no direct edge from A to C. B already carries that separation, so the direct edge would be redundant.",
+      "zh": "注意，A 到 C 之间没有直接的边。B 已经传递了这个间距，再加一条只会是冗余。"
+    },
+    {
+      "start": 91.34,
+      "end": 100.27,
+      "en": "The third family is anchoring. Every left edge connects from SRC X with weight zero, so no object can drift past the origin.",
+      "zh": "第三类是锚定边。每个左边界都从 SRC_X 连出一条权重为 0 的边，保证任何对象都不会漂到原点左侧。"
+    },
+    {
+      "start": 100.61,
+      "end": 108.05,
+      "en": "Add them up: four size edges, two spacing edges, and four anchor edges. Ten constraints in total.",
+      "zh": "加起来：4 条尺寸边、2 条间距边、4 条锚定边，一共 10 条约束。"
+    },
+    {
+      "start": 109.24,
+      "end": 114.95,
+      "en": "Now let's read one edge closely. Take the spacing edge from R A to L B.",
+      "zh": "现在仔细读一条边，比如从 R_A 指向 L_B 的间距边。"
+    },
+    {
+      "start": 115.29,
+      "end": 125.81,
+      "en": "In the starting layout, R A is at four and L B is at eight. Eight is at least four plus one, so the rule holds — with three units of slack.",
+      "zh": "在初始版图中，R_A 在 4，L_B 在 8。8 ≥ 4 + 1，所以规则成立——并且还有 3 个单位的松弛量。"
+    },
+    {
+      "start": 126.15,
+      "end": 135.19,
+      "en": "Slack is the room an edge still has. Zero slack means the edge is tight, and tight edges are the ones that control the final width.",
+      "zh": "松弛量就是这条边还剩多少余地。松弛量为 0 表示这条边是紧的，而正是紧边决定了最终宽度。"
+    },
+    {
+      "start": 135.53,
+      "end": 148.35,
+      "en": "Now trace the critical chain. Start at SRC X, go to L A, across A to R A, then to L B, across B to R B, then to L C, and across C to R C.",
+      "zh": "现在沿着关键链走一遍：从 SRC_X 到 L_A，穿过 A 到 R_A，再到 L_B，穿过 B 到 R_B，再到 L_C，最后穿过 C 到 R_C。"
+    },
+    {
+      "start": 148.69,
+      "end": 155.72,
+      "en": "Add the weights along that path: zero, four, one, four, one, four. The longest path is fourteen.",
+      "zh": "把这条路径上的权重相加：0、4、1、4、1、4。最长路径长度是 14。"
+    },
+    {
+      "start": 156.06,
+      "end": 161.15,
+      "en": "That number is not a guess. It is the smallest coordinate R C can legally take.",
+      "zh": "这个数字不是猜出来的，而是 R_C 在合法前提下能取到的最小坐标。"
+    },
+    {
+      "start": 162.34,
+      "end": 170.84,
+      "en": "To solve the whole graph, process nodes in topological order, and set each coordinate to the maximum over its incoming edges.",
+      "zh": "要解出整张图，就按拓扑顺序处理节点，把每个节点的坐标设为其所有入边给出的最大值。"
+    },
+    {
+      "start": 171.18,
+      "end": 183.2,
+      "en": "SRC X stays at zero. L A, L B, L C and L W each receive zero from the anchor. R A becomes four, and R W becomes twelve.",
+      "zh": "SRC_X 保持为 0。L_A、L_B、L_C、L_W 都从锚点得到 0；R_A 变成 4，R_W 变成 12。"
+    },
+    {
+      "start": 183.54,
+      "end": 193.48,
+      "en": "L B takes the maximum of zero and four plus one: five. R B becomes nine. L C becomes ten, and R C becomes fourteen.",
+      "zh": "L_B 取 0 和 4+1 中的较大值，得到 5；R_B 变成 9；L_C 变成 10；R_C 变成 14。"
+    },
+    {
+      "start": 193.82,
+      "end": 202.58,
+      "en": "Slide every object to its new left coordinate. A sits from zero to four, B from five to nine, and C from ten to fourteen.",
+      "zh": "把每个对象滑到新的左边界坐标：A 从 0 到 4，B 从 5 到 9，C 从 10 到 14。"
+    },
+    {
+      "start": 202.92,
+      "end": 210.24,
+      "en": "The span shrinks from twenty to fourteen — thirty percent narrower — and every size and spacing rule still holds.",
+      "zh": "总跨度从 20 缩小到 14，窄了 30%，而所有尺寸和间距规则依然满足。"
+    },
+    {
+      "start": 210.58,
+      "end": 219.17,
+      "en": "And fourteen is provably optimal: summing the inequalities along the tight path forces R C to be at least fourteen.",
+      "zh": "而且可以证明 14 就是最优：沿紧路径把这些不等式相加，就强制 R_C 至少为 14。"
+    },
+    {
+      "start": 220.36,
+      "end": 229.36,
+      "en": "Three mistakes to avoid. First, forgetting size edges: without them, the solver would collapse every cell to zero width.",
+      "zh": "要避免三个错误。第一，漏掉尺寸边：没有它，求解器会把每个单元压成零宽度。"
+    },
+    {
+      "start": 229.7,
+      "end": 236.18,
+      "en": "Second, reversing the arrow. The edge always points from the prerequisite to the constrained node.",
+      "zh": "第二，把箭头方向弄反。边永远从“前提”指向“被约束的节点”。"
+    },
+    {
+      "start": 236.52,
+      "end": 247.08,
+      "en": "Third, mixing axes. X uses L and R with SRC X; Y uses bottom and top with SRC Y. Never mix them in one graph.",
+      "zh": "第三，混用坐标轴。X 轴用 L、R 和 SRC_X；Y 轴用下边界、上边界和 SRC_Y，绝不要混在同一张图里。"
+    },
+    {
+      "start": 247.42,
+      "end": 254.43,
+      "en": "One more warning: if the rules conflict, a positive-weight cycle appears, and no legal placement exists.",
+      "zh": "再提醒一点：如果规则互相冲突，图中会出现正权环，此时不存在合法布局。"
+    },
+    {
+      "start": 254.77,
+      "end": 263.0,
+      "en": "That is the constraint graph. Geometry becomes inequalities, and the longest path gives the smallest legal layout.",
+      "zh": "这就是约束图：几何变成不等式，而最长路径给出最小的合法版图。"
+    },
+    {
+      "start": 263.34,
+      "end": 270.8,
+      "en": "In the studio, build the ten edges yourself, inspect their slack, and watch twenty become fourteen.",
+      "zh": "接下来在工作台里，亲手搭出这 10 条边，查看它们的松弛量，看 20 如何变成 14。"
+    }
+  ],
+  "notes": {
+    "zh": [
+      "每个对象在 X 轴拆为左边界 L 与右边界 R 两个节点。",
+      "所有边统一写成 dst ≥ src + w（尺寸、间距、锚点三类边）。",
+      "源点 SRC_X 固定在 0，代表芯片左边界。"
+    ],
+    "en": [
+      "Each object splits into left node L and right node R on X.",
+      "Every edge means dst ≥ src + w (size, spacing, and anchor rules).",
+      "Anchor node SRC_X is pinned at 0, representing the chip's left edge."
+    ]
+  },
+  "labEmbed": "lessons/02-constraint-graph/index.html?embed=1",
+  "extraLink": null,
+  "quiz": [
+    {
+      "q": {
+        "en": "1. An edge u → v with weight w represents which constraint?",
+        "zh": "1. 权重为 w 的有向边 u → v 表示哪条约束？"
+      },
+      "opts": [
+        {
+          "en": "x[v] ≥ x[u] + w",
+          "zh": "x[v] ≥ x[u] + w"
+        },
+        {
+          "en": "x[v] ≤ x[u] + w",
+          "zh": "x[v] ≤ x[u] + w"
+        },
+        {
+          "en": "x[u] ≥ x[v] + w",
+          "zh": "x[u] ≥ x[v] + w"
+        },
+        {
+          "en": "x[v] = x[u] + w",
+          "zh": "x[v] = x[u] + w"
+        }
+      ],
+      "ans": 0,
+      "why": {
+        "en": "Read every edge as a minimum-separation rule: v must sit at least w units to the right of u. The destination is the constrained node, so x[v] must be at least x[u] + w.",
+        "zh": "把每条边都读作最小间隔规则：终点 v 必须至少位于起点 u 右侧 w 个单位处，即 x[v] ≥ x[u] + w。"
+      },
+      "review": 0.5
+    },
+    {
+      "q": {
+        "en": "2. On the X axis, which edge enforces the width of cell i?",
+        "zh": "2. 在 X 轴约束图中，哪条边用于保证单元 i 的宽度？"
+      },
+      "opts": [
+        {
+          "en": "L_i → R_i with weight width_i",
+          "zh": "L_i → R_i，权重 width_i"
+        },
+        {
+          "en": "R_i → L_i with weight width_i",
+          "zh": "R_i → L_i，权重 width_i"
+        },
+        {
+          "en": "L_i → R_i with weight 0",
+          "zh": "L_i → R_i，权重 0"
+        },
+        {
+          "en": "SRC_X → L_i with weight width_i",
+          "zh": "SRC_X → L_i，权重 width_i"
+        }
+      ],
+      "ans": 0,
+      "why": {
+        "en": "The size edge points from the left edge to the right edge and carries the cell width. With weight width_i it says R_i ≥ L_i + width_i, so the cell can never collapse.",
+        "zh": "尺寸边从左边界指向右边界，权重等于单元宽度，表示 R_i ≥ L_i + width_i，防止单元被压塌。"
+      },
+      "review": 37.7
+    },
+    {
+      "q": {
+        "en": "3. What is the role of SRC_X?",
+        "zh": "3. 锚点节点 SRC_X 的作用是什么？"
+      },
+      "opts": [
+        {
+          "en": "It anchors the layout at x = 0 so no object drifts left of the origin",
+          "zh": "将版图锚定在 x = 0，防止任何对象漂移到原点左侧"
+        },
+        {
+          "en": "It marks the rightmost edge of the widest cell",
+          "zh": "标记最宽单元的最右边界"
+        },
+        {
+          "en": "It is the wire W’s left node",
+          "zh": "表示导线 W 的左边界节点"
+        },
+        {
+          "en": "It stores the maximum X coordinate",
+          "zh": "存储最大 X 坐标"
+        }
+      ],
+      "ans": 0,
+      "why": {
+        "en": "SRC_X is fixed at coordinate 0. Anchor edges SRC_X → L_i with weight 0 force every left edge to satisfy L_i ≥ 0 and remove the global “floating layout” degree of freedom.",
+        "zh": "SRC_X 固定在坐标 0；权重为 0 的锚定边 SRC_X → L_i 强制所有左边界满足 L_i ≥ 0，消除整体平移自由度。"
+      },
+      "review": 109.2
+    },
+    {
+      "q": {
+        "en": "4. How many edges are in the starter X graph (cells A, B, C and wire W, minGap = 1)?",
+        "zh": "4. 起始示例（单元 A、B、C 与导线 W，minGap = 1）的 X 轴约束图共有多少条边？"
+      },
+      "opts": [
+        {
+          "en": "8",
+          "zh": "8"
+        },
+        {
+          "en": "9",
+          "zh": "9"
+        },
+        {
+          "en": "10",
+          "zh": "10"
+        },
+        {
+          "en": "12",
+          "zh": "12"
+        }
+      ],
+      "ans": 2,
+      "why": {
+        "en": "Four size edges (A, B, C, W) + two spacing edges (R_A → L_B, R_B → L_C) + four anchor edges (SRC_X → each left edge) = 10 edges. There are 9 nodes: eight L/R nodes plus SRC_X.",
+        "zh": "4 条尺寸边（A/B/C/W）+ 2 条间距边（R_A → L_B、R_B → L_C）+ 4 条锚定边（SRC_X 连向各左边界）= 10 条边（共 9 个节点）。"
+      },
+      "review": 162.3
+    },
+    {
+      "q": {
+        "en": "5. Why is there no spacing edge directly from R_A to L_C?",
+        "zh": "5. 为什么没有直接从 R_A 连向 L_C 的间距边？"
+      },
+      "opts": [
+        {
+          "en": "B sits between them, and A → B plus B → C already imply the separation",
+          "zh": "B 位于两者之间，A → B 与 B → C 已隐含所需间距"
+        },
+        {
+          "en": "A and C do not overlap in Y",
+          "zh": "A 和 C 在 Y 方向不重叠"
+        },
+        {
+          "en": "A and C are on different layers",
+          "zh": "A 和 C 在不同金属层"
+        },
+        {
+          "en": "Spacing edges are only added for the wire W",
+          "zh": "间距边只针对导线 W 添加"
+        }
+      ],
+      "ans": 0,
+      "why": {
+        "en": "A and C do overlap in Y, but only the nearest blocking neighbour to the right needs an edge. R_A → L_B and R_B → L_C together force L_C ≥ R_B + 1 ≥ R_A + 6, so A → C is redundant.",
+        "zh": "A 与 C 在 Y 方向确实重叠，但只需连向右侧最近的遮挡邻居；R_A → L_B 与 R_B → L_C 已共同保证 L_C ≥ R_A + 6，因此直接边冗余。"
+      },
+      "review": 220.4
+    },
+    {
+      "q": {
+        "en": "6. After longest-path compaction of the starter layout, what are x[L_B] and x[R_C]?",
+        "zh": "6. 对起始示例做最长路径压缩后，x[L_B] 和 x[R_C] 分别是多少？"
+      },
+      "opts": [
+        {
+          "en": "5 and 14",
+          "zh": "5 和 14"
+        },
+        {
+          "en": "4 and 16",
+          "zh": "4 和 16"
+        },
+        {
+          "en": "8 and 20",
+          "zh": "8 和 20"
+        },
+        {
+          "en": "5 and 9",
+          "zh": "5 和 9"
+        }
+      ],
+      "ans": 0,
+      "why": {
+        "en": "R_A = 4, so L_B = max(0, 4 + 1) = 5 and R_B = 9. Then L_C = max(0, 9 + 1) = 10 and R_C = 10 + 4 = 14. The layout moves from width 20 to width 14.",
+        "zh": "R_A = 4，因此 L_B = max(0, 4+1) = 5、R_B = 9；随后 L_C = max(0, 9+1) = 10、R_C = 14，总宽度从 20 压紧至 14。"
+      },
+      "review": 220.4
+    },
+    {
+      "q": {
+        "en": "7. The tight path SRC_X → L_A → R_A → L_B → R_B → L_C → R_C has total weight 14. Why does that prove 14 is optimal?",
+        "zh": "7. 紧路径 SRC_X → L_A → R_A → L_B → R_B → L_C → R_C 的总权重为 14，为什么这能证明 14 是最优解？"
+      },
+      "opts": [
+        {
+          "en": "Summing its inequalities forces x[R_C] ≥ 14, and the computed layout attains 14",
+          "zh": "将沿途不等式相加可得 x[R_C] ≥ 14，且所得合法解恰好达到 14"
+        },
+        {
+          "en": "Because 20 − 6 = 14",
+          "zh": "因为 20 − 6 = 14"
+        },
+        {
+          "en": "Because the wire W is 12 units long",
+          "zh": "因为导线 W 的长度是 12"
+        },
+        {
+          "en": "Because the graph has 10 edges",
+          "zh": "因为约束图共有 10 条边"
+        }
+      ],
+      "ans": 0,
+      "why": {
+        "en": "Adding the inequalities along any path cancels the interior variables and gives x[R_C] ≥ x[SRC_X] + 14 = 14. No legal layout can be narrower than 14; since longest path produces a feasible layout with R_C = 14, it is optimal.",
+        "zh": "沿任意路径累加不等式会消去中间变量，强制 x[R_C] ≥ 14；最长路径给出了达到 14 的合法解，因此必然最优。"
+      },
+      "review": 220.4
+    },
+    {
+      "q": {
+        "en": "8. What does a positive-weight cycle in the constraint graph mean?",
+        "zh": "8. 约束图中出现正权环意味着什么？"
+      },
+      "opts": [
+        {
+          "en": "The constraints conflict, so no legal placement exists",
+          "zh": "约束互相冲突，不存在任何合法布局"
+        },
+        {
+          "en": "The layout has reached its minimum width",
+          "zh": "版图已达到最小宽度"
+        },
+        {
+          "en": "The graph is a DAG and can be solved in one pass",
+          "zh": "该图是 DAG，可单趟求解"
+        },
+        {
+          "en": "The anchor edge is missing",
+          "zh": "缺少锚定边"
+        }
+      ],
+      "ans": 0,
+      "why": {
+        "en": "Going around a cycle with positive total weight yields x ≥ x + c with c > 0, which is impossible. A feasible constraint graph is acyclic; a positive cycle means the rules or the layout must change.",
+        "zh": "绕正权环一圈会推出 x ≥ x + c（c > 0），数学上无解；出现正权环说明规则或布局存在冲突。"
+      },
+      "review": 220.4
+    }
+  ]
+}

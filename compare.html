@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN" data-lc-root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f2f3ed">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232d685f'/><text x='16' y='21' text-anchor='middle' font-size='14' font-family='monospace' fill='%23fcfcf8'>LC</text></svg>">
+  <title>同例对比工作台 · Layout Compaction Studio</title>
+  <link rel="stylesheet" href="assets/studio-theme.css?v=6">
+</head>
+<body class="lc-page">
+  <main class="lc-wrap">
+    <section class="lc-hero" style="grid-template-columns:1fr">
+      <div>
+        <p class="lc-eyebrow">CROSS-LESSON SYNTHESIS · TINY_COMPACT.JSON</p>
+        <h1 id="c-title">同例对比工作台</h1>
+        <p class="lc-lead" id="c-lead">把全课 5 种核心变换放到同一份官方算例（<code>tiny_compact.json</code>，<code>min_gap = 1</code>）下横向对照，一眼看清 X 压缩、顺序 2D、导线拉伸、阶敏感性与通道剪切的真正区别。</p>
+      </div>
+    </section>
+
+    <section class="lc-section">
+      <div class="lc-workbench">
+        <div class="lc-wb-tabs" id="wb-tabs" role="tablist"></div>
+        <div class="lc-wb-body">
+          <div class="lc-wb-canvas">
+            <svg id="wb-svg" viewBox="0 0 680 340" aria-label="Layout compaction comparison diagram"></svg>
+          </div>
+          <div class="lc-wb-side">
+            <div class="lc-stat-grid" id="wb-stats"></div>
+            <div id="wb-shear-box" class="lc-shear-controls" hidden>
+              <label><span>x_lo</span><strong class="lc-mono" id="lbl-xlo">7</strong></label>
+              <input id="rng-xlo" type="range" min="0" max="20" step="1" value="7">
+              <label><span>x_hi</span><strong class="lc-mono" id="lbl-xhi">13</strong></label>
+              <input id="rng-xhi" type="range" min="1" max="22" step="1" value="13">
+              <label><span>delta_y</span><strong class="lc-mono" id="lbl-dy">+1</strong></label>
+              <input id="rng-dy" type="range" min="-2" max="2" step="1" value="1">
+            </div>
+            <p id="wb-desc" style="margin:0;color:#334843"></p>
+            <p id="wb-moved" class="lc-mono" style="margin:0;font-size:12px;color:#5c706a"></p>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="cmp-h" style="margin:28px 0 12px">五大算法横向对比</h2>
+      <div class="lc-table-wrap">
+        <table class="lc-table" id="cmp-table"></table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lc-footer">
+    <div class="lc-wrap lc-footer-in">
+      <span>Layout Compaction Studio · Shared Benchmark tiny_compact.json</span>
+      <a href="lessons/07-shear-lite/index.html" id="go-shear">进入第 07 课 Shear Lite →</a>
+    </div>
+  </footer>
+
+  <script src="assets/studio-data.js?v=3"></script>
+  <script>
+    const BASE = {
+      gap: 1,
+      cells: [
+        { id: "A", x0: 0, y0: 2, x1: 4, y1: 5 },
+        { id: "B", x0: 8, y0: 2, x1: 12, y1: 5 },
+        { id: "C", x0: 16, y0: 1, x1: 20, y1: 6 }
+      ],
+      wire: { id: "W", x0: 4, y0: 7, x1: 16, y1: 7 }
+    };
+
+    const MODES = [
+      { id: "init", zh: "0. 初始版图", en: "0. Initial" },
+      { id: "xpass", zh: "1. 仅 X 压缩", en: "1. Compact X" },
+      { id: "seq", zh: "2. X→Y + 拉伸 W", en: "2. X→Y + Stretch W" },
+      { id: "order", zh: "3. Y→X 反例（阶敏感）", en: "3. Order Counterexample" },
+      { id: "shear", zh: "4. 通道剪切 Shear", en: "4. Shear Channel" }
+    ];
+
+    let activeMode = "init";
+    let shearState = { xlo: 7, xhi: 13, dy: 1 };
+
+    function statsOf(cells, wire) {
+      const xs = cells.flatMap((c) => [c.x0, c.x1]);
+      const ys = cells.flatMap((c) => [c.y0, c.y1]);
+      const cw = Math.max(...xs) - Math.min(...xs);
+      const ch = Math.max(...ys) - Math.min(...ys);
+      const wxs = wire ? xs.concat([wire.x0, wire.x1]) : xs;
+      const wys = wire ? ys.concat([wire.y0, wire.y1]) : ys;
+      const ww = Math.max(...wxs) - Math.min(...wxs);
+      const wh = Math.max(...wys) - Math.min(...wys);
+      return { cw, ch, ca: cw * ch, ww, wh, wa: ww * wh };
+    }
+
+    function isLegal(cells, gap = 1) {
+      const bad = [];
+      for (let i = 0; i < cells.length; i++) {
+        for (let j = i + 1; j < cells.length; j++) {
+          const a = cells[i], b = cells[j];
+          const dx = Math.max(0, Math.max(a.x0 - b.x1, b.x0 - a.x1));
+          const dy = Math.max(0, Math.max(a.y0 - b.y1, b.y0 - a.y1));
+          if ((dx === 0 && dy === 0) || (dx === 0 && dy > 0 && dy < gap) || (dy === 0 && dx > 0 && dx < gap)) {
+            bad.push(`${a.id}-${b.id}`);
+          }
+        }
+      }
+      return bad;
+    }
+
+    function computeState() {
+      const clone = (arr) => arr.map((o) => ({ ...o }));
+      if (activeMode === "init") {
+        return {
+          cells: clone(BASE.cells), wire: { ...BASE.wire }, moved: [], band: null,
+          descZh: "原始 tiny_compact.json：A、B、C 之间存在宽达 4 的横向空隙（最小间距只需 1），导线 W 横跨 [4, 16] 位于 y = 7。",
+          descEn: "Original tiny_compact.json: wide X gaps of 4 between A, B, and C (min_gap = 1), with wire W spanning [4, 16] at y = 7."
+        };
+      }
+      if (activeMode === "xpass") {
+        return {
+          cells: [
+            { id: "A", x0: 0, y0: 2, x1: 4, y1: 5 },
+            { id: "B", x0: 5, y0: 2, x1: 9, y1: 5 },
+            { id: "C", x0: 10, y0: 1, x1: 14, y1: 6 }
+          ],
+          wire: { ...BASE.wire }, moved: ["B", "C"], band: null,
+          descZh: "第 04 课（X 轴单趟）：所有 Y 坐标不动，B 与 C 左推至紧贴 min_gap = 1，单元宽度从 20 降到 14。",
+          descEn: "Lesson 04 (1-D X pass): all Y coordinates stay fixed while B and C pack to min_gap = 1, cutting cell width from 20 to 14."
+        };
+      }
+      if (activeMode === "seq") {
+        return {
+          cells: [
+            { id: "A", x0: 0, y0: 0, x1: 4, y1: 3 },
+            { id: "B", x0: 5, y0: 0, x1: 9, y1: 3 },
+            { id: "C", x0: 10, y0: 0, x1: 14, y1: 5 }
+          ],
+          wire: { id: "W", x0: 0, y0: 7, x1: 14, y1: 7 }, moved: ["A", "B", "C", "W"], band: null,
+          descZh: "第 05 / 09 课反直觉亮点：Y 轴把三个单元压到底线 y=0，但导线 W 仍停在 y=7 并被拉伸到 [0,14]。计入 W 的外包框高度从 6 反增到 7（面积 84 → 98）！",
+          descEn: "Lesson 05 / 09 surprise: the Y pass drops all cells to y=0 while wire W stays at y=7 and stretches to [0,14]. The wire-inclusive bbox grows taller from 6 to 7 (area 84 → 98)!"
+        };
+      }
+      if (activeMode === "order") {
+        // Staggered 3-block counterexample (3x 2x2)
+        return {
+          cells: [
+            { id: "P", x0: 0, y0: 0, x1: 2, y1: 2 },
+            { id: "Q", x0: 3, y0: 0, x1: 5, y1: 2 },
+            { id: "R", x0: 6, y0: 0, x1: 8, y1: 2 }
+          ],
+          wire: null, moved: ["Q", "R"], band: null, maxW: 12,
+          descZh: "阶敏感性反例（3 个 2×2 单元，参见第 05 课）：同一组交错输入先 X 后 Y 得到 5×5=25，而先 Y 后 X 排成一横行得到 8×2=16。两趟顺序压缩不是全局最优。",
+          descEn: "Order-sensitivity example (three 2×2 cells, Lesson 05): X→Y yields 5×5=25 while Y→X aligns them into 8×2=16. Sequential 1-D passes are heuristic, not globally optimal."
+        };
+      }
+      // shear mode on tiny_compact.json
+      const xlo = Math.min(shearState.xlo, shearState.xhi - 1);
+      const xhi = Math.max(shearState.xhi, xlo + 1);
+      const dy = shearState.dy;
+      const cells = clone(BASE.cells);
+      const wire = { ...BASE.wire };
+      const moved = [];
+      for (const o of [...cells, wire]) {
+        if (o.x1 <= xlo || o.x0 >= xhi) continue;
+        o.y0 += dy; o.y1 += dy;
+        moved.push(o.id);
+      }
+      return {
+        cells, wire, moved, band: { xlo, xhi, dy },
+        descZh: "官方 solvers.py 的 shear_channel_lite(x_lo, x_hi, delta_y) 会平移所有与 (x_lo, x_hi) 相交的对象。注意 [7, 13] 不仅移走了 B，还把横跨窗口的导线 W 也一起拖走了！",
+        descEn: "Official shear_channel_lite shifts EVERY object overlapping (x_lo, x_hi). Notice [7, 13] moves B AND also drags spanning wire W along!"
+      };
+    }
+
+    function render() {
+      const lang = (window.LC_API && window.LC_API.getLang()) || "zh";
+      const isEn = lang === "en";
+      const st = computeState();
+      const stats = statsOf(st.cells, st.wire);
+      const badPairs = isLegal(st.cells, BASE.gap);
+
+      const svg = document.getElementById("wb-svg");
+      const maxX = st.maxW || 22;
+      const minY = Math.min(0, ...st.cells.map((c) => c.y0));
+      const maxY = Math.max(9, ...st.cells.map((c) => c.y1), st.wire ? st.wire.y1 + 1 : 0);
+      const padL = 44, padT = 22, W = 680, H = 340, padR = 24, padB = 34;
+      const sx = (x) => padL + (x / maxX) * (W - padL - padR);
+      const sy = (y) => H - padB - ((y - minY) / (maxY - minY)) * (H - padT - padB);
+
+      let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fcfcf8"/>`;
+      // Grid
+      for (let x = 0; x <= maxX; x += 2) {
+        out += `<line x1="${sx(x)}" y1="${sy(minY)}" x2="${sx(x)}" y2="${sy(maxY)}" stroke="#e6eae2" stroke-width="1"/>`;
+        out += `<text x="${sx(x)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#6b7e78" font-family="ui-monospace,monospace">${x}</text>`;
+      }
+      for (let y = minY; y <= maxY; y += 1) {
+        out += `<line x1="${sx(0)}" y1="${sy(y)}" x2="${sx(maxX)}" y2="${sy(y)}" stroke="${y === 0 ? "#9bb0a7" : "#edf0e9"}" stroke-width="${y === 0 ? 1.4 : 1}"/>`;
+        out += `<text x="${padL - 8}" y="${sy(y) + 4}" text-anchor="end" font-size="11" fill="#6b7e78" font-family="ui-monospace,monospace">${y}</text>`;
+      }
+      // Shear band
+      if (st.band) {
+        const bx = sx(st.band.xlo), bw = sx(st.band.xhi) - bx;
+        out += `<rect x="${bx}" y="${padT}" width="${bw}" height="${H - padT - padB}" fill="rgba(180,83,9,0.10)" stroke="#b45309" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+        out += `<text x="${bx + bw / 2}" y="${padT - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">[${st.band.xlo}, ${st.band.xhi}] Δy=${st.band.dy >= 0 ? "+" : ""}${st.band.dy}</text>`;
+      }
+      // Bounding box (cells only)
+      const cxs = st.cells.flatMap((c) => [c.x0, c.x1]), cys = st.cells.flatMap((c) => [c.y0, c.y1]);
+      out += `<rect x="${sx(Math.min(...cxs))}" y="${sy(Math.max(...cys))}" width="${sx(Math.max(...cxs)) - sx(Math.min(...cxs))}" height="${sy(Math.min(...cys)) - sy(Math.max(...cys))}" fill="none" stroke="#2d685f" stroke-dasharray="4 3" stroke-width="1.4"/>`;
+      // Cells
+      for (const c of st.cells) {
+        const isMoved = st.moved.includes(c.id);
+        const rx = sx(c.x0), ry = sy(c.y1), rw = sx(c.x1) - rx, rh = sy(c.y0) - ry;
+        out += `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="4" fill="${isMoved ? "#fff4e5" : "#e6eee3"}" stroke="${isMoved ? "#b45309" : "#2d685f"}" stroke-width="2"/>`;
+        out += `<text x="${rx + rw / 2}" y="${ry + rh / 2 + 1}" text-anchor="middle" font-size="14" font-weight="700" fill="#172b29">${c.id}</text>`;
+        out += `<text x="${rx + rw / 2}" y="${ry + rh / 2 + 16}" text-anchor="middle" font-size="10" fill="#4b615b" font-family="ui-monospace,monospace">${c.x0}..${c.x1}</text>`;
+      }
+      // Wire W
+      if (st.wire) {
+        const wMoved = st.moved.includes("W");
+        const wy = sy(st.wire.y0), wx0 = sx(st.wire.x0), wx1 = sx(st.wire.x1);
+        out += `<line x1="${wx0}" y1="${wy}" x2="${wx1}" y2="${wy}" stroke="${wMoved ? "#b45309" : "#2d685f"}" stroke-width="4" stroke-linecap="round"/>`;
+        out += `<circle cx="${wx0}" cy="${wy}" r="4" fill="${wMoved ? "#b45309" : "#2d685f"}"/>`;
+        out += `<circle cx="${wx1}" cy="${wy}" r="4" fill="${wMoved ? "#b45309" : "#2d685f"}"/>`;
+        out += `<text x="${(wx0 + wx1) / 2}" y="${wy - 9}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${wMoved ? "#b45309" : "#1f4c45"}">W · M1 (${st.wire.x0}..${st.wire.x1}, y=${st.wire.y0})</text>`;
+      }
+      svg.innerHTML = out;
+
+      document.getElementById("wb-stats").innerHTML = `
+        <div class="lc-stat"><small>${isEn ? "Cells bbox" : "仅单元外包框"}</small><strong>${stats.cw}×${stats.ch} (${stats.ca})</strong></div>
+        <div class="lc-stat"><small>${isEn ? "Incl. wire W" : "含导线 W"}</small><strong>${stats.ww}×${stats.wh} (${stats.wa})</strong></div>
+        <div class="lc-stat ${badPairs.length ? "is-bad" : "is-good"}"><small>${isEn ? "Legality" : "间距合法性"}</small><strong>${badPairs.length ? (isEn ? "FAIL " : "违例 ") + badPairs.join(",") : (isEn ? "PASS" : "合法")}</strong></div>
+        <div class="lc-stat"><small>${isEn ? "Moved IDs" : "移动对象"}</small><strong>${st.moved.length ? st.moved.join(", ") : "—"}</strong></div>`;
+      document.getElementById("wb-desc").textContent = isEn ? st.descEn : st.descZh;
+      document.getElementById("wb-moved").textContent = st.band ? `shear_channel_lite(data, ${st.band.xlo}, ${st.band.xhi}, ${st.band.dy}) -> moved=${JSON.stringify(st.moved)}` : "";
+      document.getElementById("wb-shear-box").hidden = activeMode !== "shear";
+    }
+
+    const CMP_ROWS = [
+      { m: "1-D Longest Path (DAG)", inZh: "单轴不等式（无环）", inEn: "Single-axis DAG", outZh: "O(V+E) 全局最优单轴解", outEn: "O(V+E) optimal on 1 axis", limZh: "无法处理上界与双轴耦合", limEn: "No upper bounds or 2-D coupling", ref: "L02–L04" },
+      { m: "Bellman-Ford w/ Upper Bounds", inZh: "含负权回边的约束图", inEn: "Graph w/ negative edges", outZh: "合法解或正权环无解证据", outEn: "Feasible placement or positive cycle", limZh: "O(VE)，比 DAG 慢", limEn: "O(VE), slower than DAG", ref: "L03" },
+      { m: "Sequential 2-D (X→Y / Y→X)", inZh: "二维矩形 + 间距", inEn: "2-D rects + spacing", outZh: "两趟压缩快速缩面", outEn: "Fast two-pass shrinkage", limZh: "顺序敏感、启发式非最优", limEn: "Order-sensitive heuristic", ref: "L05, L08, L09" },
+      { m: "Wire Jogs / Stretch", inZh: "移动后的单元与连线", inEn: "Post-compaction cells & nets", outZh: "合法拉伸或弯折绕线", outEn: "Legal stretched/jogged wires", limZh: "过长绕线影响时序与寄生", limEn: "Long jogs add RC delay", ref: "L06" },
+      { m: "Shear / Channel Lite", inZh: "X 窗口 + 纵向偏移 Δy", inEn: "X band + Δy shift", outZh: "局部开窗/腾空通道", outEn: "Local window/channel adjustment", limZh: "易误拖跨窗导线，必须重查合法性", limEn: "May hit spanning wires; must re-verify", ref: "L07" }
+    ];
+
+    window.applyLcLang = function (lang) {
+      const isEn = lang === "en";
+      document.documentElement.lang = isEn ? "en" : "zh-CN";
+      document.getElementById("c-title").textContent = isEn ? "Shared-Instance Comparison Workbench" : "同例对比工作台";
+      document.getElementById("c-lead").innerHTML = isEn
+        ? "Compare all 5 core compaction mechanisms side-by-side on the official <code>tiny_compact.json</code> (<code>min_gap = 1</code>) — see X pass, sequential Y surprise, order sensitivity, and channel shear in one calm view."
+        : "把全课 5 种核心变换放到同一份官方算例（<code>tiny_compact.json</code>，<code>min_gap = 1</code>）下横向对照，一眼看清 X 压缩、顺序 2D、导线拉伸、阶敏感性与通道剪切的真正区别。";
+      document.getElementById("cmp-h").textContent = isEn ? "Five Methods Compared" : "五大算法横向对比";
+      document.getElementById("go-shear").textContent = isEn ? "Open Lesson 07 · Shear Lite →" : "进入第 07 课 Shear Lite →";
+
+      document.getElementById("wb-tabs").innerHTML = MODES.map((m) =>
+        `<button type="button" class="lc-wb-tab${m.id === activeMode ? " is-active" : ""}" data-m="${m.id}">${isEn ? m.en : m.zh}</button>`
+      ).join("");
+      document.querySelectorAll(".lc-wb-tab").forEach((b) => {
+        b.addEventListener("click", () => {
+          activeMode = b.dataset.m;
+          window.applyLcLang(window.LC_API.getLang());
+        });
+      });
+
+      document.getElementById("cmp-table").innerHTML = `<thead><tr><th>${isEn ? "Method" : "方法"}</th><th>${isEn ? "Model / Input" : "输入模型"}</th><th>${isEn ? "Guarantee" : "结果性质"}</th><th>${isEn ? "Main Limitation" : "主要局限"}</th><th>${isEn ? "Lesson" : "对应课"}</th></tr></thead><tbody>` +
+        CMP_ROWS.map((r) => `<tr><td><strong>${r.m}</strong></td><td>${isEn ? r.inEn : r.inZh}</td><td>${isEn ? r.outEn : r.outZh}</td><td>${isEn ? r.limEn : r.limZh}</td><td><code>${r.ref}</code></td></tr>`).join("") + "</tbody>";
+      render();
+    };
+
+    [["rng-xlo", "xlo", "lbl-xlo"], ["rng-xhi", "xhi", "lbl-xhi"], ["rng-dy", "dy", "lbl-dy"]].forEach(([id, k, lbl]) => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        shearState[k] = Number(e.target.value);
+        document.getElementById(lbl).textContent = k === "dy" && shearState[k] > 0 ? "+" + shearState[k] : shearState[k];
+        render();
+      });
+    });
+  </script>
+  <script src="assets/studio-nav.js?v=3"></script>
+</body>
+</html>

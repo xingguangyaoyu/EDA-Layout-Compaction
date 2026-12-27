@@ -1,0 +1,176 @@
+{
+ "id": "lab",
+ "kind": "voice",
+ "title": {
+  "zh": "实验演示 · 二维压缩实验台",
+  "en": "Lab walkthrough · The 2-D compaction lab"
+ },
+ "chapters": {
+  "01": {
+   "zh": "实验台",
+   "en": "The lab"
+  },
+  "02": {
+   "zh": "单步执行",
+   "en": "Step by step"
+  },
+  "03": {
+   "zh": "改输入",
+   "en": "Changing inputs"
+  },
+  "04": {
+   "zh": "比较与练习",
+   "en": "Compare and practise"
+  }
+ },
+ "cues": [
+  {
+   "id": "w01",
+   "chapter": "01",
+   "title": {
+    "zh": "打开实验台",
+    "en": "Open the lab"
+   },
+   "lines": [
+    {
+     "zh": "这是实验台。左边是参考布局，右边是当前布局，两边用同一个比例尺。",
+     "en": "This is the lab. On the left the reference layout, on the right the current one, both at the same scale.",
+     "hold": 3
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w02",
+   "chapter": "01",
+   "title": {
+    "zh": "场景、间距、顺序",
+    "en": "Scene, gap, order"
+   },
+   "lines": [
+    {
+     "zh": "上面选场景、间距和顺序：先 X 后 Y，或先 Y 后 X。",
+     "en": "At the top choose the scene, the gap and the order: X then Y, or Y then X.",
+     "hold": 3,
+     "speak_zh": "上面选场景、间距和顺序：先 X 后 Y，或先 Y 后 X。"
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w03",
+   "chapter": "02",
+   "title": {
+    "zh": "建约束",
+    "en": "Build constraints"
+   },
+   "lines": [
+    {
+     "zh": "按“单步”：先建 X 方向的约束。每加一条边，列表和伪代码同步高亮。",
+     "en": "Press Step: the X constraints are built first. Each new edge is highlighted in the list and in the pseudocode.",
+     "hold": 3.5
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w04",
+   "chapter": "02",
+   "title": {
+    "zh": "松弛",
+    "en": "Relax"
+   },
+   "lines": [
+    {
+     "zh": "继续单步进入松弛：金色虚框是候选位置 lb 加 w，取较大的那个。",
+     "en": "Keep stepping into the relaxation: the gold dashed box is the candidate, lb plus w, and the larger value wins.",
+     "hold": 3.5,
+     "speak_zh": "继续单步进入松弛：金色虚框是候选位置，下界加 w，取较大的那个。",
+     "speak_en": "Keep stepping into the relaxation: the gold dashed box is the candidate, the lower bound plus the width, and the larger value wins."
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w05",
+   "chapter": "02",
+   "title": {
+    "zh": "走完与检查",
+    "en": "Finish and check"
+   },
+   "lines": [
+    {
+     "zh": "走完以后，独立检查器确认每一对都合法、尺寸没变；宽、高、面积分开列出。",
+     "en": "At the end an independent checker confirms every pair is legal and no size changed; width, height and area are listed separately.",
+     "hold": 3.5
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w06",
+   "chapter": "03",
+   "title": {
+    "zh": "拖动单元",
+    "en": "Drag a cell"
+   },
+   "lines": [
+    {
+     "zh": "拖动一个单元：输入变了，旧的约束和下界作废，执行从头开始。",
+     "en": "Drag a cell: the input has changed, so the old constraints and bounds are discarded and the run starts over.",
+     "hold": 3.5
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w07",
+   "chapter": "04",
+   "title": {
+    "zh": "换顺序",
+    "en": "Change the order"
+   },
+   "lines": [
+    {
+     "zh": "把顺序换成先 Y 后 X：对比表在同一套指标下列出两种顺序。",
+     "en": "Switch the order to Y then X: the comparison table lists both orders with the same metrics.",
+     "hold": 3.5
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w08",
+   "chapter": "04",
+   "title": {
+    "zh": "快照与挑战",
+    "en": "Snapshot and challenges"
+   },
+   "lines": [
+    {
+     "zh": "存一个快照再改间距，前后对比会提醒：改间距是改规则，不是算法变好了。",
+     "en": "Save a snapshot, then change the gap: the before/after note says that changing the gap changes the rule, not the algorithm.",
+     "hold": 3.5,
+     "speak_en": "Save a snapshot, then change the gap: the before-and-after note says that changing the gap changes the rule, not the algorithm."
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w09",
+   "chapter": "04",
+   "title": {
+    "zh": "在线 Python",
+    "en": "Online Python"
+   },
+   "lines": [
+    {
+     "zh": "最后是在线 Python：你的函数返回的每一遍布局都会被独立检查、画出来，并和参考比较。",
+     "en": "Finally, online Python: every pass your function returns is checked independently, drawn and compared with the reference.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  }
+ ]
+}

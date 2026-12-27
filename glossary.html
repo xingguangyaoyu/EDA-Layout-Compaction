@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-lc-root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f2f3ed">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232d685f'/><text x='16' y='21' text-anchor='middle' font-size='14' font-family='monospace' fill='%23fcfcf8'>LC</text></svg>">
+  <title>术语与符号对照 · Layout Compaction Studio</title>
+  <link rel="stylesheet" href="assets/studio-theme.css?v=6">
+</head>
+<body class="lc-page">
+  <main class="lc-wrap">
+    <section class="lc-hero" style="grid-template-columns:1fr">
+      <div>
+        <p class="lc-eyebrow">GLOSSARY &amp; NOTATION BRIDGE</p>
+        <h1 id="g-title">术语与符号对照表</h1>
+        <p class="lc-lead" id="g-lead">不同章节使用了略微不同的命名、坐标约定与包围盒口径。本页把所有等价叫法和核心差异一次性讲清，切换课时不会再混淆。</p>
+      </div>
+    </section>
+
+    <section class="lc-section">
+      <div class="lc-callout" id="w-callout">
+        <strong>关键口径差异：包围盒是否计入导线 W？</strong><br>
+        在官方算例 <code>tiny_compact.json</code>（A: 0..4×2..5, B: 8..12×2..5, C: 16..20×1..6, 导线 W: 4..16 @ y=7）中：
+        <strong>官方 Python 参考实现计入 W</strong>（初始 <code>20×6</code> → X→Y 后 <code>14×7</code>，因为单元落到 <code>y=0</code> 而 W 仍在 <code>y=7</code>）；
+        <strong>官方浏览器实验只计入单元 cell</strong>（初始 <code>20×5</code> → X→Y 后 <code>14×5</code>）。
+        请在第 01、05、08、09 课间切换时留意各自说明，这并不是计算出错。
+      </div>
+
+      <h2 id="map-h" style="margin:22px 0 12px">跨课命名映射</h2>
+      <div class="lc-table-wrap">
+        <table class="lc-table" id="map-table"></table>
+      </div>
+
+      <h2 id="term-h" style="margin:28px 0 12px">核心概念速查</h2>
+      <div class="lc-table-wrap">
+        <table class="lc-table" id="term-table"></table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lc-footer">
+    <div class="lc-wrap lc-footer-in">
+      <span>Layout Compaction Studio · Notation Bridge</span>
+      <a href="compare.html" id="next-comp">前往同例对比工作台 →</a>
+    </div>
+  </footer>
+
+  <script src="assets/studio-data.js?v=3"></script>
+  <script>
+    const MAP_ROWS = [
+      { key: "单元对象", en: "Movable cell", vars: "<code>cell</code> / <code>block</code> / <code>module</code> / <code>building</code>（第 09 课比喻）", noteZh: "本专题默认指固定宽高的矩形单元。", noteEn: "Fixed-size rectangular macro/standard cell." },
+      { key: "最小间距", en: "Minimum spacing", vars: "<code>min_gap</code> / <code>g</code> / <code>gap</code> / <code>street</code> / <code>s</code>", noteZh: "在 tiny_compact.json 中默认为 1。", noteEn: "Defaults to 1 in tiny_compact.json." },
+      { key: "下界约束边", en: "Lower-bound edge", vars: "<code>dst ≥ src + w</code> / <code>x_v - x_u ≥ w</code>", noteZh: "正向边表示右侧/上侧节点至少滞后 w 单位；求解取最大值（最长路径）。", noteEn: "Directed edge requiring destination ≥ source + weight; solved via longest path." },
+      { key: "上界约束边", en: "Upper-bound edge", vars: "<code>x_v - x_u ≤ U</code> ⇔ <code>x_u - x_v ≥ -U</code>", noteZh: "第 03 课引入反向负权边，需用 Bellman-Ford 检测正权环。", noteEn: "Introduces reverse negative edges (Lesson 03); use Bellman-Ford to catch positive cycles." },
+      { key: "单元左右边界节点", en: "Edge nodes", vars: "<code>L_A / R_A</code>（L02, L04）或单节点 <code>x_A</code>（L03, L05, L08）", noteZh: "两者等价：单节点写法把单元宽度并入出边权重 <code>w_A + gap</code>。", noteEn: "Equivalent: single-node form absorbs cell width into outgoing edge weight w_A + gap." },
+      { key: "松弛量", en: "Slack", vars: "<code>ALAP(v) - ASAP(u) - w(u,v)</code>", noteZh: "等于 0 的边落在关键路径上，压缩它才可能直接缩小总跨度。", noteEn: "Zero-slack edges lie on the critical path; tightening them can reduce total span." }
+    ];
+    const TERM_ROWS = [
+      { term: "ASAP (Earliest)", zh: "从源点做正向最长路径松弛，得到每个对象在不违例前提下的最左/最下位置。", en: "Forward longest-path pass giving each object's earliest legal coordinate." },
+      { term: "ALAP (Latest)", zh: "固定总跨度 T 后从汇点反向回推，得到每个对象允许的最右/最上位置。", en: "Backward pass from total span T giving each object's latest legal coordinate." },
+      { term: "Positive Cycle (正权环)", zh: "有向环边权之和 > 0，意味着自己必须严格大于自己，物理约束矛盾、无解。", en: "Directed cycle with positive total weight — constraints contradict and have no legal solution." },
+      { term: "Sequential 2-D Compaction", zh: "先做一轴 1-D 压缩再重建约束图做另一轴；结果依赖顺序（X→Y 与 Y→X 可能面积不同），并非全局最优。", en: "Runs 1-D compaction along one axis, rebuilds the graph, then compacts the second axis; order-sensitive heuristic." },
+      { term: "Wire Jog / Stretch", zh: "单元靠近或移开后，按新边界拉伸或折线绕行连线（M1/M2），保持电气连接合法。", en: "Extends or bends wire segments after cells move so electrical connectivity remains legal." },
+      { term: "Shear / Channel Lite", zh: "选定 X 窗口 [x_lo, x_hi]，只纵向平移与其相交的对象 Δy；必须注意误卷入的跨窗导线并重验间距合法性。", en: "Vertically shifts objects intersecting [x_lo, x_hi] by Δy; watch out for wires spanning the band and re-check legality." }
+    ];
+
+    window.applyLcLang = function (lang) {
+      const isEn = lang === "en";
+      document.documentElement.lang = isEn ? "en" : "zh-CN";
+      document.getElementById("g-title").textContent = isEn ? "Glossary & Notation Bridge" : "术语与符号对照表";
+      document.getElementById("g-lead").textContent = isEn
+        ? "Different lessons use slightly different labels and bounding-box conventions. This page aligns every equivalent term and highlights real differences across lessons."
+        : "不同章节使用了略微不同的命名、坐标约定与包围盒口径。本页把所有等价叫法和核心差异一次性讲清，切换课时不会再混淆。";
+      document.getElementById("w-callout").innerHTML = isEn
+        ? "<strong>Key Convention Difference: Does the bounding box include wire W?</strong><br>On the official <code>tiny_compact.json</code> (A: 0..4×2..5, B: 8..12×2..5, C: 16..20×1..6, wire W: 4..16 at y=7): the <strong>official Python reference includes W</strong> (<code>20×6</code> → <code>14×7</code> after X→Y), whereas the <strong>official browser tool counts cells only</strong> (<code>20×5</code> → <code>14×5</code>). Keep this in mind when moving between Lessons 01, 05, 08, and 09."
+        : "<strong>关键口径差异：包围盒是否计入导线 W？</strong><br>在官方算例 <code>tiny_compact.json</code>（A: 0..4×2..5, B: 8..12×2..5, C: 16..20×1..6, 导线 W: 4..16 @ y=7）中：<strong>官方 Python 参考实现计入 W</strong>（初始 <code>20×6</code> → X→Y 后 <code>14×7</code>，因为单元落到 <code>y=0</code> 而 W 仍在 <code>y=7</code>）；<strong>官方浏览器实验只计入单元 cell</strong>（初始 <code>20×5</code> → X→Y 后 <code>14×5</code>）。请在第 01、05、08、09 课间切换时留意各自说明，这并不是计算出错。";
+      document.getElementById("map-h").textContent = isEn ? "Cross-Lesson Notation Map" : "跨课命名映射";
+      document.getElementById("term-h").textContent = isEn ? "Core Terms Quick Reference" : "核心概念速查";
+      document.getElementById("next-comp").textContent = isEn ? "Open Shared-Instance Workbench →" : "前往同例对比工作台 →";
+
+      document.getElementById("map-table").innerHTML = `<thead><tr><th>${isEn ? "Concept" : "概念"}</th><th>${isEn ? "Variants Across Lessons" : "各课常见写法"}</th><th>${isEn ? "Unifying Note" : "统一说明"}</th></tr></thead><tbody>` +
+        MAP_ROWS.map((r) => `<tr><td><strong>${isEn ? r.en : r.key}</strong></td><td>${r.vars}</td><td>${isEn ? r.noteEn : r.noteZh}</td></tr>`).join("") + "</tbody>";
+
+      document.getElementById("term-table").innerHTML = `<thead><tr><th>${isEn ? "Term" : "术语"}</th><th>${isEn ? "Definition & Role" : "定义与作用"}</th></tr></thead><tbody>` +
+        TERM_ROWS.map((r) => `<tr><td><code>${r.term}</code></td><td>${isEn ? r.en : r.zh}</td></tr>`).join("") + "</tbody>";
+    };
+  </script>
+  <script src="assets/studio-nav.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,495 @@
+{
+  "voice": "zh-CN-XiaoyiNeural",
+  "rate": "+0%",
+  "dictVersion": "reading-rules-2026-12-12.1",
+  "text": "把窗口贴着 B 的右边界取 12 到 16：由于开区间不含端点，B 被跳过，最终只有 W 移动。 更关键的是，局部剪切后必须重新检查间距合法性：这个函数不会自动插入导线弯折，也可能和相邻单元冲突或越过芯片边界。 记住工程边界：参考代码里的剪切只是教学版刚体平移，真正的工业工具还会同步维护连线连通性和多层通孔约束。",
+  "sha256": "464ae2f0845b7cb37fe9e63de9aff15b9c9f21e4783b5ac80043e9f4f0c1c8ca",
+  "events": [
+    {
+      "type": "WordBoundary",
+      "offset": 1000000,
+      "duration": 1500000,
+      "text": "把"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 2625000,
+      "duration": 5750000,
+      "text": "窗口"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 9250000,
+      "duration": 1875000,
+      "text": "贴"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 11125000,
+      "duration": 1250000,
+      "text": "着"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 12500000,
+      "duration": 1750000,
+      "text": "B"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 14250000,
+      "duration": 1000000,
+      "text": "的"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 15375000,
+      "duration": 3625000,
+      "text": "右边"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 19125000,
+      "duration": 5000000,
+      "text": "界取"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 25250000,
+      "duration": 3125000,
+      "text": "12"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 28500000,
+      "duration": 1375000,
+      "text": "到"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 30000000,
+      "duration": 4750000,
+      "text": "16"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 37250000,
+      "duration": 4125000,
+      "text": "由于"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 41500000,
+      "duration": 3750000,
+      "text": "开区"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 45250000,
+      "duration": 2500000,
+      "text": "间"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 47875000,
+      "duration": 1500000,
+      "text": "不"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 49375000,
+      "duration": 4375000,
+      "text": "含端"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 53750000,
+      "duration": 2000000,
+      "text": "点"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 58750000,
+      "duration": 1375000,
+      "text": "B"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 60250000,
+      "duration": 1375000,
+      "text": "被"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 61750000,
+      "duration": 5000000,
+      "text": "跳过"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 68750000,
+      "duration": 5000000,
+      "text": "最终"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 73875000,
+      "duration": 2875000,
+      "text": "只有"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 76875000,
+      "duration": 4125000,
+      "text": "W"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 81125000,
+      "duration": 4250000,
+      "text": "移动"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 91000000,
+      "duration": 2250000,
+      "text": "更"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 93250000,
+      "duration": 3375000,
+      "text": "关键"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 96625000,
+      "duration": 1000000,
+      "text": "的"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 97625000,
+      "duration": 3625000,
+      "text": "是"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 104750000,
+      "duration": 3250000,
+      "text": "局部"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 108125000,
+      "duration": 4125000,
+      "text": "剪切"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 112250000,
+      "duration": 3000000,
+      "text": "后"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 116375000,
+      "duration": 3125000,
+      "text": "必须"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 119625000,
+      "duration": 4000000,
+      "text": "重新"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 123750000,
+      "duration": 4250000,
+      "text": "检查"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 128125000,
+      "duration": 3250000,
+      "text": "间距"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 131500000,
+      "duration": 6250000,
+      "text": "合法性"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 140875000,
+      "duration": 2500000,
+      "text": "这个"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 143500000,
+      "duration": 4500000,
+      "text": "函数"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 148125000,
+      "duration": 3125000,
+      "text": "不会"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 151375000,
+      "duration": 3500000,
+      "text": "自动"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 155000000,
+      "duration": 3250000,
+      "text": "插入"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 158375000,
+      "duration": 3375000,
+      "text": "导线"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 161875000,
+      "duration": 5125000,
+      "text": "弯折"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 170000000,
+      "duration": 1750000,
+      "text": "也"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 171750000,
+      "duration": 4750000,
+      "text": "可能"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 177625000,
+      "duration": 1750000,
+      "text": "和"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 179500000,
+      "duration": 3625000,
+      "text": "相邻"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 183250000,
+      "duration": 3250000,
+      "text": "单元"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 186625000,
+      "duration": 4625000,
+      "text": "冲突"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 192250000,
+      "duration": 1750000,
+      "text": "或"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 194125000,
+      "duration": 3250000,
+      "text": "越过"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 197500000,
+      "duration": 4375000,
+      "text": "芯片"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 202000000,
+      "duration": 4750000,
+      "text": "边界"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 212375000,
+      "duration": 3625000,
+      "text": "记住"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 216125000,
+      "duration": 3625000,
+      "text": "工程"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 219875000,
+      "duration": 5125000,
+      "text": "边界"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 228000000,
+      "duration": 4375000,
+      "text": "参考"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 232500000,
+      "duration": 3375000,
+      "text": "代码"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 235875000,
+      "duration": 1250000,
+      "text": "里"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 237125000,
+      "duration": 1000000,
+      "text": "的"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 238250000,
+      "duration": 5500000,
+      "text": "剪切"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 244750000,
+      "duration": 3250000,
+      "text": "只是"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 248125000,
+      "duration": 3375000,
+      "text": "教学"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 251500000,
+      "duration": 2000000,
+      "text": "版"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 253625000,
+      "duration": 3375000,
+      "text": "刚体"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 257125000,
+      "duration": 5125000,
+      "text": "平移"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 265375000,
+      "duration": 4000000,
+      "text": "真正"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 269375000,
+      "duration": 875000,
+      "text": "的"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 270375000,
+      "duration": 2750000,
+      "text": "工业"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 273250000,
+      "duration": 4750000,
+      "text": "工具"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 279250000,
+      "duration": 1750000,
+      "text": "还"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 281000000,
+      "duration": 1375000,
+      "text": "会"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 282500000,
+      "duration": 3500000,
+      "text": "同步"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 286125000,
+      "duration": 3750000,
+      "text": "维护"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 290000000,
+      "duration": 3875000,
+      "text": "连线"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 294000000,
+      "duration": 6375000,
+      "text": "连通性"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 301500000,
+      "duration": 2000000,
+      "text": "和"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 303625000,
+      "duration": 1875000,
+      "text": "多"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 305500000,
+      "duration": 2250000,
+      "text": "层"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 307750000,
+      "duration": 3625000,
+      "text": "通孔"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 311500000,
+      "duration": 4625000,
+      "text": "约束"
+    }
+  ]
+}

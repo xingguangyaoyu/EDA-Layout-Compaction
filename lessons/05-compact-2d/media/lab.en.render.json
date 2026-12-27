@@ -1,0 +1,162 @@
+{
+ "output": "site/media/lab.en.mp4",
+ "lang": "en",
+ "start": 0,
+ "end": 78.55,
+ "fps": 30,
+ "frames": 2357,
+ "width": 1920,
+ "height": 1080,
+ "crf": 20,
+ "codec": "h264",
+ "pixFmt": "yuv420p",
+ "durationProbe": 78.566667,
+ "film": "lab",
+ "clockId": "lab.en",
+ "clockKind": "voice",
+ "clockDuration": 78.55,
+ "clockSha256": "34e650bb458f30d1f1e3a57f600834dc53e16b6e4ae55e81214bb4bcc7889ff9",
+ "audio": {
+  "film": "lab",
+  "lang": "en",
+  "duration": 78.55,
+  "audio": "voice+score",
+  "takes": 9,
+  "takesSha256": "2ca29dda8d0173fbb9edfca65c05ffc76f26afbd5f61898faae9b23e1775792e",
+  "voices": {
+   "engine": "offline neural TTS (synthetic narration)",
+   "zh": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。",
+   "en": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+  },
+  "wavSha256": "fa344f78c36632f1774ddaafdb142fb704a59eb4c7b4fa0cd8de6b1493321d3d"
+ },
+ "timeOfFrame": "start + frameIndex / fps",
+ "cueFrames": [
+  {
+   "id": "w01",
+   "firstFrame": 0,
+   "lastFrame": 271
+  },
+  {
+   "id": "w02",
+   "firstFrame": 272,
+   "lastFrame": 491
+  },
+  {
+   "id": "w03",
+   "firstFrame": 492,
+   "lastFrame": 745
+  },
+  {
+   "id": "w04",
+   "firstFrame": 746,
+   "lastFrame": 1022
+  },
+  {
+   "id": "w05",
+   "firstFrame": 1023,
+   "lastFrame": 1315
+  },
+  {
+   "id": "w06",
+   "firstFrame": 1316,
+   "lastFrame": 1544
+  },
+  {
+   "id": "w07",
+   "firstFrame": 1545,
+   "lastFrame": 1753
+  },
+  {
+   "id": "w08",
+   "firstFrame": 1754,
+   "lastFrame": 2036
+  },
+  {
+   "id": "w09",
+   "firstFrame": 2037,
+   "lastFrame": 2356
+  }
+ ],
+ "sources": {
+  "site/css/film.css": "2d2287c988ff21408f166458af30f2733eef96b94a103c207ffcb1d729544f21",
+  "site/css/fonts.css": "4f54c21456413d07b1e91ab4218985dc58c6b8c838ea3003bbbbc77c444344a3",
+  "site/data/films/lab.clock.en.json": "34e650bb458f30d1f1e3a57f600834dc53e16b6e4ae55e81214bb4bcc7889ff9",
+  "site/data/films/lab.json": "27ff217b420c14e9a29bd4bc4ce1717b8cfc59095ade0aaa6f06dbee71318417",
+  "site/data/fixtures.json": "01bdcc9a21709749fbe93a13e79c9770bbfdd113cafdb43a6622f17f8d01d7cb",
+  "site/data/walk/en-w01-0.jpg": "d213a7230baa339623ee986be057ad5eed6435116aa3271a88e273d3a47cd626",
+  "site/data/walk/en-w02-0.jpg": "d213a7230baa339623ee986be057ad5eed6435116aa3271a88e273d3a47cd626",
+  "site/data/walk/en-w02-1.jpg": "c56f9f0d9ee93e466c697fd3030d6f8a1160abdf6b5c649b1b014dac954c1cd5",
+  "site/data/walk/en-w02-2.jpg": "5e06fadc12c2abfdeaa896f4a67df6f7d3cef40e4a8d0b9d3eeef74f0adcccde",
+  "site/data/walk/en-w03-0.jpg": "cf1aa28d231aa4182126f729e1d4bc677af5d8c834f6737ce2869fd18b0eaae2",
+  "site/data/walk/en-w03-1.jpg": "2ebd4b64895a987bec1cedac2da39f9bc2e4c3b5966d8593666d0dc5c693750c",
+  "site/data/walk/en-w03-2.jpg": "0b7cd84c8b2bd8a595862cb306f2459e1e3b152cd2db35c0a3ffbfe5aab910f6",
+  "site/data/walk/en-w04-0.jpg": "332683d95595f52f7f136839ba3e72ebb86723f56de5a73983d5e4a7944cc7e7",
+  "site/data/walk/en-w04-1.jpg": "895917a999cee11899988783acb2d1c3edc4b0572d824cd10a44dadd881fb953",
+  "site/data/walk/en-w05-0.jpg": "9fd800e94c57c2e76faefa56aed0d357a5060cbe453d0aa7efe9938fb8b7b479",
+  "site/data/walk/en-w05-1.jpg": "1de58bff4cade38bf24e70117a165c6f83d6cea208e378c97d199c9c3a36e566",
+  "site/data/walk/en-w06-0.jpg": "d213a7230baa339623ee986be057ad5eed6435116aa3271a88e273d3a47cd626",
+  "site/data/walk/en-w06-1.jpg": "9daa943f73e6a3186fd3eaed34dd4f14ecb43da08b3325a2538500d111b10fce",
+  "site/data/walk/en-w06-2.jpg": "a34d354c93f88fbe18e54ae03bff877e78a2ea7fb339d7c1c8f757624acaf278",
+  "site/data/walk/en-w07-0.jpg": "0080e801a13869c519fbc1198c68f713d41ec178a098f25a0cad4ea3c96bdead",
+  "site/data/walk/en-w07-1.jpg": "01077cdaebea55b1871011ae123e558fbdb1fb682dc2a19c81fb91407ced1e27",
+  "site/data/walk/en-w08-0.jpg": "40f9b7e49e4c193920cc85e9d2efb43735ddd77bf9715b4bbc15dce8607e4ab6",
+  "site/data/walk/en-w08-1.jpg": "53c3bccb3eb1903f62cb1a3e4866cf5cce503fd43c93d6a9613592422dbc8d8c",
+  "site/data/walk/en-w08-2.jpg": "d1f679c0e9b2c3e2f5c3ae4769c3d8570a0565ccd2d77979640d1129027666b8",
+  "site/data/walk/en-w09-0.jpg": "2768531fba52c64454e8a48e47c4af212118f70329630f116851943eaf45f8ea",
+  "site/data/walk/en-w09-1.jpg": "330867daed23eddebf479f0919f4acc363f1465720c81abeb8ef0f0a2d4405d3",
+  "site/data/walk/en-w09-2.jpg": "9fdac1fea3b94550472129bffab738f5278d548c0892c9d30ea68ca833a8078c",
+  "site/data/walk/en.json": "ec0ca01b4ed07ff4618d0d6efc0a65b3f031c9f5d0bf8c723ff476db5b27165c",
+  "site/data/walk/zh-w01-0.jpg": "26f3220b0f4c1dbaf60b18fccd3591d5eeaeda8d72c043c829429da9837d65a3",
+  "site/data/walk/zh-w02-0.jpg": "26f3220b0f4c1dbaf60b18fccd3591d5eeaeda8d72c043c829429da9837d65a3",
+  "site/data/walk/zh-w02-1.jpg": "88654c14e13504198404f57fe46d2233563e20838f29c346747e7da1a6ec314d",
+  "site/data/walk/zh-w02-2.jpg": "f501b709d3591018c5ca7eb26354d6b9ba3706b56f5d165f85c9368f7e909ded",
+  "site/data/walk/zh-w03-0.jpg": "7d0d1f99a75b6eed3460256d13e3e7af54987dd042053b657b1d2f175d57eaac",
+  "site/data/walk/zh-w03-1.jpg": "045dfea73bff151ff0833d5ebd2bb10fd460cce83c582714904f4153d4b4066a",
+  "site/data/walk/zh-w03-2.jpg": "35d0da5679087b5ac436906c9ce7031f50981e4311c466bb40d212da3b9f525a",
+  "site/data/walk/zh-w04-0.jpg": "0379608e2e74409240f2283889f2ee04c3fb8add833078a3507a4faca17af16a",
+  "site/data/walk/zh-w04-1.jpg": "94f72e94778870683ed7b9b91b1cf2d71d501cba8533bcc421c389e21902ab65",
+  "site/data/walk/zh-w05-0.jpg": "b45350d670241f2c55953cda1383d8ae0cee5061a9b84f9c1efd59a904e87d3d",
+  "site/data/walk/zh-w05-1.jpg": "bd376181f967ea18f649b7b6fcff67cabc749536390586019af1d9f5b18db72a",
+  "site/data/walk/zh-w06-0.jpg": "26f3220b0f4c1dbaf60b18fccd3591d5eeaeda8d72c043c829429da9837d65a3",
+  "site/data/walk/zh-w06-1.jpg": "5dc5dd23d5f5fc70109305275e9f8e85632b7ca42a5ad74ad0c2b47e026df867",
+  "site/data/walk/zh-w06-2.jpg": "7d08ef8af62f344a7b5ff6bf52b9219fcc670376fc04bf198a962e4fc0768886",
+  "site/data/walk/zh-w07-0.jpg": "ffad06d99d0dead398f6f87606dfec6f9e9ebb7b553e5e8bdcf53c1763441823",
+  "site/data/walk/zh-w07-1.jpg": "0a6cdcf0c06d1a5fb14458e0e0d7bab46dea25ad9b13d4c3bf6cd1e70626d4f1",
+  "site/data/walk/zh-w08-0.jpg": "5a4a76fb31ca6147f5ff4fe5e61d084c40742203a7d36f983304bc0dbb6d6257",
+  "site/data/walk/zh-w08-1.jpg": "31f87a8efb65d3dc5a7092ebb93b0781abda5154c4f3246fd9090a34f23ec92a",
+  "site/data/walk/zh-w08-2.jpg": "0fa7d9c9e5ab8e26a4f15a5c23eff13b68430a7d24d9615c8c3c02086f093742",
+  "site/data/walk/zh-w09-0.jpg": "3871626159d64eac1a92a78b805f93642045753711d0d9965f13b7c0699347a2",
+  "site/data/walk/zh-w09-1.jpg": "197b5fddc2b4b4d922bfa21d542be1f5c3c5f30124c1d1ad95943790787a9353",
+  "site/data/walk/zh-w09-2.jpg": "1814c27dd4910ba7422c5aa8453f4e15d24674b1dd8d58d07f76842e01ab82c3",
+  "site/data/walk/zh.json": "81c0a69c0329736d4b5d2f1aa825f0902824bf8308edf47913e25ccaaa3fda68",
+  "site/fonts/JetBrainsMono-Bold.woff2": "c80113a4412d7cef813603071fa3c71e747f5adb7e5e35914c624b3c4d26425d",
+  "site/fonts/JetBrainsMono-Regular.woff2": "de115942f202598ffb67ba588e5c6ccdfddf8d32279c6378e0526bd1710bf134",
+  "site/fonts/Newsreader-Italic.woff2": "67a84221c778de1498d6f3a6b0571980eb4dc29ba2d2a4d9081d407d2dc52b54",
+  "site/fonts/Newsreader-Medium.woff2": "cb3e9eb516fb93bb07a3ba8a27dc5c179183f56b09db8fd23c994c37096e4fea",
+  "site/fonts/Newsreader-Regular.woff2": "f98f7cfa2d428a88201d6bbee007a68c2ee42e982bf89c3ede8533c6789a862c",
+  "site/fonts/NotoSans-Italic.woff2": "00f71a26c210d95591f470e05f862cc2efece363c6e8862610f33fbdf4e75fa2",
+  "site/fonts/NotoSans-Regular.woff2": "49f707ddc33dad448279d2a1b74b55ddfa3d9eda4cc03591fab9b1bbafbc465e",
+  "site/fonts/NotoSans-SemiBold.woff2": "bb0a2424fe37e8be5d45732c23af36c22d5964bd00439d08eb7cfbde5f5e5e1f",
+  "site/fonts/NotoSansSC-Bold.woff2": "76a17fe59f6c37c15a42aec7ebe99a2df0e9a257d0c30415cc5ff1ea081a8c2f",
+  "site/fonts/NotoSansSC-Regular.woff2": "3e43e4f084f128f9b34c9aee007e903a47f6a2da176b7aac4e0ffebf4260464e",
+  "site/fonts/NotoSerifSC-Regular.woff2": "8b0efa90899b7db8866400a5177408dc9803d8155410ba12e0a608dea0de75c9",
+  "site/fonts/NotoSerifSC-SemiBold.woff2": "4bc05bc57f4dcbc687674c47f1dbcf55ed523631913ccda0248a66bb218db904",
+  "site/js/board.js": "042bbc3b9c8f92c1c8a26cc723a596ac8bf2155de4374599d7e968c43514cfc1",
+  "site/js/domain.js": "25c53f6b342521aab7308d7f31a58504c5d5c443a7442cc131eb663c147e2323",
+  "site/js/scene.js": "bc3b4f2a7b34fd912d2e06b8f5f51ab0a2c334ad56655f89326267e11d21dd5b",
+  "site/js/timeline.js": "87e45f92402483d79421449c6aba161498eed5af43285e654a0d99c309b3e1e7",
+  "site/render.html": "7a41f5b42c71674cfddc3c8d8863ed14254c45f0b5f603c107e5dafc0ace8bde"
+ },
+ "environment": {
+  "node": "v22.23.5",
+  "playwright": "1.63.0",
+  "chromium": "158.0.8127.88",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "platform": "linux-x64"
+ },
+ "mp4Sha256": "742b5b26f1693f866db5c6954f8f71c787a5116efb3a44823a7a05945e30ff7d",
+ "bytes": 9676798,
+ "wallSeconds": 115,
+ "pageErrors": []
+}
