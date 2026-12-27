@@ -379,7 +379,7 @@
         const target = (targetSel && doc.querySelector(targetSel)) || doc.querySelector("main") || doc.body;
         const rectH = target.getBoundingClientRect ? Math.ceil(target.getBoundingClientRect().height) : 0;
         const padBottom = target === doc.body ? 0 : 24;
-        const h = Math.max(minH, Math.min(rectH + padBottom, 16000));
+        const h = Math.max(minH, Math.min(rectH + padBottom, 40000));
         if (Math.abs(h - lastH) > 4) {
           lastH = h;
           frame.style.height = h + "px";

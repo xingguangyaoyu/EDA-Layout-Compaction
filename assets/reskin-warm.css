@@ -259,9 +259,10 @@ html.lc-embed[data-lc-lesson="05-compact-2d"] #films {
 }
 html.lc-embed[data-lc-lesson="05-compact-2d"] #films .section-head { margin-bottom: 16px !important; }
 html.lc-embed[data-lc-lesson="05-compact-2d"] #films .section-head h2 { font-size: 24px !important; }
+html.lc-embed[data-lc-lesson="05-compact-2d"] #films .film-list { margin-bottom: 14px !important; }
 html.lc-embed[data-lc-lesson="05-compact-2d"] #lab {
-  order: -1 !important;
-  background: linear-gradient(180deg, #132824 0%, #18322c 100%) !important;
+  background: linear-gradient(180deg, #102420 0%, #162d28 100%) !important;
+  border-top: 1px solid #d8dfd6 !important;
 }
 
 /* L06 Wire Jogs embed (CSS lives in reskin-06-wire-jogs.css) */
