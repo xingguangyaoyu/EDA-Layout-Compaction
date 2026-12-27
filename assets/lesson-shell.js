@@ -114,8 +114,9 @@
             ? "lessons/04-compact-1d/zh/index.html?embed=1"
             : "lessons/04-compact-1d/index.html?embed=1";
           if (!stFrame.getAttribute("src")?.endsWith(want)) stFrame.src = want;
-        } else if (spec.id === "06-wire-jogs" && typeof w.setLang === "function") {
-          w.setLang(lang);
+        } else if (spec.id === "06-wire-jogs") {
+          if (typeof w.setLang === "function") w.setLang(lang);
+          else w.postMessage({ type: "lc-lang", lang }, "*");
         }
       } catch (e) {}
     }

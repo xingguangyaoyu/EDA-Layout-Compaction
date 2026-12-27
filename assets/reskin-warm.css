@@ -209,29 +209,65 @@ html.lc-embed[data-lc-lesson="03-longest-path"] .chapters button[aria-current=tr
   color: #14332e !important;
 }
 
-/* L04 1-D Compaction embed: keep 5 animated lessons + lab + implement + quiz */
+/* L04 1-D Compaction embed: unified deep-pine cinema band + paper-ink palette */
 html.lc-embed[data-lc-lesson="04-compact-1d"] header.top,
 html.lc-embed[data-lc-lesson="04-compact-1d"] .hero,
 html.lc-embed[data-lc-lesson="04-compact-1d"] .lessons-head,
 html.lc-embed[data-lc-lesson="04-compact-1d"] footer { display: none !important; }
-html.lc-embed[data-lc-lesson="04-compact-1d"] #lessons { padding-top: 16px !important; }
+html.lc-embed[data-lc-lesson="04-compact-1d"] #lessons {
+  background: linear-gradient(180deg, #0f211e 0%, #162c28 100%) !important;
+  padding: 20px 0 24px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+html.lc-embed[data-lc-lesson="04-compact-1d"] .lessons-card {
+  background: #fcfcf8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 22px 54px -24px rgba(0, 0, 0, 0.65) !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
 
-/* L05 2-D Sequential Compaction embed: hide duplicate topbar/hero/module-nav/footer */
+/* L05 2-D Sequential Compaction embed: promote #films cinema band directly under hero + align tokens */
+html.lc-embed[data-lc-lesson="05-compact-2d"] {
+  --bg: #f2f3ed !important;
+  --paper: #fcfcf8 !important;
+  --ink: #172b29 !important;
+  --muted: #5c706a !important;
+  --line: #d8dfd6 !important;
+  --accent: #2d685f !important;
+  --accent-ink: #1e4d46 !important;
+  --accent-soft: #e6efe7 !important;
+  --gold: #b45309 !important;
+  --cinema: #102420 !important;
+  --panel: #162d28 !important;
+  --panel-2: #122622 !important;
+  --c-teal: #8ed1be !important;
+  --c-gold: #f0be6a !important;
+  --c-red: #e07b72 !important;
+}
 html.lc-embed[data-lc-lesson="05-compact-2d"] header.topbar,
 html.lc-embed[data-lc-lesson="05-compact-2d"] header.mod-hero,
 html.lc-embed[data-lc-lesson="05-compact-2d"] nav.module-nav,
 html.lc-embed[data-lc-lesson="05-compact-2d"] footer { display: none !important; }
-html.lc-embed[data-lc-lesson="05-compact-2d"] #films.dark,
-html.lc-embed[data-lc-lesson="05-compact-2d"] #lab.dark {
+html.lc-embed[data-lc-lesson="05-compact-2d"] main { display: flex !important; flex-direction: column !important; }
+html.lc-embed[data-lc-lesson="05-compact-2d"] #films {
+  order: -2 !important;
   background: linear-gradient(180deg, #0f211e 0%, #162c28 100%) !important;
+  padding: 20px 0 26px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+html.lc-embed[data-lc-lesson="05-compact-2d"] #films .section-head { margin-bottom: 16px !important; }
+html.lc-embed[data-lc-lesson="05-compact-2d"] #films .section-head h2 { font-size: 24px !important; }
+html.lc-embed[data-lc-lesson="05-compact-2d"] #lab {
+  order: -1 !important;
+  background: linear-gradient(180deg, #132824 0%, #18322c 100%) !important;
 }
 
-/* L06 Wire Jogs embed: preserve sequential 1->4 lab checkpoints inside video player */
+/* L06 Wire Jogs embed (CSS lives in reskin-06-wire-jogs.css) */
 html.lc-embed[data-lc-lesson="06-wire-jogs"] header.site-header,
 html.lc-embed[data-lc-lesson="06-wire-jogs"] .hero,
 html.lc-embed[data-lc-lesson="06-wire-jogs"] footer { display: none !important; }
-html.lc-embed[data-lc-lesson="06-wire-jogs"] body { background: #f2f3ed !important; }
-html.lc-embed[data-lc-lesson="06-wire-jogs"] main { padding-top: 16px !important; }
 
 /* L07 Shear Lite embed: identical visual alignment to L03 */
 html.lc-embed[data-lc-lesson="07-shear-lite"] header.topbar,
@@ -263,17 +299,116 @@ html.lc-embed[data-lc-lesson="07-shear-lite"] .chapters button[aria-current=true
   color: #14332e !important;
 }
 
-/* L08 Live 2D embed: hide duplicate header/intro/footer, keep live-drag DAG & sandbox */
+/* L08 Live 2D embed: recolor navy theater -> exact deep-pine cinema + borderless chapters + player first */
+html.lc-embed[data-lc-lesson="08-live-2d"] {
+  --ink: #172b29 !important;
+  --muted: #5c706a !important;
+  --border: #d8dfd6 !important;
+  --accent: #2d685f !important;
+  --pale: #e6efe7 !important;
+}
 html.lc-embed[data-lc-lesson="08-live-2d"] header,
 html.lc-embed[data-lc-lesson="08-live-2d"] .intro,
 html.lc-embed[data-lc-lesson="08-live-2d"] footer { display: none !important; }
-html.lc-embed[data-lc-lesson="08-live-2d"] body { background: #f2f3ed !important; }
-html.lc-embed[data-lc-lesson="08-live-2d"] #film { padding-top: 16px !important; }
-html.lc-embed[data-lc-lesson="08-live-2d"] #filmFile { background: #2d685f !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] body { background: #f2f3ed !important; color: #172b29 !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] main.wrap { max-width: none !important; width: 100% !important; padding: 0 !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #film {
+  display: flex !important;
+  flex-direction: column !important;
+  background: linear-gradient(180deg, #0f211e 0%, #162c28 100%) !important;
+  padding: 20px max(24px, calc((100vw - 1152px) / 2)) 24px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+html.lc-embed[data-lc-lesson="08-live-2d"] #film > .courseLinks {
+  order: 2 !important;
+  margin: 14px 0 0 !important;
+  color: #dbe6e1 !important;
+}
+html.lc-embed[data-lc-lesson="08-live-2d"] #film > .courseLinks b { color: #fcfcf8 !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #film > .courseLinks a:not(#filmFile) { color: #9ad8c4 !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #film > .courseLinks.extra { order: 3 !important; margin: 12px 0 0 !important; background: rgba(255,255,255,0.06) !important; border-color: rgba(255,255,255,0.14) !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #script { order: 4 !important; color: #dbe6e1 !important; margin-top: 10px !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #filmFile { background: #2d685f !important; color: #fcfcf8 !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #player {
+  order: 1 !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 22px 54px -24px rgba(0, 0, 0, 0.65) !important;
+  background: #fcfcf8 !important;
+}
+html.lc-embed[data-lc-lesson="08-live-2d"] #theater { background: #0f211e !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #subtitles,
+html.lc-embed[data-lc-lesson="08-live-2d"] #transport { background: #0a1614 !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #controls select { background: #18302b !important; border-color: #35544d !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #transport #play { background: #2d685f !important; color: #fcfcf8 !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #seek { accent-color: #2d685f !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #formula { color: #9ad8c4 !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] aside { background: #fafbf8 !important; border-left: 1px solid #e2e8e0 !important; padding: 14px 0 !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] aside > .flex,
+html.lc-embed[data-lc-lesson="08-live-2d"] aside #guidance,
+html.lc-embed[data-lc-lesson="08-live-2d"] aside #results,
+html.lc-embed[data-lc-lesson="08-live-2d"] aside .actions { padding-inline: 16px !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #chapters { gap: 0 !important; }
+html.lc-embed[data-lc-lesson="08-live-2d"] #chapters button {
+  border: 0 !important;
+  border-left: 3px solid transparent !important;
+  border-bottom: 1px solid #edf0ea !important;
+  border-radius: 0 !important;
+  padding: 10px 14px 10px 13px !important;
+  font-size: 13.5px !important;
+}
+html.lc-embed[data-lc-lesson="08-live-2d"] #chapters button[aria-current="true"] {
+  background: #e6efe7 !important;
+  border-left-color: #2d685f !important;
+  color: #14332e !important;
+}
+html.lc-embed[data-lc-lesson="08-live-2d"] section.block {
+  max-width: 1152px !important;
+  margin: 26px auto !important;
+  padding: 20px 24px 0 !important;
+}
 
-/* L09 Sequential Capstone embed: hide duplicate header/intro/footer, keep Silicon Studio player + 3 inline labs */
+/* L09 Sequential Capstone embed: wrap Silicon Studio in exact deep-pine cinema band + unified accents */
+html.lc-embed[data-lc-lesson="09-sequential"] {
+  --pine: #162c28 !important;
+  --green: #2d685f !important;
+  --ink: #172b29 !important;
+  --muted: #5c706a !important;
+  --line: #d8dfd6 !important;
+  --mint: #e6efe7 !important;
+  --paper: #fcfcf8 !important;
+  --gold: #d49635 !important;
+}
 html.lc-embed[data-lc-lesson="09-sequential"] header,
 html.lc-embed[data-lc-lesson="09-sequential"] .intro,
 html.lc-embed[data-lc-lesson="09-sequential"] footer { display: none !important; }
 html.lc-embed[data-lc-lesson="09-sequential"] body { background: #f2f3ed !important; }
-html.lc-embed[data-lc-lesson="09-sequential"] main.wrap { padding-top: 16px !important; }
+html.lc-embed[data-lc-lesson="09-sequential"] main.wrap {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 20px max(24px, calc((100vw - 1152px) / 2)) 26px !important;
+  background: linear-gradient(180deg, #0f211e 0%, #162c28 100%) !important;
+}
+html.lc-embed[data-lc-lesson="09-sequential"] .player,
+html.lc-embed[data-lc-lesson="09-sequential"] .paper {
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 22px 54px -24px rgba(0, 0, 0, 0.65) !important;
+  background: #fcfcf8 !important;
+}
+html.lc-embed[data-lc-lesson="09-sequential"] #transport { background: #0f211e !important; }
+html.lc-embed[data-lc-lesson="09-sequential"] #transport #play { background: #2d685f !important; color: #fcfcf8 !important; }
+html.lc-embed[data-lc-lesson="09-sequential"] #transport #play:hover { background: #1e4d46 !important; }
+html.lc-embed[data-lc-lesson="09-sequential"] #progress { background: linear-gradient(to right, #e2a442 var(--v, 0%), #3c5952 var(--v, 0%)) !important; }
+html.lc-embed[data-lc-lesson="09-sequential"] #chapters { padding: 0 !important; gap: 0 !important; }
+html.lc-embed[data-lc-lesson="09-sequential"] .chapter {
+  border-radius: 0 !important;
+  border-left: 3px solid transparent !important;
+  border-bottom: 1px solid #edf0ea !important;
+}
+html.lc-embed[data-lc-lesson="09-sequential"] .chapter.on {
+  background: #e6efe7 !important;
+  border-left-color: #2d685f !important;
+}
+html.lc-embed[data-lc-lesson="09-sequential"] #links button { color: #9ad8c4 !important; }

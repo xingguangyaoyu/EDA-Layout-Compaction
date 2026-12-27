@@ -758,7 +758,7 @@
   </style>
 <!-- LC-STUDIO-HEAD -->
 <link rel="stylesheet" href="../../assets/studio-theme.css?v=6">
-<link rel="stylesheet" href="../../assets/reskin-06-wire-jogs.css?v=2">
+<link rel="stylesheet" href="../../assets/reskin-06-wire-jogs.css?v=3">
 <!-- /LC-STUDIO-HEAD -->
 <!-- LC-UVP-HEAD -->
 <link rel="stylesheet" href="../../assets/unified-video-player.css?v=1">
@@ -825,7 +825,7 @@
 
       <div class="player-wrapper" id="player-wrapper">
         <div class="video-stage" id="video-stage">
-          <video id="lesson-video" controls playsinline preload="metadata" crossorigin="anonymous">
+          <video id="lesson-video" controls playsinline preload="metadata" poster="poster.jpg" crossorigin="anonymous">
             Your browser does not support HTML5 video.
           </video>
         </div>
@@ -1611,6 +1611,12 @@ print(f"positions={positions}, compacted W={W}")</textarea>
         updateCpContLabel();
       }
     }
+    window.setLang = setLang;
+    window.addEventListener('message', e => {
+      if (e.data && e.data.type === 'lc-lang') setLang(e.data.lang === 'en' ? 'en' : 'zh');
+    });
+    const _initLang = new URLSearchParams(location.search).get('lang');
+    if (_initLang === 'zh' || _initLang === 'en') setTimeout(() => setLang(_initLang), 60);
 
     /* ============================================================
        3. Wire Jogs Single Source of Truth (matches source/model.js)

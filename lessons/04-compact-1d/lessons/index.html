@@ -15,8 +15,8 @@ window.addEventListener("storage", function (e) { if (e.key === "site-theme") do
 </script>
 <style>
 @font-face{font-family:'Fraunces';font-weight:700;font-style:normal;font-display:swap;src:url(part-1/fonts/fraunces-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Source Sans 3';font-weight:400;font-style:normal;font-display:swap;src:url(part-1/fonts/source-sans-3-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Source Sans 3';font-weight:600;font-style:normal;font-display:swap;src:url(part-1/fonts/source-sans-3-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;src:url(part-1/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
-:root { --bg: #f3f5f2; --surface: #fff; --ink: #17201c; --muted: #56625c; --line: #d6ddd8; --accent: #1d4ed8; --ok: #0f6b5c;
-  --display: "Fraunces", Georgia, "Times New Roman", serif; --body: "Source Sans 3", "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+:root { --bg: #f3f4ee; --surface: #fcfcf8; --ink: #172b29; --muted: #5c706a; --line: #d8dfd6; --accent: #b45309; --ok: #2d685f;
+  --display: system-ui, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif; --body: system-ui, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --mono: ui-monospace, "Cascadia Code", Menlo, monospace; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531; --accent: #6f8fff; --ok: #36b39b; color-scheme: dark; } }
 :root[data-theme="dark"] { --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531; --accent: #6f8fff; --ok: #36b39b; color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -24,7 +24,10 @@ html { background: var(--bg); }   /* v5.4: the canvas follows the theme — an e
 body { margin: 0; padding: clamp(10px, 2.4vw, 26px); background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
 html.embedded body { background: transparent; padding: 0; }
 .pl-wrap { max-width: 1000px; margin: 0 auto; display: grid; gap: 14px; }
-html.embedded .pl-wrap { padding: clamp(10px, 2.4vw, 26px); }   /* v5.4: clean padding when framed by the site page (was 0) */
+html.embedded .pl-wrap { padding: 14px 16px 18px; }
+html.embedded .pl-top { display: none; }
+html.embedded .pl-parts button { border-radius: 8px; background: #f4f6f1; border: 1px solid #d5ddd3; }
+html.embedded .pl-parts button[aria-current="true"] { background: #fff8ea; border: 1.5px solid #b45309; color: #8a4a07; }
 /* v5.4: the header is a surface card in BOTH themes (dark mode: readable heading on a dark surface, not pale on white) */
 .pl-top { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
 .pl-eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
