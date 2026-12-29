@@ -1,184 +1,61 @@
 <!doctype html>
-<html lang="zh-CN" data-lc-root="./">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f2f3ed">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232d685f'/><text x='16' y='21' text-anchor='middle' font-size='14' font-family='monospace' fill='%23fcfcf8'>LC</text></svg>">
-  <title>版图压缩 · Layout Compaction</title>
-  <link rel="stylesheet" href="assets/studio-theme.css?v=6">
+  <title>Course Topic</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d685f'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h14' stroke='%23fcfcf8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/lesson-shell.css">
 </head>
-<body class="lc-page">
-  <main class="lc-wrap">
-    <section class="lc-hero">
-      <div>
-        <p class="lc-eyebrow" id="eyebrow">VLSI PHYSICAL DESIGN · LAYOUT COMPACTION</p>
-        <h1 id="title">版图压缩</h1>
-        <p class="lc-lead" id="lead">从叶单元与间距规则出发，逐步掌握约束图建模、最长路径与松弛量、一维与二维顺序压缩、导线弯折、通道剪切及多目标权衡。每节课都包含讲解、交互实验与自测。</p>
-        <div class="lc-hero-actions">
-          <a class="lc-btn lc-btn-primary" href="lesson.html?id=01-leaf-spacing" id="btn-start">从第 01 课开始 →</a>
-          <a class="lc-btn" href="compare.html" id="btn-compare">同例对比工作台</a>
-          <a class="lc-btn" href="glossary.html" id="btn-glossary">术语与符号对照</a>
-        </div>
+<body class="ctc-page">
+  <header class="ctc-topbar" id="ctc-topbar">
+    <div class="ctc-topbar-in">
+      <a class="ctc-brand" href="index.html">
+        <span class="glyph" id="hub-badge">C</span>
+        <span class="brand-name" id="hub-brand">Course Topic</span>
+        <em id="hub-sub"></em>
+      </a>
+      <nav class="ctc-topnav" aria-label="Page sections">
+        <a href="#lessons" id="hub-nav-lessons">课程</a>
+        <a href="#about" id="hub-nav-about">关于</a>
+      </nav>
+      <span class="ctc-topbar-spacer"></span>
+      <a class="ctc-hub-link" id="hub-origin" href="#" target="_blank" rel="noopener" hidden></a>
+      <div class="ctc-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="zh">中文</button>
+        <button type="button" data-lang="en">EN</button>
       </div>
-      <dl class="lc-hero-meta">
-        <div>
-          <dt id="m1-k">课程内容</dt>
-          <dd id="m1-v">共 9 节课 · 讲解 + 交互实验 + 随堂自测</dd>
-        </div>
-        <div>
-          <dt id="m2-k">支持语言</dt>
-          <dd id="m2-v">中文 / English 双语学习</dd>
-        </div>
-        <div>
-          <dt id="m3-k">学习进度</dt>
-          <dd><span id="prog-text" class="lc-mono">0 / 9</span> <span class="lc-progress-bar"><span id="prog-fill"></span></span></dd>
-        </div>
-      </dl>
+    </div>
+  </header>
+
+  <main>
+    <section class="ctc-hero-band">
+      <div class="ctc-wrap ctc-hub-hero">
+        <p class="ctc-eyebrow" id="hub-eyebrow"></p>
+        <h1 id="hub-title">Course Topic</h1>
+        <p class="ctc-lead" id="hub-lead"></p>
+        <div class="ctc-hub-stats" id="hub-stats"></div>
+      </div>
     </section>
 
-    <section class="lc-section">
-      <div class="lc-section-head">
-        <h2 id="roadmap-h">学习路线</h2>
-        <span class="lc-muted" id="roadmap-sub">按知识顺序编排，点击即可直接进入讲解或实验</span>
+    <section class="ctc-wrap ctc-hub-section" id="lessons">
+      <div class="ctc-sec-head">
+        <h2 id="hub-list-title">课程列表</h2>
+        <p id="hub-list-note"></p>
       </div>
-      <div id="roadmap"></div>
+      <div class="ctc-card-grid" id="hub-grid"></div>
     </section>
 
-    <section class="lc-section">
-      <div class="lc-section-head">
-        <h2 id="glue-h">配套工具</h2>
-        <span class="lc-muted" id="glue-sub">在学习过程中随时对照术语、比较算法结果</span>
-      </div>
-      <div class="lc-glue-strip">
-        <a class="lc-card" href="glossary.html">
-          <div class="lc-card-top"><span class="lc-num">G1</span><span class="lc-badge">术语</span></div>
-          <h3 id="g1-t">术语与符号对照表</h3>
-          <p id="g1-p">统一各课符号写法与常见约定，包括包围盒是否计入导线 W 的计算差异。</p>
-          <div class="lc-card-foot"><span id="g1-f">随时查阅</span><span class="lc-card-go">打开 →</span></div>
-        </a>
-        <a class="lc-card" href="compare.html">
-          <div class="lc-card-top"><span class="lc-num">G2</span><span class="lc-badge">交互</span></div>
-          <h3 id="g2-t">同例对比工作台</h3>
-          <p id="g2-p">在同一份版图算例上切换 X 压缩、顺序 2D、阶敏感性反例与通道剪切，直观对比效果。</p>
-          <div class="lc-card-foot"><span id="g2-f">即时对比</span><span class="lc-card-go">打开 →</span></div>
-        </a>
-        <a class="lc-card" href="credits.html">
-          <div class="lc-card-top"><span class="lc-num">G3</span><span class="lc-badge">关于</span></div>
-          <h3 id="g3-t">关于课程与鸣谢</h3>
-          <p id="g3-p">查看各章原始出处、开源许可与更多扩展视频资源。</p>
-          <div class="lc-card-foot"><span id="g3-f">CC BY 4.0 / MIT</span><span class="lc-card-go">打开 →</span></div>
-        </a>
-      </div>
+    <section class="ctc-wrap ctc-hub-section" id="about">
+      <div class="ctc-about-grid" id="hub-about"></div>
     </section>
   </main>
 
-  <footer class="lc-footer">
-    <div class="lc-wrap lc-footer-in">
-      <span id="foot-left">Layout Compaction · 互动版图压缩课程</span>
-      <div>
-        <button type="button" class="lc-btn" id="btn-reset-prog" style="padding:4px 10px;font-size:12px">重置进度</button>
-      </div>
-    </div>
+  <footer class="ctc-hub-foot">
+    <div class="ctc-wrap" id="hub-foot"></div>
   </footer>
 
-  <script src="assets/studio-data.js?v=5"></script>
-  <script>
-    const I18N = {
-      zh: {
-        title: "版图压缩",
-        lead: "从叶单元与间距规则出发，逐步掌握约束图建模、最长路径与松弛量、一维与二维顺序压缩、导线弯折、通道剪切及多目标权衡。每节课都包含讲解、交互实验与自测。",
-        btnStart: "从第 01 课开始 →", btnCompare: "同例对比工作台", btnGlossary: "术语与符号对照",
-        m1k: "课程内容", m1v: "共 9 节课 · 讲解 + 交互实验 + 随堂自测",
-        m2k: "支持语言", m2v: "中文 / English 双语学习",
-        m3k: "学习进度",
-        roadmapH: "学习路线", roadmapSub: "按知识顺序编排，点击即可直接进入讲解或实验",
-        phases: { 1: "第一阶段 · 建模与图论基础（01–03）", 2: "第二阶段 · 一维/二维压缩与局部修整（04–07）", 3: "第三阶段 · 进阶实验与综合挑战（08–09）" },
-        visited: "已学习", enter: "开始学习 →",
-        glueH: "配套工具", glueSub: "在学习过程中随时对照术语、比较算法结果",
-        g1t: "术语与符号对照表", g1p: "统一各课符号写法与常见约定，包括包围盒是否计入导线 W 的计算差异。", g1f: "随时查阅",
-        g2t: "同例对比工作台", g2p: "在同一份版图算例上切换 X 压缩、顺序 2D、阶敏感性反例与通道剪切，直观对比效果。", g2f: "即时对比",
-        g3t: "关于课程与鸣谢", g3p: "查看各章原始出处、开源许可与更多扩展视频资源。", g3f: "CC BY 4.0 / MIT",
-        open: "打开 →", reset: "重置进度",
-        badges: ["术语", "交互", "关于"]
-      },
-      en: {
-        title: "Layout Compaction",
-        lead: "Learn physical layout compaction step by step — from leaf cells and spacing rules to constraint graphs, longest paths, 1-D/2-D sequential passes, wire jogs, channel shear, and multi-objective trade-offs.",
-        btnStart: "Start Lesson 01 →", btnCompare: "Comparison Workbench", btnGlossary: "Glossary & Notation",
-        m1k: "Structure", m1v: "9 lessons · Explanations + Interactive labs + Quizzes",
-        m2k: "Languages", m2v: "English / 中文 bilingual",
-        m3k: "Progress",
-        roadmapH: "Learning Path", roadmapSub: "Ordered sequentially — click any lesson to jump straight in",
-        phases: { 1: "Phase 1 · Modeling & Graph Foundations (01–03)", 2: "Phase 2 · 1-D/2-D Compaction & Local Fixes (04–07)", 3: "Phase 3 · Exploration & Capstone (08–09)" },
-        visited: "Visited", enter: "Start →",
-        glueH: "Companion Tools", glueSub: "Reference notations and compare algorithms side-by-side anytime",
-        g1t: "Glossary & Notation", g1p: "Maps equivalent terms and explains the wire-W bounding-box convention difference.", g1f: "Reference",
-        g2t: "Comparison Workbench", g2p: "Compare X pass, sequential 2-D, order sensitivity, and channel shear on one shared layout.", g2f: "Interactive",
-        g3t: "About & Credits", g3p: "Original lesson sources, open licenses, and additional full-length video links.", g3f: "CC BY 4.0 / MIT",
-        open: "Open →", reset: "Reset progress",
-        badges: ["Glossary", "Interactive", "About"]
-      }
-    };
-
-    window.applyLcLang = function (lang) {
-      const isEn = lang === "en";
-      const t = I18N[isEn ? "en" : "zh"];
-      document.documentElement.lang = isEn ? "en" : "zh-CN";
-      document.title = isEn ? "Layout Compaction" : "版图压缩 · Layout Compaction";
-      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      set("title", t.title); set("lead", t.lead);
-      set("btn-start", t.btnStart); set("btn-compare", t.btnCompare); set("btn-glossary", t.btnGlossary);
-      set("m1-k", t.m1k); set("m1-v", t.m1v); set("m2-k", t.m2k); set("m2-v", t.m2v);
-      set("m3-k", t.m3k);
-      set("roadmap-h", t.roadmapH); set("roadmap-sub", t.roadmapSub);
-      set("glue-h", t.glueH); set("glue-sub", t.glueSub);
-      set("g1-t", t.g1t); set("g1-p", t.g1p); set("g1-f", t.g1f);
-      set("g2-t", t.g2t); set("g2-p", t.g2p); set("g2-f", t.g2f);
-      set("g3-t", t.g3t); set("g3-p", t.g3p); set("g3-f", t.g3f);
-      set("btn-reset-prog", t.reset);
-      document.querySelectorAll(".lc-glue-strip .lc-card-go").forEach((el) => (el.textContent = t.open));
-      document.querySelectorAll(".lc-glue-strip .lc-badge").forEach((el, i) => (el.textContent = t.badges[i]));
-
-      const visited = new Set((window.LC_API && window.LC_API.getVisited()) || []);
-      const completed = new Set((window.LC_API && window.LC_API.getCompleted()) || []);
-      const lessons = window.LC_CURRICULUM || [];
-      set("prog-text", `${completed.size} / ${lessons.length}`);
-      const fill = document.getElementById("prog-fill");
-      if (fill) fill.style.width = `${Math.round((completed.size / Math.max(lessons.length, 1)) * 100)}%`;
-
-      const host = document.getElementById("roadmap");
-      host.innerHTML = [1, 2, 3].map((ph) => {
-        const items = lessons.filter((l) => l.phase === ph);
-        return `<div class="lc-phase-label">${t.phases[ph]}</div>
-          <div class="lc-grid">${items.map((l) => {
-            const isDone = completed.has(l.id);
-            const isVis = visited.has(l.id);
-            const tag = `<span class="lc-badge">${isEn ? l.tagEn : l.tagZh}</span>`;
-            const doneTag = isDone
-              ? `<span class="lc-badge lc-badge-done">✓ ${isEn ? "Done" : "已完成"}</span>`
-              : (isVis ? `<span class="lc-badge">${isEn ? "In progress" : "学习中"}</span>` : "");
-            return `<a class="lc-card" href="${l.path}">
-              <div class="lc-card-top">
-                <span class="lc-num">${l.num}</span>
-                <div class="lc-badges">${doneTag}${tag}</div>
-              </div>
-              <h3>${isEn ? l.titleEn : l.titleZh}</h3>
-              <p>${isEn ? l.goalEn : l.goalZh}</p>
-              <div class="lc-card-foot">
-                <span>${isEn ? l.metaEn : l.metaZh}</span>
-                <span class="lc-card-go">${t.enter}</span>
-              </div>
-            </a>`;
-          }).join("")}</div>`;
-      }).join("");
-    };
-
-    document.getElementById("btn-reset-prog").addEventListener("click", () => {
-      try { localStorage.removeItem("lc-visited"); localStorage.removeItem("lc-completed"); } catch (e) {}
-      window.applyLcLang(window.LC_API ? window.LC_API.getLang() : "zh");
-    });
-  </script>
-  <script src="assets/studio-nav.js?v=4"></script>
+  <script src="js/hub.js"></script>
 </body>
 </html>

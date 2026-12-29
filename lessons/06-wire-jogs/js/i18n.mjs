@@ -1,0 +1,40 @@
+export const UI = {
+  zh: {
+    brand: "Layout Compaction · 第 06 课",
+    navWatch: "01 讲解", navLab: "02 实验", navQuiz: "03 自测",
+    eyebrow: "LAYOUT COMPACTION · LESSON 06",
+    h1: "导线弯折与拉伸",
+    lead: "单元压紧后，用端点修齐消除悬空，遇到局部障碍时用正交弯折（add_jog）恢复合法间距并量化线长代价。",
+    byline: "统一重制（paper-ink 连续矢量 + 双语解耦音轨）· 讲解思路改编自 thy031 (Lab 08)",
+    facts: [["修齐", "x: 16 → 14"], ["障碍", "B.y1 = 8 碰撞"], ["弯折代价", "2 × Δy = +4"], ["自测", "3 题"]],
+    tabChapters: "章节", tabTranscript: "字幕稿", tabNotes: "笔记",
+    whatifTitle: "关键瞬时跳转",
+    whatifs: [{ key: "overhang", label: "悬空 +2 问题" }, { key: "collide", label: "穿块碰撞" }, { key: "jog", label: "正交弯折绕行" }],
+    notePlaceholder: "记下本课笔记…", noteStamp: "插入当前时间戳",
+    labKicker: "02 动手实验 · DIRECT MANIPULATION",
+    labH2: "调高障碍块 B，实时对比修齐与正交弯折",
+    labLead: "拖动 B 顶边观察何时会碰撞；开关端点修齐与弯折，对照下方同步刷新的顶点列表与总长度。",
+    labReset: "重置示例", labCodeSum: "查看参考 Python 与当前状态 JSON",
+    chkRefit: "启用 stretch_wire_to_bbox (16→14)", chkJog: "启用 add_jog 正交绕行",
+    quizH2: "03 随堂自测", quizSub: "点击选项即时判分，并可一键回看对应动画章节。"
+  },
+  en: {
+    brand: "Layout Compaction · Lesson 06",
+    navWatch: "01 Watch", navLab: "02 Lab", navQuiz: "03 Quiz",
+    eyebrow: "LAYOUT COMPACTION · LESSON 06",
+    h1: "Wire Stretching & Orthogonal Jogs",
+    lead: "After cells compact, trim wire overhang with endpoint refitting, then insert orthogonal jogs around obstacles and measure the exact Manhattan length cost.",
+    byline: "Unified rebuild (paper-ink vector + decoupled narration) · Pedagogy adapted from thy031 (Lab 08)",
+    facts: [["Refit", "x: 16 → 14"], ["Blocker", "B.y1 = 8 hit"], ["Jog cost", "2 × Δy = +4"], ["Quiz", "3 items"]],
+    tabChapters: "Chapters", tabTranscript: "Transcript", tabNotes: "Notes",
+    whatifTitle: "Jump to key moment",
+    whatifs: [{ key: "overhang", label: "+2 overhang" }, { key: "collide", label: "Collision" }, { key: "jog", label: "Jog detour" }],
+    notePlaceholder: "Jot down notes…", noteStamp: "Insert timestamp",
+    labKicker: "02 HANDS-ON LAB",
+    labH2: "Raise Obstacle B & Toggle Refit / Jog",
+    labLead: "Watch when a straight wire collides, then toggle stretch_wire_to_bbox and add_jog against the live vertex list.",
+    labReset: "Reset", labCodeSum: "Inspect reference Python & live state JSON",
+    chkRefit: "Enable stretch_wire_to_bbox (16→14)", chkJog: "Enable add_jog detour",
+    quizH2: "03 Quick Check", quizSub: "Instant feedback with one-click jump back to the matching animation."
+  }
+};

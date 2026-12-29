@@ -1,19 +1,18 @@
 {
   "id": "05-compact-2d",
   "num": "05",
-  "title": {
-    "zh": "二维顺序压缩（X→Y vs Y→X）",
-    "en": "2-D Sequential Compaction (X→Y vs Y→X)"
-  },
-  "lead": {
-    "zh": "理解两趟顺序压缩的建图—求解—重建流程，比较顺序敏感性并用 13 场景实验与 Python 验证。",
-    "en": "Trace two sequential 1-D passes, compare pass-order sensitivity, and verify with 13 lab scenes and Python."
-  },
-  "facts": [
-    { "k": { "zh": "对象", "en": "Instance" }, "v": { "zh": "13 场景 · X→Y vs Y→X", "en": "13 scenes · X→Y vs Y→X" } },
-    { "k": { "zh": "内容", "en": "Contains" }, "v": { "zh": "4 影片 · 8 挑战 · Pyodide", "en": "4 films · 8 challenges · Pyodide" } },
-    { "k": { "zh": "作者", "en": "Source" }, "v": { "zh": "Su3037", "en": "Su3037" } }
+  "mode": "stage-embed",
+  "kicker": { "zh": "二维压缩 · 顺序敏感", "en": "2D COMPACTION · ORDER" },
+  "title": { "zh": "二维顺序压缩（X→Y vs Y→X）", "en": "2D Sequential Compaction" },
+  "goal": { "zh": "并排比较先 X 后 Y 与先 Y 后 X，理解为何第 2 趟必须重建图，并注入漏边故障触发静默重叠。", "en": "Compare X→Y and Y→X side by side, rebuild constraints for Pass 2, and inject a missing-edge fault." },
+  "byline": { "zh": "统一双语配音 · 对比思路改编自 Su3037 (Lab 07, MIT)", "en": "Unified bilingual narration · Adapted from Su3037 (Lab 07, MIT)" },
+  "chips": [
+    { "k": { "zh": "策略", "en": "Compare" }, "v": { "zh": "X→Y vs Y→X", "en": "X→Y vs Y→X" } },
+    { "k": { "zh": "实验", "en": "Lab" }, "v": { "zh": "并排 + 漏边", "en": "Dual + fault" } }
   ],
-  "kind": "iframe-stage",
-  "stageEmbed": "lessons/05-compact-2d/index.html?embed=1"
+  "originUrl": "https://su3037.github.io/layout-compaction-lesson07-2d/",
+  "repoUrl": "https://github.com/Su3037/layout-compaction-lesson07-2d",
+  "author": "Su3037 (rebuilt in paper-ink)",
+  "license": { "zh": "MIT · 署名改编", "en": "MIT · Adapted" },
+  "stageEmbed": { "src": { "zh": "lessons/05-compact-2d/index.html?lang=zh", "en": "lessons/05-compact-2d/index.html?lang=en" }, "embedCss": "css/unified-embed.css", "minH": 700 }
 }

@@ -1,19 +1,18 @@
 {
   "id": "08-live-2d",
   "num": "08",
-  "title": {
-    "zh": "2D 活图重算与 11 单元沙盒",
-    "en": "Live-Recompute 2D & 11-Cell Sandbox"
-  },
-  "lead": {
-    "zh": "拖动任意模块实时重算 DAG 与最长路径，体验传递边裁剪、反例直达与 11 单元顺序压缩沙盒。",
-    "en": "Drag cells to live-recompute the constraint DAG, inspect transitive pruning, and experiment with an 11-cell sandbox."
-  },
-  "facts": [
-    { "k": { "zh": "对象", "en": "Instance" }, "v": { "zh": "可拖动活图 · 11 单元沙盒", "en": "Live DAG · 11-cell sandbox" } },
-    { "k": { "zh": "内容", "en": "Contains" }, "v": { "zh": "互动讲解 · 6m 视频 · CPython", "en": "Interactive · 6m video · CPython" } },
-    { "k": { "zh": "作者", "en": "Source" }, "v": { "zh": "FanqinZeng", "en": "FanqinZeng" } }
+  "mode": "stage-embed",
+  "kicker": { "zh": "活图深化 · 传递边裁剪", "en": "LIVE GRAPH · PRUNING" },
+  "title": { "zh": "2D 活图重算与冗余边裁剪", "en": "Live Graph & Transitive Pruning" },
+  "goal": { "zh": "证明删除被更长路径支配的传递冗余边后坐标不变，并在 6 单元活图沙盒里实时联动整张约束图。", "en": "Prove transitive pruning preserves coordinates and recompute a 6-cell DAG live." },
+  "byline": { "zh": "统一双语配音 · 活图思路改编自 FanqinZeng (Lab 09, MIT)", "en": "Unified bilingual narration · Adapted from FanqinZeng (Lab 09, MIT)" },
+  "chips": [
+    { "k": { "zh": "沙盒", "en": "Sandbox" }, "v": { "zh": "6 单元多行", "en": "6 cells" } },
+    { "k": { "zh": "核心", "en": "Core" }, "v": { "zh": "传递边裁剪", "en": "Edge pruning" } }
   ],
-  "kind": "iframe-stage",
-  "stageEmbed": "lessons/08-live-2d/index.html?embed=1"
+  "originUrl": "https://fanqinzeng.github.io/eda-Layout-compaction-Lesson9/?lang=en",
+  "repoUrl": "https://github.com/FanqinZeng/eda-Layout-compaction-Lesson9",
+  "author": "FanqinZeng (rebuilt in paper-ink)",
+  "license": { "zh": "MIT · 署名改编", "en": "MIT · Adapted" },
+  "stageEmbed": { "src": { "zh": "lessons/08-live-2d/index.html?lang=zh", "en": "lessons/08-live-2d/index.html?lang=en" }, "embedCss": "css/unified-embed.css", "minH": 700 }
 }

@@ -1,19 +1,26 @@
 {
   "id": "07-shear-lite",
   "num": "07",
-  "title": {
-    "zh": "通道剪切（Shear / Channel Lite）",
-    "en": "Shear / Channel Lite"
-  },
-  "lead": {
-    "zh": "用 X 窗口 [x_lo, x_hi] 局部纵向平移相交对象，看清跨窗导线误卷入与剪切后间距违例。",
-    "en": "Shift objects intersecting an X band vertically, spot spanning-wire side effects, and solve a local shear lab."
-  },
-  "facts": [
-    { "k": { "zh": "对象", "en": "Instance" }, "v": { "zh": "X 窗口 [x_lo, x_hi] · dy 平移", "en": "X band [x_lo, x_hi] · dy shift" } },
-    { "k": { "zh": "内容", "en": "Contains" }, "v": { "zh": "互动动画 2:29 · 双语 · 4 题", "en": "2:29 interactive · Bilingual · 4-item quiz" } },
-    { "k": { "zh": "作者", "en": "Source" }, "v": { "zh": "Compaction Studio", "en": "Compaction Studio" } }
+  "mode": "stage-embed",
+  "kicker": { "zh": "基准锚课 · 局部微调", "en": "ANCHOR · LOCAL SHEAR" },
+  "title": { "zh": "通道剪切（Shear / Channel Lite）", "en": "Shear / Channel Lite" },
+  "goal": { "zh": "在开区间窗口 [x_lo, x_hi] 内局部平移相交对象，识别跨窗导线误卷入与端点跳过规则。", "en": "Shift objects overlapping an open x-window while tracking cross-window wire side-effects." },
+  "byline": { "zh": "Compaction Studio · 基准锚课 · 统一双语配音与连续矢量动画", "en": "Compaction Studio · Anchor benchmark · Unified bilingual narration & vector stage" },
+  "chips": [
+    { "k": { "zh": "时长", "en": "Length" }, "v": { "zh": "2:17 / 2:08", "en": "2:17 / 2:08" } },
+    { "k": { "zh": "音色", "en": "Voices" }, "v": { "zh": "统一双语", "en": "Unified pair" } },
+    { "k": { "zh": "实验", "en": "Lab" }, "v": { "zh": "通道迁移", "en": "Transfer lab" } }
   ],
-  "kind": "iframe-stage",
-  "stageEmbed": "lessons/07-shear-lite/index.html?embed=1"
+  "originUrl": "https://github.com/xingguangyaoyu/EDA-Layout-Compaction",
+  "repoUrl": "https://github.com/xingguangyaoyu/EDA-Layout-Compaction",
+  "author": "Compaction Studio",
+  "license": { "zh": "课程整合原创", "en": "Original integration" },
+  "stageEmbed": {
+    "src": {
+      "zh": "lessons/07-shear-lite/index.html?lang=zh",
+      "en": "lessons/07-shear-lite/index.html?lang=en"
+    },
+    "embedCss": "css/unified-embed.css",
+    "minH": 700
+  }
 }

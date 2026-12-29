@@ -1,0 +1,35 @@
+{
+  "topic": {
+    "badge": "LC",
+    "name": { "zh": "版图压缩统一课程", "en": "Layout Compaction" },
+    "subtitle": { "zh": "VLSI 物理设计 · 9 课统一重制", "en": "VLSI Physical Design · Unified 9-Lesson Course" },
+    "eyebrow": { "zh": "从叶单元到多目标签核 · 统一视觉 · 统一双语配音", "en": "FROM LEAF CELLS TO SIGNOFF · ONE VISUAL SYSTEM · ONE VOICE PAIR" },
+    "lead": {
+      "zh": "吸收全部来稿最清晰的推导思路、反例与实验机制，用同一套连续矢量动画、同一对双语配音音色与统一实验台重新制作。9 节课逐层递进、严格去重、零缺口。",
+      "en": "Every lesson's best pedagogy, counterexamples, and lab mechanics rebuilt with one continuous vector stage, one bilingual voice pair, and one coherent lab flow — progressive, de-duplicated, zero gaps."
+    },
+    "originLabel": { "zh": "EDA Learning ↗", "en": "EDA Learning ↗" },
+    "originUrl": "https://github.com/yongfu-li/eda-learning",
+    "stats": [
+      { "v": "9", "k": { "zh": "门完整重制课", "en": "unified lessons" } },
+      { "v": "1", "k": { "zh": "套统一视觉与音色", "en": "visual & voice system" } },
+      { "v": "0", "k": { "zh": "冗余 MP4", "en": "stray MP4s" } }
+    ],
+    "about": {
+      "roadmap": { "zh": "按 01–09 顺序推进：01–03 奠定几何/双节点图/最长路与正权环；04–05 跑通一维不动点与二维顺序敏感；06–07 修导线弯折与局部通道剪切；08–09 进入活图冗余裁剪与多目标签核。", "en": "Follow 01–09 in order: 01–03 geometry, dual-node graphs & longest paths; 04–05 1D fixed point & 2D order sensitivity; 06–07 wire jogs & channel shear; 08–09 live-graph pruning & signoff." },
+      "usage": { "zh": "全部 9 课共用同一套连续矢量舞台、独立中英双语配音与字幕（支持双语叠显）、可直接操作的实验台与带回看锚点的自测。", "en": "All 9 lessons share one continuous vector stage, decoupled bilingual narration & dual captions, interactive labs, and quizzes with review jumps." },
+      "credits": { "zh": "各课讲解思路、算例与实验机制改编自 muranfei、stephQ-lab、xingguangyaoyu、Capeur、Su3037、thy031、FanqinZeng、GateUltra 与 Compaction Studio，每课页尾保留原作者与仓库链接。", "en": "Pedagogy and mechanics adapted from muranfei, stephQ-lab, xingguangyaoyu, Capeur, Su3037, thy031, FanqinZeng, GateUltra, and Compaction Studio, credited in every lesson footer." }
+    }
+  },
+  "lessons": [
+    { "id": "01-leaf-spacing", "num": "01", "title": { "zh": "叶单元、包围盒与间距规则", "en": "Leaf Cells, BBox & Spacing" }, "summary": { "zh": "统一矩形坐标、2.5D M1 叠层、两种包围盒口径（100 vs 120）与纵轴投影间距规则。", "en": "Coordinates, 2.5D M1 peek, honest bbox rules (100 vs 120), and Y-projection spacing." }, "duration": { "zh": "2:05", "en": "2:08" }, "langs": { "zh": "中 / 英", "en": "ZH / EN" }, "tags": [{ "zh": "几何基础", "en": "Geometry" }, { "zh": "2.5D 叠层", "en": "2.5D peek" }], "author": "adapted from muranfei", "license": { "zh": "课程署名改编", "en": "Course attribution" } },
+    { "id": "02-constraint-graph", "num": "02", "title": { "zh": "约束图建模", "en": "Constraint Graph Modeling" }, "summary": { "zh": "L/R 双节点建模、三类有向边、漏边重叠反例与等价化简为单节点图。", "en": "Dual-node L/R modeling, 3 edge families, dropped-edge trap, single-node bridge." }, "duration": { "zh": "1:51", "en": "1:45" }, "langs": { "zh": "中 / 英", "en": "ZH / EN" }, "tags": [{ "zh": "双节点图", "en": "Dual-node" }, { "zh": "故障注入", "en": "Fault lab" }], "author": "adapted from stephQ-lab", "license": { "zh": "课程署名改编", "en": "Course attribution" } },
+    { "id": "03-longest-path", "num": "03", "title": { "zh": "最长路径、ALAP 松弛与正权环", "en": "Longest Path, Slack & Cycles" }, "summary": { "zh": "为何求最长路而非最短路、ALAP 松弛量、负权边与 Bellman-Ford 正权环判定。", "en": "Longest path, ALAP slack, negative upper-bound edges, and Bellman-Ford cycles." }, "duration": { "zh": "4:14", "en": "4:04" }, "langs": { "zh": "中 / 英", "en": "ZH / EN" }, "tags": [{ "zh": "核心算法", "en": "Core solver" }, { "zh": "6 节点实验", "en": "6-cell lab" }], "author": "xingguangyaoyu", "license": { "zh": "作者原创基准", "en": "Original benchmark" } },
+    { "id": "04-compact-1d", "num": "04", "title": { "zh": "一维压缩（X 轴单趟）", "en": "1D X-Axis Compaction" }, "summary": { "zh": "单趟 X 压缩、间距饱和、第 2 趟零位移不动点、固定 Pin 阻挡链与 Y 不变性。", "en": "1D X sweep, saturated gaps, Pass 2 fixed point, pin blocking, and Y invariance." }, "duration": { "zh": "1:27", "en": "1:25" }, "langs": { "zh": "中 / 英", "en": "ZH / EN" }, "tags": [{ "zh": "不动点", "en": "Fixed point" }, { "zh": "Pin 约束", "en": "Pin locks" }], "author": "adapted from Capeur", "license": { "zh": "课程署名改编", "en": "Course attribution" } },
+    { "id": "05-compact-2d", "num": "05", "title": { "zh": "二维顺序压缩（X→Y vs Y→X）", "en": "2D Sequential Compaction" }, "summary": { "zh": "并排对比 X→Y 与 Y→X、重建第 2 趟约束图与漏边静默重叠陷阱。", "en": "Side-by-side X→Y vs Y→X, Pass 2 rebuild, and missing-edge silent overlap." }, "duration": { "zh": "1:34", "en": "1:20" }, "langs": { "zh": "中 / 英", "en": "ZH / EN" }, "tags": [{ "zh": "并排对比", "en": "Side-by-side" }, { "zh": "漏边故障", "en": "Fault lab" }], "author": "adapted from Su3037", "license": { "zh": "MIT · 署名改编", "en": "MIT · Adapted" } },
+    { "id": "06-wire-jogs", "num": "06", "title": { "zh": "导线弯折与拉伸", "en": "Wire Stretching & Jogs" }, "summary": { "zh": "修齐 +2 悬空、障碍块碰撞与 add_jog 正交绕行（2·Δy 代价与顶点列表）。", "en": "Trim +2 overhang, avoid blockers via add_jog, and measure the 2·Δy penalty." }, "duration": { "zh": "1:35", "en": "1:29" }, "langs": { "zh": "中 / 英", "en": "ZH / EN" }, "tags": [{ "zh": "导线修复", "en": "Wire repair" }, { "zh": "顶点列表", "en": "Vertex list" }], "author": "adapted from thy031", "license": { "zh": "课程署名改编", "en": "Course attribution" } },
+    { "id": "07-shear-lite", "num": "07", "title": { "zh": "通道剪切（Shear / Channel Lite）", "en": "Shear / Channel Lite" }, "summary": { "zh": "开区间窗口 [x_lo, x_hi] 局部平移、跨窗导线误卷入与端点跳过规则。", "en": "Open-interval x-window shear, cross-window wire surprise, endpoint skip." }, "duration": { "zh": "2:17", "en": "2:08" }, "langs": { "zh": "中 / 英", "en": "ZH / EN" }, "tags": [{ "zh": "局部剪切", "en": "Local shear" }, { "zh": "迁移实验", "en": "Transfer lab" }], "author": "Compaction Studio", "license": { "zh": "课程整合原创", "en": "Original integration" } },
+    { "id": "08-live-2d", "num": "08", "title": { "zh": "2D 活图重算与冗余边裁剪", "en": "Live Graph & Transitive Pruning" }, "summary": { "zh": "证明传递冗余边裁剪不影响坐标，在 6 单元活图沙盒里实时联动整张约束图。", "en": "Prove transitive pruning preserves coordinates in a live 6-cell DAG sandbox." }, "duration": { "zh": "1:11", "en": "1:05" }, "langs": { "zh": "中 / 英", "en": "ZH / EN" }, "tags": [{ "zh": "传递边裁剪", "en": "Edge pruning" }, { "zh": "活图沙盒", "en": "Live DAG" }], "author": "adapted from FanqinZeng", "license": { "zh": "MIT · 署名改编", "en": "MIT · Adapted" } },
+    { "id": "09-sequential", "num": "09", "title": { "zh": "综合顺序压缩与多目标权衡", "en": "Sequential Compaction Signoff" }, "summary": { "zh": "反直觉压 Y 面积 84 → 98，在 5 套策略间签核宽度、面积与总线长。", "en": "Expectation violation 84 → 98 and 5-strategy multi-objective signoff." }, "duration": { "zh": "1:16", "en": "1:16" }, "langs": { "zh": "中 / 英", "en": "ZH / EN" }, "tags": [{ "zh": "反直觉签核", "en": "Signoff" }, { "zh": "多目标权衡", "en": "Trade-off" }], "author": "adapted from GateUltra", "license": { "zh": "课程署名改编", "en": "Course attribution" } }
+  ]
+}

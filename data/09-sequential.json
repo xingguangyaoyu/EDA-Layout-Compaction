@@ -1,19 +1,18 @@
 {
   "id": "09-sequential",
   "num": "09",
-  "title": {
-    "zh": "综合顺序压缩与多目标权衡",
-    "en": "Sequential Compaction Capstone"
-  },
-  "lead": {
-    "zh": "在 3 个时间轴实验里亲历“竖直压紧面积反增”，再用命令台与三关挑战平衡面积、总线长与关键线长。",
-    "en": "Experience the Y-pass area surprise across 3 inline labs, then balance area, wirelength, and max-net limits in 3 challenges."
-  },
-  "facts": [
-    { "k": { "zh": "对象", "en": "Instance" }, "v": { "zh": "3 内嵌实验 · 3 关挑战", "en": "3 inline labs · 3 challenges" } },
-    { "k": { "zh": "内容", "en": "Contains" }, "v": { "zh": "4m 互动讲解 · 双语配音", "en": "4m interactive · Bilingual audio" } },
-    { "k": { "zh": "作者", "en": "Source" }, "v": { "zh": "GateUltra", "en": "GateUltra" } }
+  "mode": "stage-embed",
+  "kicker": { "zh": "综合通关 · 多目标签核", "en": "CAPSTONE · SIGNOFF" },
+  "title": { "zh": "综合顺序压缩与多目标权衡", "en": "Sequential Compaction Signoff" },
+  "goal": { "zh": "直面压 Y 反而让含导线面积从 84 涨到 98 的反直觉现象，综合签核宽度、面积与线长。", "en": "Confront the 84 → 98 expectation violation and sign off across width, area, and wirelength." },
+  "byline": { "zh": "统一双语配音 · 预期违背与签核思路改编自 GateUltra (Lab 10)", "en": "Unified bilingual narration · Adapted from GateUltra (Lab 10)" },
+  "chips": [
+    { "k": { "zh": "反直觉", "en": "Surprise" }, "v": { "zh": "84 → 98", "en": "84 → 98" } },
+    { "k": { "zh": "实验", "en": "Lab" }, "v": { "zh": "5 策略签核", "en": "5-plan signoff" } }
   ],
-  "kind": "iframe-stage",
-  "stageEmbed": "lessons/09-sequential/index.html?embed=1"
+  "originUrl": "https://gateultra.github.io/layout-compaction-lesson10/?lang=en",
+  "repoUrl": "https://github.com/GateUltra/layout-compaction-lesson10",
+  "author": "GateUltra (rebuilt in paper-ink)",
+  "license": { "zh": "课程署名改编", "en": "Course attribution" },
+  "stageEmbed": { "src": { "zh": "lessons/09-sequential/index.html?lang=zh", "en": "lessons/09-sequential/index.html?lang=en" }, "embedCss": "css/unified-embed.css", "minH": 700 }
 }

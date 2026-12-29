@@ -1,19 +1,18 @@
 {
   "id": "04-compact-1d",
   "num": "04",
-  "title": {
-    "zh": "一维压缩（X 轴单趟）",
-    "en": "1-D Compaction (X Pass)"
-  },
-  "lead": {
-    "zh": "跑完 X 轴单趟压缩（20 → 14），体验 min_gap 权衡滑块、固定模块与 Y 坐标不变性。",
-    "en": "Run the X-axis compaction pass (20 → 14), test min_gap trade-offs, pin cells, and verify Y stays unchanged."
-  },
-  "facts": [
-    { "k": { "zh": "对象", "en": "Instance" }, "v": { "zh": "X 轴单趟 · 20 → 14", "en": "X pass · 20 → 14" } },
-    { "k": { "zh": "内容", "en": "Contains" }, "v": { "zh": "5 段动画 · 9 挑战 · EN/FR/中", "en": "5 lessons · 9 challenges · EN/FR/ZH" } },
-    { "k": { "zh": "作者", "en": "Source" }, "v": { "zh": "Capeur", "en": "Capeur" } }
+  "mode": "stage-embed",
+  "kicker": { "zh": "一维求解 · 不动点", "en": "1D SOLVER · FIXED POINT" },
+  "title": { "zh": "一维压缩（X 轴单趟）", "en": "1D X-Axis Compaction" },
+  "goal": { "zh": "沿 X 轴左推并让间距饱和到 min_gap，验证第 2 趟零位移不动点、固定 Pin 阻挡链与 Y 坐标不变性。", "en": "Sweep left along X, confirm Pass 2 fixed point, lock pins, and verify Y invariance." },
+  "byline": { "zh": "统一双语配音 · 讲解思路改编自 Capeur (Lab 06)", "en": "Unified bilingual narration · Adapted from Capeur (Lab 06)" },
+  "chips": [
+    { "k": { "zh": "压缩", "en": "Compact" }, "v": { "zh": "20 → 14", "en": "20 → 14" } },
+    { "k": { "zh": "实验", "en": "Lab" }, "v": { "zh": "Pin + 第 2 趟", "en": "Pins + Pass 2" } }
   ],
-  "kind": "iframe-stage",
-  "stageEmbed": "lessons/04-compact-1d/index.html?embed=1"
+  "originUrl": "https://capeur.github.io/eda-compaction-module-lab6/",
+  "repoUrl": "https://github.com/Capeur/eda-compaction-module-lab6",
+  "author": "Capeur (rebuilt in paper-ink)",
+  "license": { "zh": "课程署名改编", "en": "Course attribution" },
+  "stageEmbed": { "src": { "zh": "lessons/04-compact-1d/index.html?lang=zh", "en": "lessons/04-compact-1d/index.html?lang=en" }, "embedCss": "css/unified-embed.css", "minH": 700 }
 }

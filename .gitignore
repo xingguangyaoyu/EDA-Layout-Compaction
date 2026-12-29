@@ -1,7 +1,0 @@
-*.orig
-*.bak
-__pycache__/
-*.pyc
-.DS_Store
-Thumbs.db
-lessons/07-shear-lite/authoring/assembled/
