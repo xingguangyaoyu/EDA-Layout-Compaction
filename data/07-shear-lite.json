@@ -7,7 +7,7 @@
   "goal": { "zh": "在开区间窗口 [x_lo, x_hi] 内局部平移相交对象，识别跨窗导线误卷入与端点跳过规则。", "en": "Shift objects overlapping an open x-window while tracking cross-window wire side-effects." },
   "byline": { "zh": "Compaction Studio · 基准锚课 · 统一双语配音与连续矢量动画", "en": "Compaction Studio · Anchor benchmark · Unified bilingual narration & vector stage" },
   "chips": [
-    { "k": { "zh": "时长", "en": "Length" }, "v": { "zh": "2:17 / 2:08", "en": "2:17 / 2:08" } },
+    { "k": { "zh": "时长", "en": "Length" }, "v": { "zh": "3:43 / 2:52", "en": "3:43 / 2:52" } },
     { "k": { "zh": "音色", "en": "Voices" }, "v": { "zh": "统一双语", "en": "Unified pair" } },
     { "k": { "zh": "实验", "en": "Lab" }, "v": { "zh": "通道迁移", "en": "Transfer lab" } }
   ],
@@ -20,7 +20,7 @@
       "zh": "lessons/07-shear-lite/index.html?lang=zh",
       "en": "lessons/07-shear-lite/index.html?lang=en"
     },
-    "embedCss": "css/unified-embed.css",
+    "embedCss": "css/unified-embed.css?v=10",
     "minH": 700
   }
 }

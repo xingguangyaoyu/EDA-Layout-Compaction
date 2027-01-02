@@ -14,5 +14,5 @@
   "repoUrl": "https://github.com/GateUltra/layout-compaction-lesson10",
   "author": "GateUltra (rebuilt in paper-ink)",
   "license": { "zh": "课程署名改编", "en": "Course attribution" },
-  "stageEmbed": { "src": { "zh": "lessons/09-sequential/index.html?lang=zh", "en": "lessons/09-sequential/index.html?lang=en" }, "embedCss": "css/unified-embed.css", "minH": 700 }
+  "stageEmbed": { "src": { "zh": "lessons/09-sequential/index.html?lang=zh", "en": "lessons/09-sequential/index.html?lang=en" }, "embedCss": "css/unified-embed.css?v=10", "minH": 700 }
 }

@@ -1,255 +1,204 @@
-// Pure-function SVG stage renderer for Lesson 07 (Shear / Channel Lite)
-// Zero blank opening frame: t = scene.start immediately renders the full base geometry.
+// Full-Bleed C¹-Continuous Editorial-Silicon SVG Stage Renderer for Lesson 07 (Shear / Channel Lite).
+import { phaseAt, smooth } from "./motion-kit.mjs";
+import { LECTURE, LAB } from "./model.mjs?v=10";
+import { PAL, siliconDefs, drawSiliconCell, drawCaliperH, textW } from "../../../js/silicon-kit.mjs";
 
-import { phaseAt, smooth, interpolate } from "./motion-kit.mjs";
-import { pairMargins } from "./model.mjs";
-
-const LEC_BASE = {
-  chip: { x0: 0, y0: 0, x1: 24, y1: 10 },
-  min_gap: 1,
-  objects: [
-    { id: "A", x0: 0, y0: 2, x1: 4, y1: 5, kind: "cell" },
-    { id: "B", x0: 8, y0: 2, x1: 12, y1: 5, kind: "cell" },
-    { id: "C", x0: 16, y0: 1, x1: 20, y1: 6, kind: "cell" },
-    { id: "W", x0: 4, y0: 7, x1: 16, y1: 7, kind: "wire", layer: "M1" },
-  ],
-};
-
-const LAB_PREVIEW = {
-  chip: { x0: 0, y0: 0, x1: 22, y1: 10 },
-  min_gap: 1,
-  objects: [
-    { id: "P", x0: 1, y0: 1, x1: 5, y1: 4, kind: "cell" },
-    { id: "Q", x0: 6, y0: 1, x1: 10, y1: 3, kind: "cell" },
-    { id: "R", x0: 7, y0: 4, x1: 11, y1: 6, kind: "cell" },
-    { id: "U", x0: 14, y0: 3, x1: 19, y1: 6, kind: "cell" },
-    { id: "M", x0: 2, y0: 8, x1: 9, y1: 8, kind: "wire", layer: "M1" },
-  ],
-};
-
-const INK = "#172b29";
-const MUTED = "#60736d";
-const TEAL = "#2d685f";
-const TEAL_SOFT = "#e6eee3";
-const AMBER = "#b45309";
-const AMBER_SOFT = "#fff4e5";
-const CRIMSON = "#9f1239";
+const VIEW_X = 24, VIEW_Y = 58, VIEW_W = 912, VIEW_H = 502;
+const PAD_L = 82, PAD_T = 108, PLOT_W = 804, PLOT_H = 386;
+const MAX_X = 24, MAX_Y = 10.5;
+const sx = (x, maxX = MAX_X) => PAD_L + (x / maxX) * PLOT_W;
+const sy = (y, maxY = MAX_Y) => PAD_T + PLOT_H - (y / maxY) * PLOT_H;
 
 function cueTime(scene, action, fallback) {
   const c = (scene.cues || []).find((x) => x.action === action);
-  return c ? (c.from ?? c.at ?? c.time ?? fallback) : fallback;
+  return c ? (c.from ?? c.at ?? fallback) : fallback;
 }
-
-function mapper(maxX = 24, maxY = 10) {
-  const padL = 62, padT = 84, padR = 276, padB = 112;
-  const W = 960, H = 640;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-  const sx = (x) => padL + (x / maxX) * plotW;
-  const sy = (y) => H - padB - (y / maxY) * plotH;
-  return { sx, sy, padL, padT, padR, padB, W, H, plotW, plotH, maxX, maxY };
+function winFade(t, tIn, tOut = Infinity, d = 0.45) {
+  return smooth(phaseAt(t, tIn, tIn + d)) * (1 - (Number.isFinite(tOut) ? smooth(phaseAt(t, tOut, tOut + d)) : 0));
 }
-
-function drawGrid(m, lang) {
-  const isEn = lang === "en";
-  let s = `<rect x="0" y="0" width="960" height="640" fill="#fcfcf8"/>`;
-  s += `<rect x="${m.padL}" y="${m.padT}" width="${m.plotW}" height="${m.plotH}" fill="#f8faf5" stroke="#cdd6cb" stroke-width="1.2"/>`;
-  for (let x = 0; x <= m.maxX; x += 2) {
-    const px = m.sx(x);
-    s += `<line x1="${px}" y1="${m.padT}" x2="${px}" y2="${m.sy(0)}" stroke="#e3e8df" stroke-width="1"/>`;
-    s += `<text x="${px}" y="${m.sy(0) + 20}" text-anchor="middle" font-size="11.5" fill="${MUTED}">${x}</text>`;
+function floatPill(x, y, text, { tone = "dark", op = 1, fs = 11.2 } = {}) {
+  if (op <= 0.02 || !text) return "";
+  const w = Math.max(96, Math.ceil(textW(text, fs * 0.62)) + 26), h = 28, rx = x - w / 2;
+  const bg = tone === "bad" ? PAL.CRIMSON : tone === "good" ? PAL.TEAL : tone === "amber" ? "#FFF7ED" : "rgba(20,22,26,0.93)";
+  const fg = tone === "amber" ? PAL.AMBER : tone === "dark" ? PAL.YELLOW : "#FFFFFF";
+  const bd = tone === "amber" ? "rgba(180,83,9,0.38)" : bg;
+  return `<g opacity="${op.toFixed(3)}" pointer-events="none" filter="url(#s7-tag-sh)">` +
+    `<rect x="${rx.toFixed(1)}" y="${(y - h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="4" fill="${bg}" stroke="${bd}" stroke-width="1"/>` +
+    `<text x="${x.toFixed(1)}" y="${(y + fs * 0.36).toFixed(1)}" text-anchor="middle" font-family="${PAL.MONO}" font-size="${fs}" font-weight="700" fill="${fg}">${text}</text></g>`;
+}
+function drawChrome({ title, hud, hudTone = "neutral" }) {
+  let s = siliconDefs("s7-");
+  s += `<defs><clipPath id="s7-plot-clip"><rect x="${VIEW_X}" y="${VIEW_Y}" width="${VIEW_W}" height="${VIEW_H}" rx="5"/></clipPath></defs>`;
+  s += `<rect width="960" height="640" fill="url(#s7-wafer-bg)"/>`;
+  s += `<path d="M14 22V14H22M946 22V14H938M14 618V626H22M946 618V626H938" fill="none" stroke="rgba(15,23,42,0.2)" stroke-width="1.2"/>`;
+  s += `<rect x="24" y="26" width="8" height="8" fill="${PAL.YELLOW}" stroke="rgba(20,22,26,0.3)" stroke-width="0.9"/>`;
+  s += `<text x="40" y="34" font-family="${PAL.MONO}" font-size="11.2" font-weight="700" letter-spacing="0.06em" fill="${PAL.MUTED}">${title}</text>`;
+  if (hud) {
+    const hw = Math.max(132, Math.ceil(textW(hud, 6.7)) + 26), hx = 936 - hw;
+    const bg = hudTone === "bad" ? PAL.CRIMSON : hudTone === "yellow" ? PAL.INK : "#FFFFFF";
+    const fg = hudTone === "bad" ? "#FFFFFF" : hudTone === "yellow" ? PAL.YELLOW : hudTone === "good" ? PAL.TEAL : PAL.INK;
+    const bd = hudTone === "bad" ? PAL.CRIMSON : hudTone === "yellow" ? PAL.INK : hudTone === "good" ? PAL.TEAL : "rgba(20,22,26,0.18)";
+    s += `<rect x="${hx}" y="16" width="${hw}" height="28" rx="3" fill="${bg}" stroke="${bd}" stroke-width="1" filter="url(#s7-tag-sh)"/>`;
+    s += `<text x="${hx + hw / 2}" y="34" text-anchor="middle" font-family="${PAL.MONO}" font-size="10.8" font-weight="700" fill="${fg}">${hud}</text>`;
   }
-  for (let y = 0; y <= m.maxY; y += 1) {
-    const py = m.sy(y);
-    s += `<line x1="${m.padL}" y1="${py}" x2="${m.sx(m.maxX)}" y2="${py}" stroke="${y === 0 ? "#9bb0a7" : "#eaeede"}" stroke-width="${y === 0 ? 1.4 : 1}"/>`;
-    s += `<text x="${m.padL - 10}" y="${py + 4}" text-anchor="end" font-size="11.5" fill="${MUTED}">${y}</text>`;
-  }
-  s += `<text x="${m.padL + m.plotW / 2}" y="${m.sy(0) + 39}" text-anchor="middle" font-size="12" fill="${MUTED}">${isEn ? "X coordinate" : "X 坐标"}</text>`;
-  s += `<text x="${m.padL - 36}" y="${m.padT + m.plotH / 2}" text-anchor="middle" font-size="12" fill="${MUTED}" transform="rotate(-90 ${m.padL - 36} ${m.padT + m.plotH / 2})">${isEn ? "Y coordinate" : "Y 坐标"}</text>`;
+  s += `<rect x="${VIEW_X}" y="${VIEW_Y}" width="${VIEW_W}" height="${VIEW_H}" rx="5" fill="#FFFFFF" stroke="rgba(20,22,26,0.11)" stroke-width="1"/>`;
   return s;
 }
-
-function drawObjects(m, objects, opts = {}) {
+function drawGrid(maxX = MAX_X, maxY = MAX_Y) {
   let s = "";
-  for (const o of objects) {
-    const dy = opts.offsets?.[o.id] ?? 0;
-    const isHi = opts.highlight?.includes(o.id);
-    const isSkip = opts.dim?.includes(o.id);
-    const isBad = opts.bad?.includes(o.id);
-    const opacity = isSkip ? 0.38 : 1;
-    const stroke = isBad ? CRIMSON : isHi ? AMBER : TEAL;
-    const fill = isBad ? "#fdecef" : isHi ? AMBER_SOFT : TEAL_SOFT;
-
+  for (let x = 0; x <= maxX; x += 2) {
+    const px = sx(x, maxX);
+    s += `<line x1="${px.toFixed(1)}" y1="${PAD_T}" x2="${px.toFixed(1)}" y2="${PAD_T + PLOT_H}" stroke="${x % 4 === 0 ? PAL.GRID : PAL.GRID_SOFT}"/>`;
+    s += `<text x="${px.toFixed(1)}" y="${PAD_T + PLOT_H + 18}" text-anchor="middle" font-family="${PAL.MONO}" font-size="9.6" fill="${PAL.MUTED}">${x}</text>`;
+  }
+  for (let y = 0; y <= Math.floor(maxY); y += 2) {
+    const py = sy(y, maxY);
+    s += `<line x1="${PAD_L}" y1="${py.toFixed(1)}" x2="${PAD_L + PLOT_W}" y2="${py.toFixed(1)}" stroke="${PAL.GRID_SOFT}"/>`;
+    s += `<text x="${PAD_L - 10}" y="${(py + 3.4).toFixed(1)}" text-anchor="end" font-family="${PAL.MONO}" font-size="9.6" fill="${PAL.MUTED}">${y}</text>`;
+  }
+  s += `<line x1="${PAD_L}" y1="${PAD_T + PLOT_H}" x2="${PAD_L + PLOT_W}" y2="${PAD_T + PLOT_H}" stroke="rgba(15,23,42,0.22)" stroke-width="1.2"/>`;
+  s += `<line x1="${PAD_L}" y1="${PAD_T}" x2="${PAD_L}" y2="${PAD_T + PLOT_H}" stroke="rgba(15,23,42,0.22)" stroke-width="1.2"/>`;
+  // Top rail line at y=9
+  const railY = sy(9, maxY);
+  s += `<line x1="${PAD_L}" y1="${railY.toFixed(1)}" x2="${PAD_L + PLOT_W}" y2="${railY.toFixed(1)}" stroke="rgba(201,42,42,0.42)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  s += `<text x="${PAD_L + PLOT_W - 6}" y="${(railY - 6).toFixed(1)}" text-anchor="end" font-family="${PAL.MONO}" font-size="9.2" font-weight="700" fill="${PAL.CRIMSON}">TOP RAIL y = 9</text>`;
+  return s;
+}
+function drawBand(xLo, xHi, op = 1, col = PAL.COBALT, fill = "rgba(30,80,134,0.10)", maxX = MAX_X, label = "") {
+  if (op <= 0.02) return "";
+  const px0 = sx(xLo, maxX), px1 = sx(xHi, maxX);
+  let s = `<g opacity="${op.toFixed(3)}">`;
+  s += `<rect x="${px0.toFixed(1)}" y="${PAD_T}" width="${(px1 - px0).toFixed(1)}" height="${PLOT_H}" fill="${fill}"/>`;
+  s += `<line x1="${px0.toFixed(1)}" y1="${PAD_T}" x2="${px0.toFixed(1)}" y2="${PAD_T + PLOT_H}" stroke="${col}" stroke-width="2" stroke-dasharray="6 4"/>`;
+  s += `<line x1="${px1.toFixed(1)}" y1="${PAD_T}" x2="${px1.toFixed(1)}" y2="${PAD_T + PLOT_H}" stroke="${col}" stroke-width="2" stroke-dasharray="6 4"/>`;
+  if (label) s += drawCaliperH("s7-", px0, px1, PAD_T + 22, label, { bg: col, fg: "#FFFFFF", border: col });
+  s += `</g>`;
+  return s;
+}
+function drawLecture(offsets = {}, hlWire = false, wireWarn = false) {
+  let s = "";
+  for (const o of LECTURE.objects) {
+    const dy = offsets[o.id] || 0;
     if (o.kind === "wire") {
-      const y0 = o.y0 + dy;
-      const py = m.sy(y0);
-      const px0 = m.sx(o.x0), px1 = m.sx(o.x1);
-      if (dy !== 0) {
-        // Ghost original wire position
-        s += `<line x1="${px0}" y1="${m.sy(o.y0)}" x2="${px1}" y2="${m.sy(o.y0)}" stroke="${MUTED}" stroke-width="2" stroke-dasharray="4 4" opacity="0.45"/>`;
-      }
-      s += `<g opacity="${opacity}">`;
-      s += `<line x1="${px0}" y1="${py}" x2="${px1}" y2="${py}" stroke="${stroke}" stroke-width="${isHi ? 5.5 : 4.2}" stroke-linecap="round"/>`;
-      s += `<circle cx="${px0}" cy="${py}" r="4.5" fill="${stroke}"/>`;
-      s += `<circle cx="${px1}" cy="${py}" r="4.5" fill="${stroke}"/>`;
-      s += `<text x="${(px0 + px1) / 2}" y="${py - 11}" text-anchor="middle" font-size="13" font-weight="700" fill="${stroke}">${o.id} · M1 (${o.x0}..${o.x1}, y=${y0.toFixed(dy % 1 ? 1 : 0)})</text>`;
-      s += `</g>`;
+      const y = sy(o.y0 + dy);
+      const col = wireWarn ? PAL.CRIMSON : hlWire ? PAL.AMBER : PAL.INK;
+      s += `<line x1="${sx(o.x0).toFixed(1)}" y1="${y.toFixed(1)}" x2="${sx(o.x1).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="${wireWarn || hlWire ? 7 : 5.5}" stroke-linecap="square"/>`;
+      s += `<circle cx="${sx(o.x0).toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${PAL.YELLOW}" stroke="${PAL.INK}" stroke-width="1.3"/>`;
+      s += `<circle cx="${sx(o.x1).toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${PAL.YELLOW}" stroke="${PAL.INK}" stroke-width="1.3"/>`;
+      s += `<text x="${sx((o.x0 + o.x1) / 2).toFixed(1)}" y="${(y - 10).toFixed(1)}" text-anchor="middle" font-family="${PAL.MONO}" font-size="10.2" font-weight="700" fill="${col}">W [${o.x0},${o.x1}] · y=${(o.y0 + dy).toFixed(1)}</text>`;
     } else {
-      const y0 = o.y0 + dy, y1 = o.y1 + dy;
-      const rx = m.sx(o.x0), ry = m.sy(y1), rw = m.sx(o.x1) - rx, rh = m.sy(y0) - ry;
-      if (dy !== 0) {
-        s += `<rect x="${rx}" y="${m.sy(o.y1)}" width="${rw}" height="${rh}" rx="5" fill="none" stroke="${MUTED}" stroke-dasharray="4 4" opacity="0.45"/>`;
-      }
-      s += `<g opacity="${opacity}">`;
-      s += `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${isHi ? 2.6 : 2}"/>`;
-      s += `<text x="${rx + rw / 2}" y="${ry + rh / 2 + 1}" text-anchor="middle" font-size="17" font-weight="750" fill="${INK}">${o.id}</text>`;
-      s += `<text x="${rx + rw / 2}" y="${ry + rh / 2 + 19}" text-anchor="middle" font-size="11" fill="${MUTED}">x:${o.x0}..${o.x1}</text>`;
-      s += `</g>`;
+      s += drawSiliconCell({
+        pfx: "s7-", id: o.id,
+        x: sx(o.x0), y: sy(o.y1 + dy),
+        w: sx(o.x1) - sx(o.x0), h: sy(o.y0) - sy(o.y1),
+        active: Math.abs(dy) > 0.05,
+        coord: `[${o.x0},${o.x1}] y=${(o.y0 + dy).toFixed(1)}`,
+      });
     }
   }
-  return s;
-}
-
-function drawBand(m, xLo, xHi, label, alpha = 1) {
-  const bx = m.sx(xLo), bw = Math.max(2, m.sx(xHi) - bx);
-  return `<g opacity="${alpha}">
-    <rect x="${bx}" y="${m.padT}" width="${bw}" height="${m.plotH}" fill="rgba(180,83,9,0.10)"/>
-    <line x1="${bx}" y1="${m.padT}" x2="${bx}" y2="${m.sy(0)}" stroke="${AMBER}" stroke-width="2" stroke-dasharray="6 4"/>
-    <line x1="${bx + bw}" y1="${m.padT}" x2="${bx + bw}" y2="${m.sy(0)}" stroke="${AMBER}" stroke-width="2" stroke-dasharray="6 4"/>
-    <rect x="${bx + bw / 2 - 58}" y="${m.padT - 26}" width="116" height="22" rx="4" fill="${AMBER_SOFT}" stroke="${AMBER}" stroke-width="1"/>
-    <text x="${bx + bw / 2}" y="${m.padT - 11}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${AMBER}">${label}</text>
-  </g>`;
-}
-
-function drawNotes(title, lines) {
-  const x = 716, y = 112;
-  let s = `<g class="stage-side">
-    <text x="${x}" y="${y}" font-size="15" font-weight="700" fill="${INK}">${title}</text>
-    <line x1="${x}" y1="${y + 12}" x2="928" y2="${y + 12}" stroke="#d8dfd6" stroke-width="1"/>`;
-  lines.forEach((ln, i) => {
-    const color = ln.startsWith("!") ? CRIMSON : ln.startsWith("*") ? AMBER : ln.startsWith("+") ? TEAL : "#415650";
-    const text = /^[!*+]/.test(ln) ? ln.slice(1) : ln;
-    s += `<text x="${x}" y="${y + 38 + i * 26}" font-size="13" font-weight="${/^[!*+]/.test(ln) ? 650 : 450}" fill="${color}">${text}</text>`;
-  });
-  s += `</g>`;
   return s;
 }
 
 export function renderScene(scene, time, state, data) {
-  const lang = data?.lang || "zh";
-  const isEn = lang === "en";
-  const t0 = scene.start ?? 0;
-  const dur = Math.max(0.5, (scene.end ?? 10) - t0);
-  const k = scene.key;
+  const en = data?.lang === "en";
+  const t0 = scene.start ?? 0, dur = Math.max(1, (scene.end ?? t0 + 10) - t0);
+  const v = scene.view || scene.key;
 
-  const isLab = k === "to-lab";
-  const m = mapper(isLab ? 22 : 24, 10);
-  let svg = drawGrid(m, lang);
-
-  // Scene title bar top-left
-  svg += `<text x="${m.padL}" y="42" font-size="20" font-weight="750" fill="${INK}">${scene.title || k}</text>`;
-  svg += `<text x="${m.padL}" y="62" font-size="12.5" fill="${MUTED}">${isLab ? (isEn ? "Transfer chip · 4 cells + wire M" : "迁移实验新芯片 · 4 单元 + 导线 M") : (isEn ? "Official instance · tiny_compact.json (min_gap = 1)" : "官方算例 · tiny_compact.json（min_gap = 1）")}</text>`;
-
-  if (k === "why-shear") {
-    const tSweep = cueTime(scene, "sweepBand", t0 + dur * 0.45);
-    const tNudge = cueTime(scene, "nudgePreview", t0 + dur * 0.72);
-    const uBand = smooth(phaseAt(time, tSweep, tSweep + 1.8));
-    const uNudge = smooth(phaseAt(time, tNudge, tNudge + 1.6));
-    const bx0 = interpolate(1, 7, uBand);
-    const bx1 = interpolate(7, 13, uBand);
-    if (uBand > 0.02) svg += drawBand(m, bx0, bx1, `[${Math.round(bx0)}, ${Math.round(bx1)}]`, Math.min(1, uBand * 1.4));
-    const dy = uNudge * 0.85 * Math.sin(uNudge * Math.PI);
-    svg += drawObjects(m, LEC_BASE.objects, {
-      highlight: uBand > 0.7 ? ["B", "W"] : [],
-      offsets: uNudge > 0 ? { B: dy, W: dy } : {},
-    });
-    svg += drawNotes(isEn ? "1 · Local Channel Shear" : "1 · 局部通道剪切", [
-      isEn ? "Keep outer cells still" : "外侧单元不动",
-      isEn ? "Pick window [x_lo, x_hi]" : "划定横轴窗口 [x_lo, x_hi]",
-      isEn ? "Shift vertically by Δy" : "纵向整体平移 Δy",
-      uBand > 0.7 ? (isEn ? "*Checks B and wire W" : "*同时扫到 B 与导线 W") : (isEn ? "Faster than full re-compact" : "比全芯片重压缩更轻量"),
-    ]);
-  } else if (k === "hit-rule") {
-    const tShow = cueTime(scene, "showBand", t0 + dur * 0.25);
-    const tSkipA = cueTime(scene, "skipA", t0 + dur * 0.55);
-    const tSkipC = cueTime(scene, "skipC", t0 + dur * 0.76);
-    const uBand = smooth(phaseAt(time, tShow - 0.5, tShow + 1.2));
-    const dim = [];
-    if (time >= tSkipA) dim.push("A");
-    if (time >= tSkipC) dim.push("C");
-    svg += drawBand(m, 7, 13, "(7, 13)", 0.35 + 0.65 * uBand);
-    svg += drawObjects(m, LEC_BASE.objects, { dim, highlight: time >= tSkipA ? ["B"] : [] });
-    svg += drawNotes(isEn ? "2 · Overlap Rule" : "2 · 开区间相交规则", [
-      isEn ? "Skip if x1 ≤ x_lo" : "跳过：x1 ≤ x_lo",
-      isEn ? "Skip if x0 ≥ x_hi" : "跳过：x0 ≥ x_hi",
-      time >= tSkipA ? (isEn ? "+A: x1=4 ≤ 7 (skip)" : "+A：x1=4 ≤ 7（跳过）") : (isEn ? "A: [0, 4]" : "A：[0, 4]"),
-      time >= tSkipC ? (isEn ? "+C: x0=16 ≥ 13 (skip)" : "+C：x0=16 ≥ 13（跳过）") : (isEn ? "C: [16, 20]" : "C：[16, 20]"),
-      isEn ? "*Strict open band (7, 13)" : "*严格开区间 (7, 13)",
-    ]);
-  } else if (k === "wire-surprise") {
-    const tW = cueTime(scene, "highlightW", t0 + dur * 0.32);
-    const tShift = cueTime(scene, "shiftBW", t0 + dur * 0.62);
-    const uShift = smooth(phaseAt(time, tShift, tShift + 1.8));
-    const hi = [];
-    if (time >= tW) hi.push("W");
-    if (time >= tShift) hi.push("B");
-    svg += drawBand(m, 7, 13, "(7, 13)  Δy=+1", 1);
-    svg += drawObjects(m, LEC_BASE.objects, {
-      highlight: hi,
-      dim: ["A", "C"],
-      offsets: { B: uShift, W: uShift },
-    });
-    if (uShift > 0.85) {
-      svg += `<rect x="${m.sx(4)}" y="${m.sy(8.8)}" width="210" height="24" rx="5" fill="${AMBER_SOFT}" stroke="${AMBER}"/>`;
-      svg += `<text x="${m.sx(4) + 105}" y="${m.sy(8.8) + 16}" text-anchor="middle" font-size="12" font-weight="700" fill="${AMBER}">moved = ["B", "W"] !</text>`;
-    }
-    svg += drawNotes(isEn ? "3 · Wire Side-Effect" : "3 · 导线被误卷入", [
-      isEn ? "Call: shear(7, 13, +1)" : "调用：shear(7, 13, +1)",
-      isEn ? "*W spans [4, 16] → hits!" : "*W 跨 [4, 16] → 命中！",
-      uShift > 0.1 ? (isEn ? "+B: y 2..5 → 3..6" : "+B：y 2..5 → 3..6") : (isEn ? "B: [8, 12], y 2..5" : "B：[8, 12]，y 2..5"),
-      uShift > 0.1 ? (isEn ? "!W: y 7 → 8 (dragged)" : "!W：y 7 → 8（被拽走）") : (isEn ? "W: [4, 16], y = 7" : "W：[4, 16]，y = 7"),
-    ]);
-  } else if (k === "legality") {
-    const tBound = cueTime(scene, "boundaryBand", t0 + dur * 0.25);
-    const tMar = cueTime(scene, "showMargins", t0 + dur * 0.55);
-    const uBound = smooth(phaseAt(time, tBound, tBound + 1.2));
-    const uShift = smooth(phaseAt(time, tBound + 0.8, tBound + 2.2));
-    svg += drawBand(m, 12, 16, "(12, 16)  Δy=+1", 0.4 + 0.6 * uBound);
-    svg += drawObjects(m, LEC_BASE.objects, {
-      highlight: ["W"],
-      dim: ["A", "B", "C"],
-      offsets: { W: uShift },
-    });
-    if (time >= tMar) {
-      // Show signed margins between B-C
-      const px = (m.sx(12) + m.sx(16)) / 2;
-      const py = m.sy(3.5);
-      svg += `<line x1="${m.sx(12)}" y1="${py}" x2="${m.sx(16)}" y2="${py}" stroke="${TEAL}" stroke-width="2"/>`;
-      svg += `<rect x="${px - 36}" y="${py - 12}" width="72" height="22" rx="4" fill="${TEAL_SOFT}" stroke="${TEAL}"/>`;
-      svg += `<text x="${px}" y="${py + 3}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${TEAL}">+3 OK</text>`;
-    }
-    svg += drawNotes(isEn ? "4 · Edge & Legality" : "4 · 边界与合法性复核", [
-      isEn ? "B ends at x=12 → skip" : "B 止于 x=12 → 跳过",
-      isEn ? "C starts at x=16 → skip" : "C 始于 x=16 → 跳过",
-      isEn ? "*Only W moves!" : "*只有 W 移动！",
-      isEn ? "Always re-check spacing" : "剪切后必重验间距",
-      isEn ? "No auto jogs in lite API" : "教学版不自动插弯折",
-    ]);
-  } else {
-    // to-lab handoff preview
-    const tGoal = cueTime(scene, "highlightGoal", t0 + dur * 0.45);
-    const hi = time >= tGoal ? ["R", "M"] : ["Q", "R"];
-    // Top rail warning line y=8
-    svg += `<line x1="${m.padL}" y1="${m.sy(9)}" x2="${m.sx(22)}" y2="${m.sy(9)}" stroke="${CRIMSON}" stroke-width="1.8" stroke-dasharray="5 4"/>`;
-    svg += `<text x="${m.padL + 8}" y="${m.sy(9) - 6}" font-size="11" font-weight="700" fill="${CRIMSON}">${isEn ? "Top rail forbidden (M.y ≤ 8)" : "顶轨禁区（M.y ≤ 8）"}</text>`;
-    svg += drawObjects(m, LAB_PREVIEW.objects, { highlight: hi });
-    svg += drawNotes(isEn ? "5 · Lab Goal" : "5 · 实验任务预告", [
-      isEn ? "+Gap(Q, R): 1 → ≥ 2" : "+Q–R 间距：1 → ≥ 2",
-      isEn ? "Keep P & U fixed" : "保持 P 与 U 不动",
-      isEn ? "!Wire M must stay ≤ 8" : "!导线 M 不得超过 8",
-      isEn ? "All cells legal in chip" : "全部单元合法且不越界",
-    ]);
+  if (v === "why_shear") {
+    const tC = cueTime(scene, "showConcept", t0 + dur * 0.45);
+    const k = smooth(phaseAt(time, tC, tC + 1.0));
+    let out = drawChrome({ title: en ? "07 · LOCAL CHANNEL SHEAR · O(N) ALTERNATIVE" : "07 · 局部通道剪切 · O(N) 轻量微调", hud: en ? "MODE: LOCAL X-BAND" : "模式：局部 X 条带", hudTone: "yellow" });
+    out += `<g clip-path="url(#s7-plot-clip)">` + drawGrid();
+    out += drawBand(7, 13, 0.25 + 0.75 * k, PAL.COBALT, "rgba(30,80,134,0.10)", MAX_X, k > 0.2 ? "band (7, 13)" : "");
+    out += drawLecture({ B: 0.45 * Math.sin(k * Math.PI * 0.5) * 0.7, W: 0.45 * Math.sin(k * Math.PI * 0.5) * 0.7 });
+    out += `</g>`;
+    out += floatPill(480, 90, en ? "Need +1 room locally? Shear shifts only one vertical X band in O(N)" : "局部只差 1 格空间？通道剪切仅扫描一个 X 条带，复杂度 O(N)", { tone: "dark", op: winFade(time, t0 + 0.2, tC) });
+    out += floatPill(480, 90, en ? "Watch two traps: strict open endpoints & long spanning wires" : "写对必须守住两件事：严格开区间端点、跨窗长导线误卷入", { tone: "amber", op: winFade(time, tC, Infinity) });
+    return out;
   }
 
-  return svg;
+  if (v === "open_rule") {
+    const tB = cueTime(scene, "showBand", t0 + dur * 0.35);
+    const tD = cueTime(scene, "applyDemo", t0 + dur * 0.65);
+    const kB = smooth(phaseAt(time, tB, tB + 0.8));
+    const kD = smooth(phaseAt(time, tD, tD + 1.1));
+    let out = drawChrome({ title: en ? "07 · OPEN-INTERVAL OVERLAP: x1 > x_lo && x0 < x_hi" : "07 · 开区间相交判定：x1 > x_lo 且 x0 < x_hi", hud: kD > 0.5 ? "MOVED: [B, W]" : "BAND [7, 13] Δy=+1", hudTone: kD > 0.5 ? "good" : "yellow" });
+    out += `<g clip-path="url(#s7-plot-clip)">` + drawGrid();
+    out += drawBand(7, 13, kB, PAL.COBALT, "rgba(30,80,134,0.11)", MAX_X, "open (7, 13)  Δy=+1");
+    if (kD > 0.05) {
+      out += `<line x1="${sx(4)}" y1="${sy(7)}" x2="${sx(16)}" y2="${sy(7)}" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="4 4"/>`;
+      out += `<rect x="${sx(8)}" y="${sy(5)}" width="${sx(12) - sx(8)}" height="${sy(2) - sy(5)}" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" rx="3"/>`;
+    }
+    out += drawLecture({ B: kD, W: kD }, kD > 0.15, false);
+    // Skip badges on A and C
+    if (kB > 0.4) {
+      out += floatPill(sx(2), sy(1.2), "A: x1=4 ≤ 7 SKIP", { tone: "dark", op: kB, fs: 9.8 });
+      out += floatPill(sx(18), sy(0.45), "C: x0=16 ≥ 13 SKIP", { tone: "dark", op: kB, fs: 9.8 });
+    }
+    out += `</g>`;
+    out += floatPill(480, 90, en ? "Positive overlap with (7, 13) shifts both B and spanning wire W by +1" : "与开区间 (7, 13) 有正长度交叠：单元 B 与长导线 W 同步上移 +1", { tone: "good", op: winFade(time, tD, Infinity) });
+    out += floatPill(480, 90, en ? "Skip if o.x1 <= x_lo or o.x0 >= x_hi (no touching-edge move)" : "跳过条件：o.x1 <= x_lo 或 o.x0 >= x_hi", { tone: "dark", op: winFade(time, t0 + 0.2, tD) });
+    return out;
+  }
+
+  if (v === "wire_surprise") {
+    const tH = cueTime(scene, "highlightWire", t0 + dur * 0.25);
+    const tBad = cueTime(scene, "badDrag", t0 + dur * 0.58);
+    const kH = smooth(phaseAt(time, tH, tH + 0.7));
+    const kBad = smooth(phaseAt(time, tBad, tBad + 1.1));
+    const dy = 1 + kBad;
+    const xLo = 7 - 2 * kBad, xHi = 13 + kBad;
+    let out = drawChrome({ title: en ? "07 · SPANNING WIRE DRAG HAZARD" : "07 · 跨窗长导线误卷入与顶轨风险", hud: `W.y = ${(7 + dy).toFixed(1)}${dy > 1.5 ? "  ⚠ RAIL!" : ""}`, hudTone: dy > 1.5 ? "bad" : "yellow" });
+    out += `<g clip-path="url(#s7-plot-clip)">` + drawGrid();
+    out += drawBand(xLo, xHi, 0.9, dy > 1.5 ? PAL.CRIMSON : PAL.AMBER, dy > 1.5 ? "rgba(201,42,42,0.10)" : "rgba(180,83,9,0.09)", MAX_X, `[${xLo.toFixed(0)}, ${xHi.toFixed(0)}] Δy=+${dy.toFixed(1)}`);
+    out += `<line x1="${sx(4)}" y1="${sy(7)}" x2="${sx(16)}" y2="${sy(7)}" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="4 4"/>`;
+    out += drawLecture({ B: dy, W: dy }, kH > 0.2, dy > 1.5);
+    out += `</g>`;
+    out += floatPill(480, 90, en ? "Even a cell-focused window drags W(4→16) rigidly upward" : "只想移单元 B，但横跨窗口的导线 W(4→16) 也被整条拽高", { tone: "amber", op: winFade(time, tH, tBad) });
+    out += floatPill(480, 90, en ? "Wide [5, 14] Δy=+2 slams W straight onto TOP RAIL y = 9!" : "窗口 [5, 14] Δy=+2 把导线 W 直接推撞上 TOP RAIL y = 9！", { tone: "bad", op: winFade(time, tBad, Infinity) });
+    return out;
+  }
+
+  if (v === "endpoint_skip") {
+    const tE = cueTime(scene, "testEdge", t0 + dur * 0.22);
+    const tQ = cueTime(scene, "askBoundary", t0 + dur * 0.7);
+    const kE = smooth(phaseAt(time, tE, tE + 0.9));
+    const kLift = smooth(phaseAt(time, tE + 1.2, tE + 2.3));
+    let out = drawChrome({ title: en ? "07 · STRICT ENDPOINT SKIP: BAND [12, 16]" : "07 · 端点相切严格跳过：窗口 [12, 16]", hud: "MOVED: ['W'] ONLY", hudTone: kLift > 0.4 ? "good" : "yellow" });
+    out += `<g clip-path="url(#s7-plot-clip)">` + drawGrid();
+    out += drawBand(12, 16, kE, PAL.TEAL, "rgba(22,94,80,0.10)", MAX_X, "gap (12, 16) Δy=+1");
+    out += drawLecture({ W: kLift * 0.9 }, kLift > 0.2, false);
+    if (kE > 0.3) {
+      out += `<circle cx="${sx(12)}" cy="${sy(3.5)}" r="7" fill="${PAL.YELLOW}" stroke="${PAL.INK}" stroke-width="2"/>`;
+      out += `<circle cx="${sx(16)}" cy="${sy(3.5)}" r="7" fill="${PAL.YELLOW}" stroke="${PAL.INK}" stroke-width="2"/>`;
+      out += floatPill(sx(10), sy(1.0), "B.x1 = 12 → SKIP", { tone: "good", op: kE, fs: 9.8 });
+      out += floatPill(sx(18), sy(0.45), "C.x0 = 16 → SKIP", { tone: "good", op: kE, fs: 9.8 });
+    }
+    out += `</g>`;
+    out += floatPill(480, 90, en ? "Touching edges have zero overlap length — B and C stay locked" : "端点相切重叠长度为 0 — B(x1=12) 与 C(x0=16) 严格不动", { tone: "good", op: winFade(time, tE, tQ) });
+    out += floatPill(480, 90, en ? "Checkpoint: which exact set moves under [12, 16], Δy=+1?" : "检查点：[12, 16], Δy=+1 实际移动哪个对象集合？", { tone: "dark", op: winFade(time, tQ, Infinity) });
+    return out;
+  }
+
+  // lab_handoff: fresh 4-cell P/Q/R/U + M preview
+  const tL = cueTime(scene, "labPreview", t0 + dur * 0.45);
+  const kL = smooth(phaseAt(time, tL, tL + 1.2));
+  const lm = 22;
+  let out = drawChrome({ title: en ? "07 · TRANSFER LAB PREVIEW: ISOLATE CELL R" : "07 · 迁移实验预告：精准隔离单元 R", hud: kL > 0.4 ? "ISOLATED: ['R']" : "FRESH 4-CELL + M", hudTone: kL > 0.4 ? "good" : "yellow" });
+  out += `<g clip-path="url(#s7-plot-clip)">` + drawGrid(lm, 10.5);
+  out += drawBand(10, 12, 0.3 + 0.7 * kL, PAL.TEAL, "rgba(22,94,80,0.11)", lm, "[10, 12] Δy=+1");
+  for (const o of LAB.objects) {
+    const dy = o.id === "R" ? kL : 0;
+    if (o.kind === "wire") {
+      const y = sy(o.y0);
+      out += `<line x1="${sx(o.x0, lm)}" y1="${y}" x2="${sx(o.x1, lm)}" y2="${y}" stroke="${PAL.INK}" stroke-width="5.5"/>`;
+      out += `<text x="${sx((o.x0 + o.x1) / 2, lm)}" y="${y - 9}" text-anchor="middle" font-family="${PAL.MONO}" font-size="10.2" font-weight="700" fill="${PAL.INK}">M [${o.x0},${o.x1}] · y=8 (safe!)</text>`;
+    } else {
+      out += drawSiliconCell({ pfx: "s7-", id: o.id, x: sx(o.x0, lm), y: sy(o.y1 + dy), w: sx(o.x1, lm) - sx(o.x0, lm), h: sy(o.y0) - sy(o.y1), active: o.id === "R" && kL > 0.1, coord: `[${o.x0},${o.x1}]` });
+    }
+  }
+  out += `</g>`;
+  out += floatPill(480, 90, en ? "Window [10, 12] clears Q(10) and M(9), lifting ONLY R!" : "窗口 [10, 12] 避开 Q(10) 与 M(9)，单独抬升 R！", { tone: "good", op: winFade(time, tL, Infinity) });
+  out += floatPill(480, 90, en ? "Three invariants: open skip · N/A diag pairs · wire rail guard" : "三条签核不变量：开区间跳过 · 对角对 N/A · 导线顶轨保护", { tone: "dark", op: winFade(time, t0 + 0.2, tL) });
+  return out;
 }

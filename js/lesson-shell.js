@@ -21,7 +21,8 @@
 
   var UI = {
     zh: {
-      hub: "首页", watch: "01 讲解", lab: "02 实验", quiz: "03 自测",
+      hub: "← 目录", watch: "01 讲解", lab: "02 实验", quiz: "03 自测",
+      railHub: "返回目录", railMenu: "课程列表",
       jumpLab: "直达实验 ↓", origin: "原站 ↗",
       prev: "← 上一课", next: "下一课 →", directory: "课程目录",
       play: "播放", pause: "暂停", mute: "静音", unmute: "取消静音",
@@ -33,14 +34,15 @@
       takeaways: "核心要点", labKicker: "课程实验 · LAB", quizKicker: "课后自测 · QUIZ",
       submit: "提交答案", reset: "重做", ok: "正确", bad: "再看一眼", miss: "未作答",
       score: function (r, n) { return "答对 " + r + " / " + n + " 题"; },
-      footDone: function (d) { return "第 " + d.num + " 课 · " + pick(d.title) + " · 本课完成"; },
+      footDone: function (d) { return "第 " + d.num + " 课 · " + pick(d.title); },
       footNote: "本页提供统一学习结构；影片、图文与实验版权归原作者所有。",
       shortcut: "Space 播放 · ←/→ 跳转 · C 字幕 · F 全屏",
-      author: "作者", repo: "仓库", license: "许可",
+      author: "作者", repo: "原仓库", license: "许可",
       loadErr: "无法加载课程数据，请检查 data/manifest.json 与 URL 参数 ?id=..."
     },
     en: {
-      hub: "Home", watch: "01 Watch", lab: "02 Lab", quiz: "03 Quiz",
+      hub: "← Index", watch: "01 Watch", lab: "02 Lab", quiz: "03 Quiz",
+      railHub: "Course Index", railMenu: "Lessons",
       jumpLab: "Jump to lab ↓", origin: "Original ↗",
       prev: "← Previous", next: "Next →", directory: "All lessons",
       play: "Play", pause: "Pause", mute: "Mute", unmute: "Unmute",
@@ -52,10 +54,10 @@
       takeaways: "Key takeaways", labKicker: "HANDS-ON LAB", quizKicker: "SELF-CHECK · QUIZ",
       submit: "Check answers", reset: "Reset", ok: "Correct", bad: "Not quite", miss: "No answer",
       score: function (r, n) { return r + " / " + n + " correct"; },
-      footDone: function (d) { return "Lesson " + d.num + " · " + pick(d.title) + " · complete"; },
+      footDone: function (d) { return "Lesson " + d.num + " · " + pick(d.title); },
       footNote: "Unified presentation shell; original texts, media and labs remain with their authors.",
       shortcut: "Space play · ←/→ seek · C captions · F fullscreen",
-      author: "Author", repo: "Repo", license: "License",
+      author: "Author", repo: "Source", license: "License",
       loadErr: "Could not load lesson data. Check data/manifest.json and ?id=..."
     }
   };
@@ -396,11 +398,14 @@
   var LETTERS = "ABCDEFGH";
   function renderQuiz() {
     var sec = $("ctc-quiz");
+    if (!sec) return;
     if (!D || !D.quiz || !Array.isArray(D.quiz.items) || !D.quiz.items.length) {
-      sec.hidden = true; $("jump-quiz").hidden = true; return;
+      sec.hidden = true;
+      if ($("jump-quiz") && !(D && D.mode !== "native-video" && D.stageEmbed)) $("jump-quiz").hidden = true;
+      return;
     }
     var T = UI[lang];
-    sec.hidden = false; $("jump-quiz").hidden = false;
+    sec.hidden = false; if ($("jump-quiz")) $("jump-quiz").hidden = false;
     $("quiz-kicker").textContent = T.quizKicker;
     $("quiz-title").textContent = pick(D.quiz.title) || T.quiz;
     $("quiz-lead").textContent = pick(D.quiz.lead);
@@ -462,23 +467,40 @@
 
     var tp = manifest.topic || {};
     var topicName = pick(tp.name);
-    $("tb-badge").textContent = String(tp.badge || topicName || "C").slice(0, 2).toUpperCase();
-    $("tb-brand").textContent = topicName;
-    $("tb-sub").textContent = pick(tp.subtitle);
-    $("jump-watch").textContent = T.watch;
-    $("jump-lab").textContent = T.lab;
-    $("jump-quiz").textContent = T.quiz;
-    $("hub-link").textContent = T.hub;
-    $("hub-link").href = "index.html?lang=" + lang;
+    if ($("tb-badge")) $("tb-badge").textContent = String(tp.badge || topicName || "C").slice(0, 2).toUpperCase();
+    if ($("tb-brand")) $("tb-brand").textContent = topicName;
+    if ($("tb-sub")) $("tb-sub").textContent = pick(tp.subtitle);
+    if ($("jump-watch")) $("jump-watch").textContent = T.watch;
+    if ($("jump-lab")) $("jump-lab").textContent = T.lab;
+    if ($("jump-quiz")) $("jump-quiz").textContent = T.quiz;
+    if ($("hub-link")) {
+      $("hub-link").textContent = T.hub;
+      $("hub-link").href = "index.html?lang=" + lang;
+    }
 
     var list = manifest.lessons || [];
-    $("lesson-select").innerHTML = list.map(function (item) {
-      return '<option value="' + esc(item.id) + '"' + (item.id === lessonId ? " selected" : "") + ">" +
-        esc(item.num + " · " + pick(item.title)) + "</option>";
-    }).join("");
+    var totalCore = list.filter(function (x) { return x.num !== "00"; }).length || list.length;
+    if ($("lesson-select")) {
+      $("lesson-select").innerHTML = list.map(function (item) {
+        var label = item.num === "00"
+          ? "00 · " + pick(item.title)
+          : item.num + " / " + String(totalCore).padStart(2, "0") + " · " + pick(item.title);
+        return '<option value="' + esc(item.id) + '"' + (item.id === lessonId ? " selected" : "") + ">" +
+          esc(label) + "</option>";
+      }).join("");
+    }
+    if ($("rail-hub")) { $("rail-hub").href = "index.html?lang=" + lang; $("rail-hub").title = T.railHub; }
+    if ($("rail-menu-btn")) { $("rail-menu-btn").textContent = D.num || "01"; $("rail-menu-btn").title = T.railMenu; }
+    if ($("rail-drawer")) {
+      $("rail-drawer").innerHTML = list.map(function (item) {
+        return '<a href="lesson.html?id=' + encodeURIComponent(item.id) + "&lang=" + lang + '"' +
+          (item.id === lessonId ? ' class="is-cur"' : "") + "><span>" + esc(item.num) + "</span>" + esc(pick(item.title)) + "</a>";
+      }).join("");
+    }
     var prev = idx > 0 ? list[idx - 1] : null;
     var next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
     var setPager = function (el, item, label) {
+      if (!el) return;
       if (item) { el.href = "lesson.html?id=" + encodeURIComponent(item.id) + "&lang=" + lang; el.classList.remove("is-off"); if (label) el.textContent = label; }
       else { el.href = "#"; el.classList.add("is-off"); if (label) el.textContent = label; }
     };
@@ -486,24 +508,42 @@
     setPager($("pager-next"), next);
     setPager($("foot-prev"), prev, T.prev);
     setPager($("foot-next"), next, T.next);
-    $("foot-hub").textContent = T.directory;
-    $("foot-hub").href = "index.html?lang=" + lang;
+    if ($("foot-hub")) {
+      $("foot-hub").textContent = T.directory;
+      $("foot-hub").href = "index.html?lang=" + lang;
+    }
 
     document.title = (D.num ? D.num + " · " : "") + pick(D.title) + (topicName ? " · " + topicName : "");
-    $("hero-num").textContent = D.num || "";
-    $("hero-kicker").textContent = pick(D.kicker);
-    $("hero-title").textContent = pick(D.title);
-    $("hero-goal").textContent = pick(D.goal);
-    $("hero-byline").textContent = pick(D.byline);
-    $("hero-chips").innerHTML = (D.chips || []).slice(0, 4).map(function (c) {
-      return '<span class="ctc-chip"><b>' + esc(pick(c.k)) + "</b>" + esc(pick(c.v)) + "</span>";
-    }).join("");
+    if ($("hero-num")) $("hero-num").textContent = D.num === "00"
+      ? (lang === "en" ? "OVERVIEW · 00" : "专题导入 · 00")
+      : ("LESSON " + (D.num || ""));
+    if ($("hero-kicker")) $("hero-kicker").textContent = pick(D.kicker);
+    if ($("hero-title")) $("hero-title").textContent = pick(D.title);
+    if ($("hero-goal")) $("hero-goal").textContent = pick(D.goal);
+    if ($("hero-byline")) $("hero-byline").textContent = pick(D.byline);
+    if ($("hero-chips")) {
+      $("hero-chips").innerHTML = (D.chips || []).slice(0, 4).map(function (c) {
+        return '<span class="ctc-chip"><b>' + esc(pick(c.k)) + "</b>" + esc(pick(c.v)) + "</span>";
+      }).join("");
+    }
 
     var orig = $("hero-origin");
-    if (D.originUrl) { orig.href = D.originUrl; orig.textContent = T.origin; orig.hidden = false; }
-    else orig.hidden = true;
+    if (orig) {
+      if (D.originUrl) { orig.href = D.originUrl; orig.textContent = T.origin; orig.hidden = false; }
+      else orig.hidden = true;
+    }
 
     // Watch zone
+    var isEmbed = D.mode !== "native-video" && Boolean(D.stageEmbed && D.stageEmbed.src);
+    var showLabNav = !D.noLab && (isEmbed || Boolean(D.lab && D.lab.src));
+    var showQuizNav = !D.noQuiz && (isEmbed || Boolean(D.quiz && Array.isArray(D.quiz.items) && D.quiz.items.length));
+    if ($("jump-watch")) $("jump-watch").hidden = false;
+    if ($("jump-lab")) $("jump-lab").hidden = !showLabNav;
+    if ($("jump-quiz")) $("jump-quiz").hidden = !showQuizNav;
+    var railLab = document.querySelector('.ctc-rail-btn[data-jump="lab"]');
+    var railQuiz = document.querySelector('.ctc-rail-btn[data-jump="quiz-section"]');
+    if (railLab) railLab.hidden = !showLabNav;
+    if (railQuiz) railQuiz.hidden = !showQuizNav;
     if (D.mode === "native-video" && D.video) {
       $("ctc-player").hidden = false;
       $("ctc-stage-box").hidden = true;
@@ -567,24 +607,29 @@
 
     // Lab zone (strictly interactive labs)
     var labSec = $("ctc-lab");
-    if (D.lab && D.lab.src) {
-      labSec.hidden = false; $("jump-lab").hidden = false; $("hero-lab-btn").hidden = false;
-      $("hero-lab-btn").textContent = T.jumpLab;
-      $("lab-kicker").textContent = T.labKicker;
-      $("lab-title").textContent = pick(D.lab.title);
-      $("lab-lead").textContent = pick(D.lab.lead);
-      var lFrame = $("ctc-lab-frame");
-      var lUrl = pick(D.lab.src);
-      if (!labSizer) labSizer = attachIframeAutoSize(lFrame, D.lab.embedCss, D.lab.minH || 600);
-      if (lUrl !== labUrlLoaded) {
-        labUrlLoaded = lUrl;
-        lFrame.addEventListener("load", function () { broadcastLang(lFrame); });
-        lFrame.src = lUrl;
+    if (labSec) {
+      if (D.lab && D.lab.src) {
+        labSec.hidden = false;
+        if ($("jump-lab")) $("jump-lab").hidden = false;
+        if ($("hero-lab-btn")) { $("hero-lab-btn").hidden = false; $("hero-lab-btn").textContent = T.jumpLab; }
+        if ($("lab-kicker")) $("lab-kicker").textContent = T.labKicker;
+        if ($("lab-title")) $("lab-title").textContent = pick(D.lab.title);
+        if ($("lab-lead")) $("lab-lead").textContent = pick(D.lab.lead);
+        var lFrame = $("ctc-lab-frame");
+        var lUrl = pick(D.lab.src);
+        if (!labSizer) labSizer = attachIframeAutoSize(lFrame, D.lab.embedCss, D.lab.minH || 600);
+        if (lUrl !== labUrlLoaded) {
+          labUrlLoaded = lUrl;
+          lFrame.addEventListener("load", function () { broadcastLang(lFrame); });
+          lFrame.src = lUrl;
+        } else {
+          broadcastLang(lFrame);
+        }
       } else {
-        broadcastLang(lFrame);
+        labSec.hidden = true;
+        if ($("jump-lab") && !(D && D.mode !== "native-video" && D.stageEmbed)) $("jump-lab").hidden = true;
+        if ($("hero-lab-btn")) $("hero-lab-btn").hidden = true;
       }
-    } else {
-      labSec.hidden = true; $("jump-lab").hidden = true; $("hero-lab-btn").hidden = true;
     }
 
     // Quiz zone
@@ -601,6 +646,53 @@
   }
 
   /* -------- Wire global controls -------- */
+  function jumpToSection(targetId) {
+    if (D && D.mode === "native-video") {
+      var mapId = targetId === "watch" ? "ctc-watch" : (targetId === "lab" ? "ctc-lab" : "ctc-quiz");
+      var el = $(mapId);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    var frame = $("ctc-stage-frame");
+    if (!frame) return;
+    try {
+      var doc = frame.contentDocument;
+      var inner = doc && doc.getElementById(targetId);
+      if (inner) {
+        var topY = frame.getBoundingClientRect().top + window.scrollY + inner.getBoundingClientRect().top - 64;
+        window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
+        document.querySelectorAll(".ctc-rail-btn[data-jump]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-jump") === targetId);
+        });
+        return;
+      }
+    } catch (e) {}
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll("[data-jump]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      jumpToSection(btn.getAttribute("data-jump"));
+      if ($("rail-drawer")) $("rail-drawer").hidden = true;
+      if ($("rail-menu-btn")) $("rail-menu-btn").setAttribute("aria-expanded", "false");
+    });
+  });
+
+  if ($("rail-menu-btn") && $("rail-drawer")) {
+    $("rail-menu-btn").addEventListener("click", function () {
+      var open = $("rail-drawer").hidden;
+      $("rail-drawer").hidden = !open;
+      $("rail-menu-btn").setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (ev) {
+      if ($("rail-drawer").hidden) return;
+      if (!ev.target.closest("#rail-drawer") && !ev.target.closest("#rail-menu-btn")) {
+        $("rail-drawer").hidden = true;
+        $("rail-menu-btn").setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   $("lesson-select").addEventListener("change", function () {
     location.href = "lesson.html?id=" + encodeURIComponent(this.value) + "&lang=" + lang;
   });

@@ -1,29 +1,35 @@
-// Entry module for compaction-lesson05 (v30).
-// Wires interactive-engine.mjs (v24) + clean progressive enhancements:
-// - 2-column cinema sidebar (Chapters | Transcript | Notes)
-// - Word-level karaoke caption highlighting reusing edge-tts WordBoundary timings
-// - Bilingual (ZH + EN) caption mode
-// - Timeline diamond markers (checkpoint & try-it)
-// - Focus mode (F)
-// - Voiced per-option reactions on checkpoint choices
-// - Quiz -> video bidirectional Review mm:ss jump
-
-import dataZh from "./data-zh.mjs?v=6";
-import dataEn from "./data-en.mjs?v=6";
-import wordsZh from "./words-zh.mjs?v=6";
-import wordsEn from "./words-en.mjs?v=6";
-import reaxMeta from "./reax-meta.mjs?v=6";
-import { mountInteractive } from "./engine.mjs?v=6";
-import { renderScene } from "./stage.mjs?v=6";
-import { mountLab } from "./lab.mjs?v=6";
-import { mountQuiz } from "./quiz.mjs?v=6";
-import { COPY } from "./i18n.mjs?v=6";
+import { wirePlayerChrome } from "../../../js/lesson-player-ui.mjs";
+import dataZh from "./data-zh.mjs?v=10";
+import dataEn from "./data-en.mjs?v=10";
+import wordsZh from "./words-zh.mjs?v=5";
+import wordsEn from "./words-en.mjs?v=5";
+import reaxMeta from "./reax-meta.mjs?v=10";
+import { mountInteractive } from "./engine.mjs?v=10";
+import { renderScene } from "./stage.mjs?v=10";
+import { mountLab } from "./lab.mjs?v=10";
+import { mountQuiz } from "./quiz.mjs?v=10";
+import { COPY } from "./i18n.mjs?v=10";
 
 const packs = { zh: dataZh, en: dataEn };
 const wordsByLang = { zh: wordsZh, en: wordsEn };
 
+const WHATIFS = {
+  zh: [
+    { key: "why", cue: "violation", label: "最短路间距违例" },
+    { key: "alap", cue: "showBars", label: "ALAP 滑轨与松弛" },
+    { key: "critical", cue: "runnerUp", label: "次瓶颈接管预警" },
+    { key: "cycle", cue: "showLoop", label: "正权环无解判定" },
+  ],
+  en: [
+    { key: "why", cue: "violation", label: "Shortest-path violation" },
+    { key: "alap", cue: "showBars", label: "ALAP slack bars" },
+    { key: "critical", cue: "runnerUp", label: "Runner-up takeover" },
+    { key: "cycle", cue: "showLoop", label: "Positive-cycle infeasibility" },
+  ],
+};
+
 const params = new URLSearchParams(location.search);
-const initAudio = params.get("audio") === "en" ? "en" : "zh";
+const initAudio = (params.get("lang") || params.get("audio") || localStorage.getItem("ctc-lang") || "zh") === "en" ? "en" : "zh";
 const rawSub = params.get("sub");
 let subMode = ["zh", "en", "both", "off"].includes(rawSub) ? rawSub : initAudio;
 const engineInitSub = subMode === "both" ? initAudio : subMode;
@@ -41,12 +47,31 @@ const fmt = (s) => {
   return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 };
 
+function hideQuestionModal() {
+  const qEl = document.getElementById("question");
+  if (qEl) qEl.hidden = true;
+}
+
+function jumpToScene(key, cueAction = "") {
+  const sc = (packs[curLang]?.scenes || []).find((x) => x.key === key);
+  if (!sc || !engineApi) return;
+  let target = sc.start + 0.15;
+  if (cueAction) {
+    const cue = (sc.cues || []).find((c) => c.action === cueAction);
+    if (cue && Number.isFinite(cue.from)) target = Math.max(sc.start + 0.08, Math.min(sc.end - 0.25, cue.from + 0.08));
+  }
+  hideQuestionModal();
+  document.getElementById("watch")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  engineApi.locate(target);
+}
+
 const sceneStartMap = (lang) =>
   Object.fromEntries(packs[lang].scenes.map((s) => [s.key, Math.round(s.start * 10) / 10]));
 
 const lab = mountLab(document.getElementById("lab"));
 const quiz = mountQuiz(document.getElementById("quiz-section"), {
   onReview: (sec) => {
+    hideQuestionModal();
     document.getElementById("watch")?.scrollIntoView({ behavior: "smooth", block: "start" });
     engineApi?.locate(sec);
   },
@@ -96,7 +121,10 @@ function renderTranscript(data, activeUttId) {
     )
     .join("");
   list.querySelectorAll("[data-seek]").forEach((btn) => {
-    btn.addEventListener("click", () => engineApi?.locate(Number(btn.getAttribute("data-seek"))));
+    btn.addEventListener("click", () => {
+      hideQuestionModal();
+      engineApi?.locate(Number(btn.getAttribute("data-seek")) + 0.05);
+    });
   });
 }
 
@@ -112,7 +140,8 @@ function renderNotes(scene) {
     <p class="notes-limit"><strong>${L.notesLimitTitle}：</strong>${escapeHtml(L.notesLimit)}</p>
   `;
   box.querySelector("#btn-replay-scene")?.addEventListener("click", () => {
-    engineApi?.locate(scene.start);
+    hideQuestionModal();
+    engineApi?.locate(scene.start + 0.12);
   });
 }
 
@@ -121,12 +150,11 @@ function escapeHtml(s) {
 }
 
 function buildKaraokeHtml(text, words, spokenCount) {
-  if (!words || !words.length) return escapeHtml(text);
-  // Walk original cue.text so ALL punctuation and spaces are preserved verbatim!
+  if (!words || !words.length) return `<span class="kw spoken">${escapeHtml(text)}</span>`;
   const isWordChar = (ch) => /[\p{L}\p{N}]/u.test(ch);
   let targetAlnum = 0;
   for (let i = 0; i < spokenCount; i++) {
-    for (const ch of words[i][0]) if (isWordChar(ch)) targetAlnum++;
+    for (const ch of String(words[i][0] || "")) if (isWordChar(ch)) targetAlnum++;
   }
   let seen = 0;
   let splitIdx = 0;
@@ -135,52 +163,74 @@ function buildKaraokeHtml(text, words, spokenCount) {
     if (isWordChar(text[i])) seen++;
     splitIdx = i + 1;
   }
-  // Include trailing punctuation immediately attached to the spoken word
-  while (splitIdx < text.length && !isWordChar(text[splitIdx]) && text[splitIdx] !== " ") {
+  while (splitIdx < text.length && !isWordChar(text[splitIdx]) && /[,.;:!?，。！？；：、]/.test(text[splitIdx])) {
     splitIdx++;
   }
-  const donePart = text.slice(0, splitIdx);
-  const restPart = text.slice(splitIdx);
-  return `<span class="kw spoken">${escapeHtml(donePart)}</span><span class="kw">${escapeHtml(restPart)}</span>`;
+  return `<span class="kw spoken">${escapeHtml(text.slice(0, splitIdx))}</span><span class="kw">${escapeHtml(text.slice(splitIdx))}</span>`;
 }
 
-function updateKaraokeCaption(state, data) {
-  const capEl = document.getElementById("caption");
-  const qOpen = !document.getElementById("question")?.hidden;
-  if (!capEl || state.trial || qOpen || subMode === "off") return;
-
-  const cue = data.captions.find((c) => state.time >= c.start && state.time < c.end);
-  if (!cue) return;
-
-  const lang = data.lang;
-  const other = lang === "zh" ? "en" : "zh";
-  const words = wordsByLang[lang]?.[cue.utteranceId];
-
-  // Determine how many words have been spoken so far
-  let spokenCount = 0;
-  if (words && words.length) {
-    for (let i = 0; i < words.length; i++) {
-      if (state.time >= words[i][1]) spokenCount = i + 1;
+// Single owner of #caption — zero flicker between engine and page
+function renderCaption(capEl, ctx) {
+  if (!capEl) return;
+  if (ctx.state?.trial || ctx.qOpen || subMode === "off") {
+    capEl.hidden = true;
+    lastKaraokeKey = "";
+    return;
+  }
+  const cue = ctx.cue;
+  if (!cue) {
+    if (ctx.capText) {
+      const sig = `held:${ctx.capText}`;
+      if (sig !== lastKaraokeKey) {
+        capEl.innerHTML = `<span class="kw spoken">${escapeHtml(ctx.capText)}</span>`;
+        lastKaraokeKey = sig;
+      }
+      capEl.hidden = false;
+    } else {
+      capEl.hidden = true;
+      lastKaraokeKey = "";
     }
+    return;
   }
+  const lang = ctx.data.lang;
+  const other = lang === "zh" ? "en" : "zh";
+  const words = (Array.isArray(cue.words) && cue.words.length) ? cue.words : (wordsByLang[lang]?.[cue.utteranceId] || []);
 
-  const key = `${subMode}|${lang}|${cue.utteranceId}|${spokenCount}`;
-  if (key === lastKaraokeKey) return;
-  lastKaraokeKey = key;
-
-  if (subMode === lang && words && words.length) {
-    capEl.innerHTML = buildKaraokeHtml(cue.text, words, spokenCount);
-    capEl.hidden = false;
-  } else if (subMode === "both") {
-    const primary = buildKaraokeHtml(cue.text, words, spokenCount);
+  if (subMode === "both") {
     const alt = packs[other].captions.find((c) => c.utteranceId === cue.utteranceId)?.text || "";
-    capEl.innerHTML = `${primary}${alt ? `<span class="cap-sub">${escapeHtml(alt)}</span>` : ""}`;
+    const sig = `both:${lang}:${cue.utteranceId}`;
+    if (sig !== lastKaraokeKey) {
+      capEl.innerHTML = `<span class="kw spoken">${escapeHtml(cue.text)}</span>` + (alt ? `<span class="cap-sub">${escapeHtml(alt)}</span>` : "");
+      lastKaraokeKey = sig;
+    }
     capEl.hidden = false;
+    return;
   }
+  if (subMode === lang && words.length) {
+    let spokenCount = 0;
+    for (let i = 0; i < words.length; i++) {
+      if ((ctx.state.time || 0) >= words[i][1] - 0.02) spokenCount = i + 1;
+      else break;
+    }
+    const sig = `k:${lang}:${cue.utteranceId}:${spokenCount}`;
+    if (sig !== lastKaraokeKey) {
+      capEl.innerHTML = buildKaraokeHtml(cue.text, words, spokenCount);
+      lastKaraokeKey = sig;
+    }
+    capEl.hidden = false;
+    return;
+  }
+  const sig = `alt:${subMode}:${cue.utteranceId}`;
+  if (sig !== lastKaraokeKey) {
+    capEl.innerHTML = `<span class="kw spoken">${escapeHtml(ctx.capText || cue.text)}</span>`;
+    lastKaraokeKey = sig;
+  }
+  capEl.hidden = false;
 }
 
 function applyPage(lang) {
   curLang = lang === "en" ? "en" : "zh";
+  try { localStorage.setItem("ctc-lang", curLang); } catch {}
   const L = COPY[curLang];
   document.documentElement.lang = curLang === "en" ? "en" : "zh-CN";
   document.title = L.docTitle;
@@ -207,6 +257,13 @@ function applyPage(lang) {
   set("tab-chapters", L.sideTabs.chapters);
   set("tab-transcript", L.sideTabs.transcript);
   set("tab-notes", L.sideTabs.notes);
+  set("whatif-title", curLang === "en" ? "Key moments (direct cues)" : "关键瞬时（直达锚点）");
+
+  const wi = document.getElementById("whatif-list");
+  if (wi) {
+    wi.innerHTML = WHATIFS[curLang].map((w) => `<button type="button" data-key="${w.key}" data-cue="${w.cue}">${escapeHtml(w.label)}</button>`).join("");
+    wi.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => jumpToScene(b.dataset.key, b.dataset.cue)));
+  }
 
   const focusBtn = document.getElementById("btn-focus");
   const isFocus = document.getElementById("lesson-player")?.classList.contains("is-focus");
@@ -225,7 +282,6 @@ function applyPage(lang) {
     dl.innerHTML = L.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   }
 
-  // Restore sub-lang visual select when switching audio lang if user chose "both"
   const subSel = document.getElementById("sub-lang");
   if (subSel && subMode === "both") subSel.value = "both";
 
@@ -245,6 +301,10 @@ function wireSidebarAndFocus() {
       document.querySelectorAll(".side-pane").forEach((p) => p.classList.toggle("active", p.id === `pane-${target}`));
     });
   });
+
+  document.getElementById("chapters")?.addEventListener("click", (ev) => {
+    if (ev.target.closest("button")) hideQuestionModal();
+  }, true);
 
   document.getElementById("tx-search")?.addEventListener("input", (ev) => {
     txQuery = ev.target.value || "";
@@ -266,7 +326,6 @@ function wireSidebarAndFocus() {
     }
   });
 
-  // Intercept "both" subtitle mode cleanly (keep engine working untouched for zh/en/off)
   const subSel = document.getElementById("sub-lang");
   subSel?.addEventListener("change", (ev) => {
     const v = ev.target.value;
@@ -279,7 +338,6 @@ function wireSidebarAndFocus() {
     }
   }, true);
 
-  // Voiced per-option reaction clips for in-film checkpoint choices
   document.getElementById("choices")?.addEventListener("click", (ev) => {
     const btn = ev.target.closest("button");
     if (!btn) return;
@@ -298,6 +356,7 @@ function wireSidebarAndFocus() {
 
 const adapter = {
   renderScene: (scene, time, state, data) => renderScene(scene, time, state, data),
+  renderCaption,
   trialBaseline: () => ({ upperU: 10 }),
   trialBad: (state) => 7 - Number(state.trial?.upperU ?? 10) > 0,
   reportTrial: (state, _scene, data) => {
@@ -316,10 +375,16 @@ const adapter = {
     wireSidebarAndFocus();
   },
   syncBench: (state, scene, data) => {
-    // 1. Live karaoke caption update (cached so zero DOM thrash)
-    updateKaraokeCaption(state, data);
+    const seekEl = document.getElementById("seek");
+    if (seekEl && data.duration > 0) {
+      seekEl.style.setProperty("--prog", `${Math.max(0, Math.min(100, (state.time / data.duration) * 100)).toFixed(2)}%`);
+    }
+    const playEl = document.getElementById("play");
+    if (playEl && engineApi) playEl.classList.toggle("is-playing", Boolean(engineApi.playing));
+    const audioEl = document.getElementById("interactive-audio");
+    const muteEl = document.getElementById("mute");
+    if (muteEl && audioEl) muteEl.classList.toggle("is-muted", Boolean(audioEl.muted));
 
-    // 2. Sync Notes and active transcript highlight on change
     if (scene?.key !== curSceneKey) {
       curSceneKey = scene?.key || "";
       renderNotes(scene);
@@ -335,7 +400,6 @@ const adapter = {
       });
     }
 
-    // 3. Keep trial banner / slider wired cleanly
     const actionBtn = document.getElementById("stage-action");
     if (actionBtn) actionBtn.hidden = Boolean(state.trial) || !scene?.params?.allowTrial;
 
@@ -363,7 +427,7 @@ const adapter = {
       const inp = wrap.querySelector("#trial-u");
       if (inp && Number(inp.value) !== u) inp.value = String(u);
       const valEl = wrap.querySelector("#trial-u-val");
-      if (valEl) valEl.textContent = `U = ${u}`;
+      if (valEl) valEl.textContent = `U = ${val}`;
     }
     desc.textContent = L.trialPrompt;
   },
@@ -391,3 +455,12 @@ const seekParam = Number(params.get("t"));
 if (Number.isFinite(seekParam) && seekParam > 0 && engineApi) {
   setTimeout(() => engineApi.locate(seekParam), 80);
 }
+
+wirePlayerChrome(() => engineApi);
+
+window.addEventListener("message", (e) => {
+  if (e.data && (e.data.type === "ctc-lang" || e.data.type === "lc-lang")) {
+    const next = e.data.lang === "en" ? "en" : "zh";
+    if (next !== curLang) { subMode = next; lastKaraokeKey = ""; engineApi?.setAudioLang?.(next); }
+  }
+});

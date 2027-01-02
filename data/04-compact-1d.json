@@ -14,5 +14,5 @@
   "repoUrl": "https://github.com/Capeur/eda-compaction-module-lab6",
   "author": "Capeur (rebuilt in paper-ink)",
   "license": { "zh": "课程署名改编", "en": "Course attribution" },
-  "stageEmbed": { "src": { "zh": "lessons/04-compact-1d/index.html?lang=zh", "en": "lessons/04-compact-1d/index.html?lang=en" }, "embedCss": "css/unified-embed.css", "minH": 700 }
+  "stageEmbed": { "src": { "zh": "lessons/04-compact-1d/index.html?lang=zh", "en": "lessons/04-compact-1d/index.html?lang=en" }, "embedCss": "css/unified-embed.css?v=10", "minH": 700 }
 }

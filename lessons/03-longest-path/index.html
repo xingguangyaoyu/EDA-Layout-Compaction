@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Layout Compaction 第 5 课 · 最长路径与关键路径松弛</title>
-<link rel="stylesheet" href="css/player.css?v=8">
+<link rel="stylesheet" href="css/player.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main" id="skip-link">跳到正文</a>
@@ -59,24 +59,29 @@
               </div>
             </div>
             <div class="controls">
-              <div class="seek-row">
-                <div class="seek-track-wrap">
-                  <input id="seek" type="range" min="0" max="0" step=".01" value="0" aria-label="讲解进度">
-                  <div class="seek-markers" id="seek-markers" aria-hidden="true"></div>
+                <div class="seek-row">
+                  <div class="seek-track-wrap">
+                    <input id="seek" type="range" min="0" max="0" step=".01" value="0" aria-label="讲解进度">
+                    <div class="seek-markers" id="seek-markers" aria-hidden="true"></div>
+                  </div>
                 </div>
-                <span id="clock">0:00 / 0:00</span>
+                <div class="ctrl-row">
+                  <button id="play" class="icon-btn icon-play" type="button" disabled title="播放 / 暂停">准备中</button>
+                  <span id="clock">0:00 / 0:00</span>
+                  <span class="ctrl-spacer"></span>
+                  <div class="media-cfg-wrap">
+                    <button id="btn-media-cfg" class="icon-btn icon-cc" type="button" aria-expanded="false" aria-controls="media-popover" title="音轨与字幕">音轨与字幕</button>
+                    <div id="media-popover" class="media-popover" hidden>
+                      <label><span id="lbl-speed">倍速</span><select id="speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
+                      <label><span id="lbl-audio-lang">音轨</span><select id="audio-lang"><option value="zh">中文</option><option value="en">English</option></select></label>
+                      <label><span id="lbl-sub-lang">字幕</span><select id="sub-lang"><option value="zh">中文</option><option value="en">English</option><option value="both">双语</option><option value="off">关闭</option></select></label>
+                    </div>
+                  </div>
+                  <button id="mute" class="icon-btn icon-mute" type="button" title="静音">静音</button>
+                  <button id="btn-focus" class="icon-btn icon-focus" type="button" title="收起 / 展开侧栏">专注</button>
+                  <button id="fullscreen" class="icon-btn icon-fs" type="button" title="全屏">全屏</button>
+                </div>
               </div>
-              <div class="ctrl-row">
-                <button id="play" type="button" aria-label="播放讲解" disabled>准备中</button>
-                <label class="ctl"><span id="lbl-speed">速度</span> <select id="speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
-                <label class="ctl"><span id="lbl-audio">音轨</span> <select id="audio-lang"><option value="zh">中文</option><option value="en">English</option></select></label>
-                <label class="ctl"><span id="lbl-sub">字幕</span> <select id="sub-lang"><option value="zh">中文</option><option value="en">English</option><option value="both">双语</option><option value="off">关闭</option></select></label>
-                <span class="ctrl-spacer"></span>
-                <button id="btn-focus" type="button">专注 (F)</button>
-                <button id="mute" type="button">静音</button>
-                <button id="fullscreen" type="button">全屏</button>
-              </div>
-            </div>
             <p id="metrics" class="metrics" role="status"></p>
           </div>
 
@@ -89,6 +94,10 @@
             <div class="side-body">
               <div class="side-pane active" id="pane-chapters">
                 <div class="chapters" id="chapters" aria-label="讲解路线"></div>
+                <div class="whatif-box">
+                  <p class="whatif-title" id="whatif-title"></p>
+                  <div id="whatif-list"></div>
+                </div>
               </div>
               <div class="side-pane" id="pane-transcript">
                 <input type="search" class="tx-search" id="tx-search" placeholder="搜索字幕...">
@@ -112,6 +121,6 @@
   <footer class="wrap"><p class="muted" id="page-colophon"></p></footer>
 </main>
 
-<script type="module" src="js/main.mjs?v=7"></script>
+<script type="module" src="js/main.mjs?v=10"></script>
 </body>
 </html>

@@ -82,6 +82,14 @@ input[type=range]{user-select:none;-webkit-user-select:none}
 .controls select{padding:4px 6px;font-size:12.5px;background:#fff;color:#172b29;border-color:#c3ccc3}
 .controls button{font-size:12.5px;padding:5px 10px;background:#fff;color:#172b29;border-color:#c3ccc3}
 .controls button:hover{background:#edf3ec}
+.controls .icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;font-size:0;line-height:0;overflow:hidden;text-indent:-9999px}
+.controls .icon-btn::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px}
+.whatif-box{margin-top:12px;padding-top:10px;border-top:1px solid #e2e8e0}
+.whatif-title{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#60736d;font-weight:600;margin:0 0 6px 4px}
+#whatif-list{display:grid;gap:2px}
+#whatif-list button{width:100%;text-align:left;border:0;background:transparent;color:#8a4a07;border-radius:6px;padding:6px 8px;font-size:12.5px}
+#whatif-list button::before{content:"↗ ";opacity:.7}
+#whatif-list button:hover{background:#fff8ea}
 #play{min-width:60px;font-weight:600;border-color:#2d685f;color:#1f4438;background:#f4f8f3}
 .metrics{margin:0;padding:0 14px 10px;font-size:12.5px;color:#526e61;background:#fff;min-height:0}
 .metrics:empty{display:none}

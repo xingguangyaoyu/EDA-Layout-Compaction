@@ -1,13 +1,61 @@
-/* Shared embed shim for ALL unified course-lesson-pack lessons inside compaction-studio-v2.
- * Strips duplicate inner topbar/hero so our single canonical topic shell owns header/hero/footer,
- * while keeping our unified paper-ink 960x640 stage, direct-manipulation lab, and quiz intact! */
+/* Shared embed stylesheet (Direction 1 v4: De-Gamified Industrial-Editorial × Physical-Depth Silicon).
+ * Self-contained :root tokens because iframes do NOT inherit parent custom properties. */
+:root {
+  --u-bg: #F2F3F5;
+  --u-paper: #FFFFFF;
+  --u-panel: #F8F9FB;
+  --u-surface: #FFFFFF;
+  --u-subtle: #E6E8EC;
+  --u-wafer: #F4F6F9;
+  --u-ink: #14161A;
+  --u-ink-soft: #434A54;
+  --u-muted: #64748B;
+  --u-line: rgba(20, 22, 26, 0.095);
+  --u-line-soft: rgba(20, 22, 26, 0.055);
+  --u-line-strong: rgba(20, 22, 26, 0.16);
+  --u-yellow: #E6D400;
+  --u-yellow-hi: #F2E205;
+  --u-accent: #165E50;
+  --u-accent-deep: #11473C;
+  --u-accent-soft: rgba(22, 94, 80, 0.09);
+  --u-amber: #8F470A;
+  --u-good: #165E50;
+  --u-good-bg: #EEF7F3;
+  --u-good-line: rgba(22, 94, 80, 0.25);
+  --u-bad: #C92A2A;
+  --u-bad-bg: #FDF2F2;
+  --u-bad-line: rgba(201, 42, 42, 0.24);
+  --u-shadow-stage: 0 1px 2px rgba(15, 23, 42, 0.045), 0 16px 38px -16px rgba(15, 23, 42, 0.12);
+  --u-shadow-pop: 0 4px 12px rgba(15, 23, 42, 0.08), 0 16px 36px -12px rgba(15, 23, 42, 0.16);
+  --u-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --u-sans: "Segoe UI Variable Display", "Noto Sans SC", "PingFang SC", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  --u-serif: var(--u-sans);
+  --u-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Strip inner chrome when embedded */
 html.ctc-embed header.topbar,
 html.ctc-embed section.hero {
   display: none !important;
 }
 html.ctc-embed body {
   background: transparent !important;
+  color: var(--u-ink) !important;
+  font-family: var(--u-sans) !important;
+  margin: 0 !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+html.ctc-embed button:focus-visible,
+html.ctc-embed select:focus-visible,
+html.ctc-embed input:focus-visible,
+html.ctc-embed summary:focus-visible,
+html.ctc-embed a:focus-visible {
+  outline: 2px solid var(--u-accent);
+  outline-offset: 2px;
+}
+
+/* ---------------- Floating Studio Player ---------------- */
 html.ctc-embed #watch.band-dark {
   background: transparent !important;
   padding: 0 !important;
@@ -17,84 +65,1165 @@ html.ctc-embed #watch.band-dark > .wrap {
   max-width: none !important;
   padding: 0 !important;
 }
-html.ctc-embed #lab.wrap,
-html.ctc-embed #quiz-section.wrap {
-  max-width: none !important;
-  padding: 26px 28px !important;
-  margin-top: 24px !important;
-  background: #fcfcf8 !important;
-  border: 1px solid #d7e0d6 !important;
-  border-radius: 14px !important;
-  box-sizing: border-box !important;
-}
-html.ctc-embed #quiz-section.wrap {
-  margin-bottom: 12px !important;
-}
-html.ctc-embed .lab-card {
-  background: #ffffff !important;
-  border-color: #d7e0d6 !important;
-}
-html.ctc-embed .lab-metrics .kpi {
-  background: #ffffff;
-  border: 1px solid #dce3da;
-  border-radius: 7px;
-  padding: 7px 10px;
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 2px;
-}
-html.ctc-embed .lab-metrics .kpi b {
-  font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-  color: #112320;
-}
-html.ctc-embed .lab-metrics .kpi span {
-  font-size: 11px;
-  color: #5c706a;
-}
-html.ctc-embed .lab-metrics .kpi.ok b { color: #1e6b4a; }
-html.ctc-embed .lab-metrics .kpi.bad b { color: #a63a2c; }
-html.ctc-embed .lab-metrics .kpi.warn b { color: #b45309; }
-html.ctc-embed .ctc-embed-stage,
+/* overflow: visible allows #media-popover to float cleanly without clipping */
 html.ctc-embed .player {
-  box-shadow: 0 18px 46px -28px rgba(15, 33, 30, 0.55);
+  background: var(--u-surface) !important;
+  border: 1px solid var(--u-line) !important;
+  border-radius: 6px !important;
+  overflow: visible !important;
+  box-shadow: var(--u-shadow-stage) !important;
 }
-html.ctc-embed .quiz-item {
-  border-top: 1px solid #e6eae2 !important;
-  padding: 14px 0 !important;
+html.ctc-embed .player-grid {
+  border-radius: 6px !important;
 }
-html.ctc-embed .quiz-item:first-child {
-  border-top: 0 !important;
+html.ctc-embed .player-main {
+  border-radius: 6px 0 0 6px !important;
 }
-html.ctc-embed .quiz-opts button {
-  display: block;
+html.ctc-embed .player.is-focus .player-main {
+  border-radius: 6px !important;
+}
+html.ctc-embed .stage-wrap {
+  background: var(--u-wafer) !important;
+  border-radius: 6px 0 0 0 !important;
+  overflow: hidden !important;
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+html.ctc-embed .player.is-focus .stage-wrap {
+  border-radius: 6px 6px 0 0 !important;
+}
+html.ctc-embed .stage-frame {
+  max-width: 820px !important;
+}
+html.ctc-embed #stage {
+  background: #F4F6F9 !important;
+}
+html.ctc-embed .caption {
+  background: linear-gradient(180deg, rgba(244, 246, 249, 0) 0%, rgba(244, 246, 249, 0.94) 40%, rgba(244, 246, 249, 0.99) 100%) !important;
+  color: var(--u-ink) !important;
+}
+html.ctc-embed .caption .kw { color: rgba(20, 22, 26, 0.44) !important; }
+html.ctc-embed .caption .kw.spoken { color: var(--u-ink) !important; }
+html.ctc-embed .caption .cap-sub { color: #475569 !important; }
+
+/* Minimalist Transport Bar */
+html.ctc-embed .controls {
+  position: relative !important;
+  padding: 12px 18px 14px !important;
+  background: var(--u-surface) !important;
+  border-top: 1px solid var(--u-line) !important;
+  border-radius: 0 0 0 6px !important;
+  gap: 10px !important;
+}
+html.ctc-embed .player.is-focus .controls {
+  border-radius: 0 0 6px 6px !important;
+}
+
+/* Custom sleek scrubber with live progress fill */
+html.ctc-embed #seek {
+  -webkit-appearance: none !important;
+  appearance: none !important;
   width: 100%;
-  text-align: left;
-  margin: 7px 0 0;
-  padding: 9px 13px;
-  border: 1px solid #d7e0d6;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #243b36;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+html.ctc-embed #seek::-webkit-slider-runnable-track {
+  height: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--u-ink) var(--prog, 0%), rgba(20, 20, 19, 0.13) var(--prog, 0%));
+}
+html.ctc-embed #seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--u-ink);
+  margin-top: -4.25px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  transition: transform 140ms var(--u-ease);
+}
+html.ctc-embed #seek:hover::-webkit-slider-thumb {
+  transform: scale(1.24);
+}
+html.ctc-embed .seek-dot {
+  width: 7px !important;
+  height: 7px !important;
+  background: #C86442 !important;
+  border: 1.5px solid #FFFFFF !important;
+}
+html.ctc-embed #clock {
+  font-family: var(--u-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 12px !important;
+  color: var(--u-muted) !important;
+  margin-left: 8px;
+}
+
+/* Transport buttons: Obsidian circular Play + crisp 1.5px SF-style vector icons */
+html.ctc-embed .ctrl-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px !important;
+}
+html.ctc-embed .controls .icon-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+  text-indent: -9999px !important;
+  color: var(--u-ink-soft) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  transition: background-color 140ms var(--u-ease), color 140ms var(--u-ease), transform 140ms var(--u-ease) !important;
+}
+html.ctc-embed .controls .icon-btn::before {
+  content: "";
+  position: absolute !important;
+  inset: 0 !important;
+  margin: auto !important;
+  display: block;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: 18px 18px;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: 18px 18px;
+}
+html.ctc-embed .controls .icon-btn:hover {
+  background: rgba(20, 20, 19, 0.06) !important;
+  color: var(--u-ink) !important;
+}
+html.ctc-embed .controls .icon-btn:active {
+  transform: scale(0.94);
+}
+html.ctc-embed .controls .icon-btn.is-active {
+  background: rgba(30, 86, 78, 0.11) !important;
+  color: var(--u-accent-deep) !important;
+}
+
+/* Play / Pause circle (only for Lesson 01 icon-btn; Lessons 02-09 use sleek text button) */
+html.ctc-embed #play:not(.icon-btn) {
+  width: auto !important;
+  min-width: 64px !important;
+  height: 32px !important;
+  padding: 0 14px !important;
+  border-radius: 3px !important;
+  border: 0 !important;
+  border-left: 3px solid var(--u-yellow-hi) !important;
+  background: var(--u-ink) !important;
+  color: #FFFFFF !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22) !important;
+}
+html.ctc-embed #play:not(.icon-btn):hover {
+  background: #262A32 !important;
+}
+html.ctc-embed #play:not(.icon-btn)::before {
+  display: none !important;
+}
+html.ctc-embed #play.icon-btn {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: var(--u-ink) !important;
+  color: var(--u-yellow-hi) !important;
+  padding: 0 !important;
+  min-width: 36px !important;
+  margin-right: 2px !important;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.32);
+}
+html.ctc-embed #play.icon-btn:hover {
+  background: #262A32 !important;
+  color: var(--u-yellow-hi) !important;
+}
+html.ctc-embed #play.icon-btn:disabled {
+  background: var(--u-subtle) !important;
+  color: var(--u-muted) !important;
+  box-shadow: none;
+}
+html.ctc-embed #play.icon-btn::before {
+  width: 14px !important;
+  height: 14px !important;
+  -webkit-mask-size: 14px 14px !important;
+  mask-size: 14px 14px !important;
+  transform: translateX(1.2px) !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2.4l9.8 5.6L4 13.6z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2.4l9.8 5.6L4 13.6z' fill='%23000'/%3E%3C/svg%3E");
+}
+html.ctc-embed #play.icon-btn.is-playing::before {
+  transform: none !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3.5' y='2.5' width='3.2' height='11' rx='1' fill='%23000'/%3E%3Crect x='9.3' y='2.5' width='3.2' height='11' rx='1' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3.5' y='2.5' width='3.2' height='11' rx='1' fill='%23000'/%3E%3Crect x='9.3' y='2.5' width='3.2' height='11' rx='1' fill='%23000'/%3E%3C/svg%3E");
+}
+
+/* CC / Audio & Subtitles popover icon */
+html.ctc-embed #btn-media-cfg::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='5' width='19' height='14' rx='3'/%3E%3Cpath d='M10.2 10.2a2.1 2.1 0 1 0 0 3.6M16.5 10.2a2.1 2.1 0 1 0 0 3.6'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='5' width='19' height='14' rx='3'/%3E%3Cpath d='M10.2 10.2a2.1 2.1 0 1 0 0 3.6M16.5 10.2a2.1 2.1 0 1 0 0 3.6'/%3E%3C/svg%3E");
+}
+/* Speaker / Mute icon */
+html.ctc-embed #mute::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5L6 9H3v6h3l5 4z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18.6 5.8a9 9 0 0 1 0 12.4'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5L6 9H3v6h3l5 4z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18.6 5.8a9 9 0 0 1 0 12.4'/%3E%3C/svg%3E");
+}
+html.ctc-embed #mute.is-muted::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5L6 9H3v6h3l5 4z'/%3E%3Cpath d='M21 9.5l-5 5M16 9.5l5 5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5L6 9H3v6h3l5 4z'/%3E%3Cpath d='M21 9.5l-5 5M16 9.5l5 5'/%3E%3C/svg%3E");
+}
+/* Sidebar / Focus toggle icon */
+html.ctc-embed #btn-focus::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='15' rx='2.8'/%3E%3Cpath d='M15 4.5v15'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='15' rx='2.8'/%3E%3Cpath d='M15 4.5v15'/%3E%3C/svg%3E");
+}
+/* Fullscreen expand / collapse icon */
+html.ctc-embed #fullscreen::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 3.5h-5v5M15.5 3.5h5v5M20.5 15.5v5h-5M3.5 15.5v5h5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 3.5h-5v5M15.5 3.5h5v5M20.5 15.5v5h-5M3.5 15.5v5h5'/%3E%3C/svg%3E");
+}
+html.ctc-embed #fullscreen.is-fs::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5h5v-5M20.5 8.5h-5v-5M15.5 20.5v-5h5M8.5 20.5v-5h-5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5h5v-5M20.5 8.5h-5v-5M15.5 20.5v-5h5M8.5 20.5v-5h-5'/%3E%3C/svg%3E");
+}
+
+/* Apple Frosted Popover for Speed / Audio / Subtitles */
+html.ctc-embed .media-cfg-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+html.ctc-embed #btn-media-cfg[aria-expanded="true"] {
+  background: rgba(20, 23, 21, 0.08) !important;
+  color: var(--u-ink) !important;
+}
+html.ctc-embed .media-popover {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  z-index: 40;
+  min-width: 224px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(20, 23, 21, 0.09);
+  box-shadow: var(--u-shadow-pop);
+  display: grid;
+  gap: 10px;
+}
+html.ctc-embed .media-popover[hidden] {
+  display: none !important;
+}
+html.ctc-embed .media-popover label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--u-ink-soft);
+}
+html.ctc-embed .media-popover select {
+  background: var(--u-subtle) !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  padding: 5px 9px !important;
+  font-size: 12.5px !important;
+  color: var(--u-ink) !important;
+  min-width: 96px;
+}
+
+/* ---------------- Sidebar: Segmented Tabs + Crisp Chapters ---------------- */
+html.ctc-embed .side-panel {
+  background: var(--u-panel) !important;
+  border-left: 1px solid var(--u-line) !important;
+  border-radius: 0 6px 6px 0 !important;
+  overflow: hidden !important;
+  max-height: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+html.ctc-embed .side-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  margin: 12px 12px 6px !important;
+  padding: 3px !important;
+  gap: 2px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: rgba(20, 22, 26, 0.055) !important;
+}
+html.ctc-embed .side-tab {
+  border: 0 !important;
+  border-radius: 2.5px !important;
+  padding: 5px 6px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--u-muted) !important;
+  background: transparent !important;
+  transition: background-color 140ms var(--u-ease), color 140ms var(--u-ease) !important;
+}
+html.ctc-embed .side-tab.active {
+  background: var(--u-surface) !important;
+  color: var(--u-ink) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.09) !important;
+}
+html.ctc-embed .side-body {
+  padding: 6px 12px 14px !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+}
+html.ctc-embed .side-pane.active {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+html.ctc-embed .chapters {
+  gap: 2px !important;
+}
+html.ctc-embed .chapters button {
+  border: 0 !important;
+  border-left: 2.5px solid transparent !important;
+  background: transparent !important;
+  border-radius: 3px !important;
+  padding: 9px 10px !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  color: var(--u-ink-soft) !important;
+  transition: background-color 130ms var(--u-ease), color 130ms var(--u-ease) !important;
+}
+html.ctc-embed .chapters button:hover {
+  background: rgba(20, 22, 26, 0.045) !important;
+  color: var(--u-ink) !important;
+}
+html.ctc-embed .chapters button.on {
+  background: var(--u-surface) !important;
+  color: var(--u-ink) !important;
+  font-weight: 700 !important;
+  border-left-color: var(--u-yellow) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+}
+html.ctc-embed .chapters button .mono,
+html.ctc-embed #transcript button .mono {
+  font-family: var(--u-mono) !important;
+  font-size: 11px !important;
+  color: var(--u-muted) !important;
+  font-variant-numeric: tabular-nums !important;
+  margin-right: 5px;
+}
+
+/* Whisper-quiet what-if jump links (pinned cleanly to bottom of short sidebars) */
+html.ctc-embed .whatif-box {
+  margin-top: auto !important;
+  padding-top: 14px !important;
+  border-top: 1px solid var(--u-line-soft) !important;
+}
+html.ctc-embed .whatif-title {
+  font-size: 11px !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--u-muted) !important;
+  font-weight: 600 !important;
+  margin: 0 0 6px 4px !important;
+}
+html.ctc-embed #whatif-list {
+  display: grid !important;
+  gap: 2px !important;
+}
+html.ctc-embed #whatif-list button {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--u-amber) !important;
+  border-radius: 7px !important;
+  padding: 6px 8px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  transition: background-color 140ms var(--u-ease) !important;
+}
+html.ctc-embed #whatif-list button::before {
+  content: "↗ ";
+  opacity: 0.7;
+}
+html.ctc-embed #whatif-list button:hover {
+  background: rgba(180, 83, 9, 0.08) !important;
+}
+html.ctc-embed #note-box {
+  border: 1px solid var(--u-line) !important;
+  border-radius: 10px !important;
+  background: var(--u-surface) !important;
+  padding: 10px !important;
+  font-size: 13px !important;
+}
+html.ctc-embed .note-stamp-btn {
+  border: 1px solid var(--u-line) !important;
+  background: var(--u-surface) !important;
+  border-radius: 8px !important;
+  color: var(--u-ink-soft) !important;
+}
+
+/* ---------------- Borderless Editorial Lab Section ---------------- */
+html.ctc-embed #lab.wrap {
+  max-width: none !important;
+  padding: 48px 0 12px !important;
+  margin-top: 40px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--u-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html.ctc-embed #lab .eyebrow {
+  font-family: var(--u-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.08em !important;
+  color: var(--u-accent) !important;
+  font-weight: 600 !important;
+}
+html.ctc-embed #lab h2 {
+  font-family: var(--u-serif) !important;
+  font-size: clamp(23px, 2.5vw, 28px) !important;
+  font-weight: 600 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--u-ink) !important;
+  margin: 6px 0 6px !important;
+}
+html.ctc-embed #lab .lead {
+  color: var(--u-muted) !important;
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+  max-width: 78ch !important;
+}
+
+/* Precision Workbench Card (Lessons 01–09) */
+html.ctc-embed .lab-card {
+  margin-top: 20px !important;
+  background: var(--u-surface) !important;
+  border: 1px solid var(--u-line) !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  box-shadow: var(--u-shadow-stage) !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.55fr) 316px !important;
+}
+html.ctc-embed .lab-canvas-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--u-wafer);
+}
+html.ctc-embed .lab-svg-wrap {
+  padding: 16px 18px 10px !important;
+  background: var(--u-wafer) !important;
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+html.ctc-embed .lab-svg-wrap svg {
+  display: block; width: 100%; height: auto;
+}
+html.ctc-embed .lab-grid {
+  display: grid; grid-template-columns: minmax(0, 1.55fr) 300px; gap: 0;
+  margin-top: 20px; background: var(--u-surface);
+  border: 1px solid var(--u-line); border-radius: 6px;
+  box-shadow: var(--u-shadow-stage); overflow: hidden;
+}
+html.ctc-embed .lab-controls {
+  padding: 18px 20px; background: var(--u-panel);
+  border-left: 1px solid var(--u-line);
+  display: grid; gap: 12px; align-content: start;
+}
+html.ctc-embed .lab-controls button {
+  border: 1px solid var(--u-line-strong); background: var(--u-surface); color: var(--u-ink);
+  border-radius: 3px; padding: 7px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+html.ctc-embed .lab-controls button:hover { border-color: var(--u-ink); }
+html.ctc-embed .lab-controls button.is-active {
+  background: var(--u-ink); color: #FFFFFF; border-color: var(--u-ink);
+  border-left: 3px solid var(--u-yellow-hi);
+}
+
+/* Integrated Horizontal HUD Telemetry Strip */
+html.ctc-embed .lab-metrics {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  background: var(--u-surface) !important;
+  border-top: 1px solid var(--u-line-soft) !important;
+  border-radius: 0 !important;
+  padding: 12px 10px !important;
+}
+html.ctc-embed .lab-metrics .kpi,
+html.ctc-embed .lab-metrics .lab-stat {
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 1px solid var(--u-line-soft) !important;
+  border-radius: 0 !important;
+  padding: 2px 14px !important;
+  display: flex !important;
+  flex-direction: column-reverse !important;
+  gap: 2px !important;
+}
+html.ctc-embed .lab-metrics .kpi:first-child,
+html.ctc-embed .lab-metrics .lab-stat:first-child {
+  border-left: 0 !important;
+}
+html.ctc-embed .lab-metrics .kpi b,
+html.ctc-embed .lab-metrics .lab-stat strong {
+  font-family: var(--u-mono) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--u-ink) !important;
+}
+html.ctc-embed .lab-metrics .kpi span,
+html.ctc-embed .lab-metrics .lab-stat span {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: var(--u-muted) !important;
+}
+html.ctc-embed .lab-metrics .kpi.ok b { color: var(--u-good) !important; }
+html.ctc-embed .lab-metrics .kpi.bad b { color: var(--u-bad) !important; }
+
+/* Live inline mathematical substitution strip */
+html.ctc-embed .lab-formula {
+  padding: 9px 18px;
+  border-top: 1px solid var(--u-line-soft);
+  background: #F9F8F4;
+  font-family: var(--u-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--u-ink-soft);
+  white-space: nowrap;
+  overflow-x: auto;
+}
+html.ctc-embed .lab-formula.is-ok { color: var(--u-good); }
+html.ctc-embed .lab-formula.is-bad { color: var(--u-bad); background: #FDF4F2; }
+
+/* Right Inspector Panel */
+html.ctc-embed .lab-side {
+  padding: 20px 22px !important;
+  background: var(--u-surface) !important;
+  border-left: 1px solid var(--u-line-soft) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+}
+html.ctc-embed .lab-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+html.ctc-embed .lab-sec-label {
+  margin: 0 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--u-muted) !important;
+}
+html.ctc-embed .lab-reset-link {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 2px 6px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--u-muted) !important;
   cursor: pointer;
 }
+html.ctc-embed .lab-reset-link:hover {
+  color: var(--u-ink) !important;
+  background: rgba(20, 23, 21, 0.05) !important;
+}
+
+/* Unified v4 controls for ALL labs (01–09): native range & checkbox harmonized */
+html.ctc-embed .lab-side input[type="range"],
+html.ctc-embed .lab-controls input[type="range"],
+html.ctc-embed .ios-range {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 100% !important;
+  height: 18px !important;
+  background: transparent !important;
+  margin: 2px 0 6px !important;
+  cursor: pointer !important;
+  accent-color: var(--u-ink) !important;
+}
+html.ctc-embed .lab-side input[type="range"]::-webkit-slider-runnable-track,
+html.ctc-embed .lab-controls input[type="range"]::-webkit-slider-runnable-track,
+html.ctc-embed .ios-range::-webkit-slider-runnable-track {
+  height: 3.5px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(to right, var(--u-accent) var(--pct, 50%), rgba(20, 22, 26, 0.14) var(--pct, 50%)) !important;
+}
+html.ctc-embed .lab-side input[type="range"]:not(.ios-range)::-webkit-slider-runnable-track,
+html.ctc-embed .lab-controls input[type="range"]:not(.ios-range)::-webkit-slider-runnable-track {
+  background: rgba(20, 22, 26, 0.14) !important;
+}
+html.ctc-embed .lab-side input[type="range"]::-webkit-slider-thumb,
+html.ctc-embed .lab-controls input[type="range"]::-webkit-slider-thumb,
+html.ctc-embed .ios-range::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 15px !important;
+  height: 15px !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  border: 2px solid var(--u-ink) !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22) !important;
+  margin-top: -5.75px !important;
+  transition: transform 140ms var(--u-ease), border-color 140ms var(--u-ease) !important;
+}
+html.ctc-embed .lab-side input[type="range"]:active::-webkit-slider-thumb,
+html.ctc-embed .lab-controls input[type="range"]:active::-webkit-slider-thumb,
+html.ctc-embed .ios-range:active::-webkit-slider-thumb {
+  transform: scale(1.14) !important;
+  border-color: var(--u-accent) !important;
+}
+
+/* Unified pill toggle switches for ALL lab checkboxes */
+html.ctc-embed .lab-side input[type="checkbox"],
+html.ctc-embed .lab-controls input[type="checkbox"],
+html.ctc-embed .ios-switch {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  position: relative !important;
+  width: 34px !important;
+  height: 19px !important;
+  flex: none !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  background: #D4D8DF !important;
+  border: 0 !important;
+  cursor: pointer !important;
+  transition: background-color 170ms var(--u-ease) !important;
+}
+html.ctc-embed .lab-side input[type="checkbox"]::after,
+html.ctc-embed .lab-controls input[type="checkbox"]::after,
+html.ctc-embed .ios-switch::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: 2px !important;
+  width: 15px !important;
+  height: 15px !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.24) !important;
+  transition: transform 170ms var(--u-ease) !important;
+}
+html.ctc-embed .lab-side input[type="checkbox"]:checked,
+html.ctc-embed .lab-controls input[type="checkbox"]:checked,
+html.ctc-embed .ios-switch:checked {
+  background: var(--u-ink) !important;
+}
+html.ctc-embed .lab-side input[type="checkbox"]:checked::after,
+html.ctc-embed .lab-controls input[type="checkbox"]:checked::after,
+html.ctc-embed .ios-switch:checked::after {
+  transform: translateX(15px) !important;
+  background: var(--u-yellow-hi) !important;
+}
+html.ctc-embed .lab-sliders label {
+  font-size: 12.5px !important;
+  color: var(--u-ink-soft) !important;
+  font-weight: 500 !important;
+  justify-content: space-between !important;
+}
+html.ctc-embed .lab-sliders label:has(input[type="checkbox"]) {
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 5px 0 !important;
+  border-bottom: 1px solid var(--u-line-soft) !important;
+  cursor: pointer !important;
+}
+html.ctc-embed .lab-sliders label:has(input[type="checkbox"]):last-of-type {
+  border-bottom: 0 !important;
+}
+html.ctc-embed .lab-side .lab-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  border: 1px solid var(--u-line-soft) !important;
+  border-radius: 4px !important;
+  background: var(--u-panel) !important;
+  padding: 8px 4px !important;
+  gap: 8px 0 !important;
+}
+html.ctc-embed .lab-side .lab-metrics .kpi:nth-child(3) {
+  border-left: 0 !important;
+}
+html.ctc-embed .lab-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+html.ctc-embed .lab-actions button {
+  flex: 1 1 auto !important;
+  min-height: 34px !important;
+  border: 1px solid var(--u-line-strong) !important;
+  border-radius: 3px !important;
+  background: var(--u-surface) !important;
+  color: var(--u-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  padding: 6px 12px !important;
+  cursor: pointer !important;
+  transition: border-color 140ms var(--u-ease), background-color 140ms var(--u-ease) !important;
+}
+html.ctc-embed .lab-actions button:hover {
+  border-color: var(--u-ink) !important;
+  background: var(--u-panel) !important;
+}
+html.ctc-embed .lab-actions button.btn-primary,
+html.ctc-embed .lab-presets button.btn-primary {
+  background: var(--u-ink) !important;
+  color: var(--u-yellow-hi) !important;
+  border-color: var(--u-ink) !important;
+}
+html.ctc-embed .lab-presets button.btn-primary:hover {
+  background: #23272E !important;
+}
+
+/* Compact Apple Segmented Presets */
+html.ctc-embed .lab-presets-wrap {
+  padding-top: 14px;
+  border-top: 1px solid var(--u-line-soft);
+  display: grid;
+  gap: 8px;
+}
+html.ctc-embed .lab-presets {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 3px !important;
+  background: rgba(20, 22, 26, 0.06) !important;
+  padding: 3px !important;
+  border-radius: 4px !important;
+}
+/* 3-item preset bars (e.g. Lesson 05 Base / Pass 1 / Final) stay on one balanced row */
+html.ctc-embed .lab-presets:has(> button:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+/* 5-item preset bars (e.g. Lesson 09 strategies) use a tidy 2-column grid with full-width 1st/last option */
+html.ctc-embed .lab-presets:has(> button:nth-child(5):last-child) > button:last-child {
+  grid-column: 1 / -1 !important;
+}
+html.ctc-embed .lab-presets button {
+  border: 0 !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  color: var(--u-ink-soft) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 6px 6px !important;
+  cursor: pointer !important;
+  transition: background-color 150ms var(--u-ease), color 150ms var(--u-ease), box-shadow 150ms var(--u-ease) !important;
+}
+html.ctc-embed .lab-presets button:hover:not(.is-active):not(.btn-primary) {
+  color: var(--u-ink) !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+}
+html.ctc-embed .lab-presets button.is-active {
+  background: var(--u-ink) !important;
+  color: var(--u-yellow-hi) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16) !important;
+}
+
+/* Subtle inline status line */
+html.ctc-embed .lab-feedback {
+  margin: auto 0 0 !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--u-ink-soft) !important;
+}
+html.ctc-embed .lab-feedback.ok { color: var(--u-good) !important; font-weight: 550 !important; }
+html.ctc-embed .lab-feedback.bad { color: var(--u-bad) !important; font-weight: 550 !important; }
+html.ctc-embed .lab-card.is-mission-lab .lab-feedback {
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border-radius: 4px !important;
+  background: var(--u-panel) !important;
+  border: 1px solid var(--u-line) !important;
+}
+html.ctc-embed .lab-card.is-mission-lab .lab-feedback.ok {
+  background: var(--u-good-bg) !important;
+  border-color: var(--u-good-line) !important;
+  color: var(--u-good) !important;
+  font-weight: 600 !important;
+}
+html.ctc-embed .lab-card.is-mission-lab .lab-feedback.warn {
+  background: #FFF7ED !important;
+  border-color: rgba(180, 83, 9, 0.30) !important;
+  color: var(--u-amber) !important;
+  font-weight: 600 !important;
+}
+html.ctc-embed .lab-card.is-mission-lab .lab-feedback.bad {
+  background: var(--u-bad-bg) !important;
+  border-color: var(--u-bad-line) !important;
+  color: var(--u-bad) !important;
+  font-weight: 600 !important;
+}
+html.ctc-embed .lab-card.is-mission-lab .lab-actions button#lab-verify {
+  background: var(--u-ink) !important;
+  color: var(--u-yellow-hi) !important;
+  border-color: var(--u-ink) !important;
+  width: 100%;
+}
+html.ctc-embed .lab-card.is-mission-lab .lab-actions button#lab-verify:hover {
+  background: #23272E !important;
+}
+html.ctc-embed .lab-card.is-mission-lab .ios-toggle-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  font-size: 12.5px !important;
+  color: var(--u-ink-soft) !important;
+}
+html.ctc-embed .lab-card.is-mission-lab .lab-rule-deck-wrap {
+  display: grid !important;
+  gap: 6px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid var(--u-line-soft) !important;
+}
+html.ctc-embed .lab-card.is-mission-lab .lab-rule-deck {
+  display: grid !important;
+  gap: 5px !important;
+}
+html.ctc-embed .lab-card.is-mission-lab .rule-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  text-align: left !important;
+  border: 1px solid var(--u-line-strong) !important;
+  background: var(--u-surface) !important;
+  border-radius: 4px !important;
+  padding: 6px 9px !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  color: var(--u-ink-soft) !important;
+  cursor: pointer !important;
+}
+html.ctc-embed .lab-card.is-mission-lab .rule-row:hover { border-color: var(--u-ink) !important; }
+html.ctc-embed .lab-card.is-mission-lab .rule-row.is-ok .rule-dot { color: var(--u-good) !important; font-weight: 800 !important; }
+html.ctc-embed .lab-card.is-mission-lab .rule-row.is-bad { background: var(--u-bad-bg) !important; border-color: var(--u-bad-line) !important; color: #9B1C1C !important; }
+html.ctc-embed .lab-card.is-mission-lab .rule-row.is-bad .rule-dot { color: var(--u-bad) !important; font-weight: 800 !important; }
+html.ctc-embed .lab-card.is-mission-lab .rule-row.is-focus { border-color: var(--u-amber) !important; background: #FFFBEB !important; box-shadow: inset 3px 0 0 var(--u-amber) !important; color: var(--u-ink) !important; }
+html.ctc-embed .lab-card.is-mission-lab .rule-dot { font-family: var(--u-mono) !important; width: 14px !important; text-align: center !important; flex: none !important; }
+
+/* Quiet disclosure link below workbench */
+html.ctc-embed .lab-code {
+  margin-top: 14px !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 4px 2px !important;
+}
+html.ctc-embed .lab-code summary {
+  color: var(--u-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+html.ctc-embed .lab-code summary:hover {
+  color: var(--u-ink) !important;
+}
+html.ctc-embed .lab-code pre {
+  background: var(--u-subtle) !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+  font-family: var(--u-mono) !important;
+  font-size: 11.5px !important;
+}
+
+/* ---------------- Anthropic 2-Column Editorial Split Quiz ---------------- */
+html.ctc-embed #quiz-section.wrap {
+  max-width: none !important;
+  padding: 48px 0 16px !important;
+  margin-top: 44px !important;
+  margin-bottom: 8px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--u-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html.ctc-embed .quiz-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 680px);
+  justify-content: space-between;
+  gap: 32px 48px;
+  align-items: start;
+}
+html.ctc-embed .quiz-intro {
+  position: sticky;
+  top: 24px;
+}
+html.ctc-embed .quiz-intro .eyebrow {
+  font-family: var(--u-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.08em !important;
+  color: var(--u-accent) !important;
+  font-weight: 600 !important;
+  margin: 0 0 8px !important;
+}
+html.ctc-embed #quiz-section h2 {
+  font-family: var(--u-serif) !important;
+  font-size: clamp(23px, 2.4vw, 28px) !important;
+  font-weight: 600 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--u-ink) !important;
+  margin: 0 0 8px !important;
+}
+html.ctc-embed #quiz-section .muted {
+  color: var(--u-muted) !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+}
+/* Quiz cards (Direction 1 v4 elevated cards) */
+html.ctc-embed .quiz-item {
+  background: var(--u-surface) !important;
+  border: 1px solid var(--u-line) !important;
+  border-radius: 6px !important;
+  padding: 20px 22px !important;
+  margin: 0 0 14px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 20px -14px rgba(15, 23, 42, 0.08) !important;
+}
+html.ctc-embed .quiz-item:first-child {
+  border-top: 1px solid var(--u-line) !important;
+  padding-top: 20px !important;
+}
+html.ctc-embed .quiz-q {
+  font-family: var(--u-sans) !important;
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.48 !important;
+  color: var(--u-ink) !important;
+  margin: 0 0 12px !important;
+}
+html.ctc-embed .quiz-opts {
+  display: grid !important;
+  gap: 8px !important;
+}
+html.ctc-embed .quiz-opts button,
+html.ctc-embed .quiz-opt {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100%;
+  text-align: left;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  border: 1px solid var(--u-line-strong) !important;
+  border-radius: 3px !important;
+  background: var(--u-panel) !important;
+  color: var(--u-ink-soft) !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  cursor: pointer;
+  transition: border-color 140ms var(--u-ease), background-color 140ms var(--u-ease), color 140ms var(--u-ease) !important;
+}
+html.ctc-embed .quiz-opts button:hover {
+  background: #FFFFFF !important;
+  border-color: var(--u-ink) !important;
+  color: var(--u-ink) !important;
+}
+html.ctc-embed .q-let {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 2px !important;
+  background: var(--u-subtle);
+  font-family: var(--u-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--u-ink-soft);
+}
 html.ctc-embed .quiz-opts button.is-ok {
-  background: #e8f4ed;
-  border-color: #9ccdb4;
-  color: #1e6b4a;
-  font-weight: 600;
+  background: var(--u-good-bg) !important;
+  border-color: var(--u-good-line) !important;
+  color: var(--u-good) !important;
+  font-weight: 550 !important;
+}
+html.ctc-embed .quiz-opts button.is-ok .q-let {
+  background: rgba(26, 104, 71, 0.14);
+  color: var(--u-good);
 }
 html.ctc-embed .quiz-opts button.is-bad {
-  background: #fbece8;
-  border-color: #e3b3a9;
-  color: #a63a2c;
+  background: var(--u-bad-bg) !important;
+  border-color: var(--u-bad-line) !important;
+  color: var(--u-bad) !important;
+}
+html.ctc-embed .quiz-opts button.is-bad .q-let {
+  background: rgba(180, 35, 24, 0.12);
+  color: var(--u-bad);
 }
 html.ctc-embed .quiz-fb {
-  margin: 9px 0 0;
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 13.5px;
+  margin: 12px 0 0 !important;
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
 }
-html.ctc-embed .quiz-fb.ok { background: #e8f4ed; color: #1e6b4a; }
-html.ctc-embed .quiz-fb.bad { background: #fbece8; color: #a63a2c; }
+html.ctc-embed .quiz-fb.ok { background: var(--u-good-bg) !important; color: var(--u-good) !important; }
+html.ctc-embed .quiz-fb.bad { background: var(--u-bad-bg) !important; color: var(--u-bad) !important; }
+html.ctc-embed .quiz-rev { color: var(--u-accent-deep) !important; font-weight: 600; }
+
+/* True Fullscreen Scaling (overrides embed max-width: 820px and hides sidebar) */
+html.ctc-embed .player:fullscreen {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: #14161A !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+html.ctc-embed .player:fullscreen .side-panel {
+  display: none !important;
+}
+html.ctc-embed .player:fullscreen .player-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  border-radius: 0 !important;
+}
+html.ctc-embed .player:fullscreen .player-main {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  border-radius: 0 !important;
+}
+html.ctc-embed .player:fullscreen .stage-wrap {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #14161A !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html.ctc-embed .player:fullscreen .stage-frame {
+  max-width: none !important;
+  width: min(var(--stage-w, 96vw), calc((100vh - 92px) * 1.5)) !important;
+  margin: 0 auto !important;
+}
+html.ctc-embed .player:fullscreen #stage {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 960 / 640 !important;
+}
+html.ctc-embed .player:fullscreen .controls {
+  flex: 0 0 auto !important;
+  border-radius: 0 !important;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 960px) {
+  html.ctc-embed .lab-card,
+  html.ctc-embed .lab-grid {
+    grid-template-columns: 1fr !important;
+  }
+  html.ctc-embed .lab-side,
+  html.ctc-embed .lab-controls {
+    border-left: 0 !important;
+    border-top: 1px solid var(--u-line) !important;
+  }
+  html.ctc-embed .quiz-layout {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  html.ctc-embed .quiz-intro {
+    position: static !important;
+  }
+  html.ctc-embed .player-main {
+    border-radius: 6px 6px 0 0 !important;
+  }
+  html.ctc-embed .stage-wrap {
+    border-radius: 6px 6px 0 0 !important;
+  }
+  html.ctc-embed .controls {
+    border-radius: 0 !important;
+  }
+  html.ctc-embed .side-panel {
+    border-left: 0 !important;
+    border-top: 1px solid var(--u-line) !important;
+    border-radius: 0 0 6px 6px !important;
+  }
+}
+@media (max-width: 640px) {
+  html.ctc-embed .lab-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px 0 !important;
+  }
+  html.ctc-embed .lab-metrics .kpi:nth-child(3) {
+    border-left: 0 !important;
+  }
+  html.ctc-embed .controls {
+    padding: 10px 12px 12px !important;
+  }
+  html.ctc-embed .ctrl-row {
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+  }
+  html.ctc-embed .ctrl-spacer {
+    display: none !important;
+  }
+  html.ctc-embed .controls button {
+    min-height: 36px !important;
+  }
+  html.ctc-embed .controls .icon-btn {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+  }
+  html.ctc-embed .media-popover {
+    right: auto;
+    left: 0;
+  }
+  html.ctc-embed .caption {
+    background: #FCFBFA !important;
+    border-top: 1px solid var(--u-line-soft) !important;
+  }
+  html.ctc-embed #lab.wrap,
+  html.ctc-embed #quiz-section.wrap {
+    padding-top: 32px !important;
+    margin-top: 32px !important;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "00-intro",
+  "num": "00",
+  "mode": "stage-embed",
+  "noLab": true,
+  "noQuiz": true,
+  "kicker": { "zh": "VLSI 物理设计", "en": "VLSI PHYSICAL DESIGN" },
+  "title": { "zh": "版图压缩全景导览与课程路线", "en": "Why Layout Compaction & Course Roadmap" },
+  "goal": {
+    "zh": "一分半钟看懂版图压缩在 VLSI 物理设计流程中的位置、两条硬底线、三层核心算法阶梯与全专题学习路线。",
+    "en": "A concise overview of where compaction sits in the VLSI flow, its two invariants, the three algorithmic pillars, and the 01–09 roadmap."
+  },
+  "byline": { "zh": "Compaction Studio · 专题导览", "en": "Compaction Studio · Topic Overview" },
+  "chips": [],
+  "originUrl": "https://github.com/yongfu-li/eda-learning",
+  "repoUrl": "https://github.com/yongfu-li/eda-learning",
+  "author": "Compaction Studio",
+  "license": { "zh": "课程整合原创", "en": "Original integration" },
+  "stageEmbed": {
+    "src": {
+      "zh": "lessons/00-intro/index.html?lang=zh",
+      "en": "lessons/00-intro/index.html?lang=en"
+    },
+    "embedCss": "css/unified-embed.css?v=10",
+    "minH": 680
+  }
+}

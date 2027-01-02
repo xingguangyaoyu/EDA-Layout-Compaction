@@ -20,7 +20,7 @@
       "zh": "lessons/06-wire-jogs/index.html?lang=zh",
       "en": "lessons/06-wire-jogs/index.html?lang=en"
     },
-    "embedCss": "css/unified-embed.css",
+    "embedCss": "css/unified-embed.css?v=10",
     "minH": 700
   }
 }

@@ -2,25 +2,21 @@
   "id": "01-leaf-spacing",
   "num": "01",
   "mode": "stage-embed",
-  "kicker": { "zh": "试点重制 · 几何与规则", "en": "PILOT REBUILD · GEOMETRY & RULES" },
+  "kicker": { "zh": "几何基础", "en": "GEOMETRY" },
   "title": { "zh": "叶单元、包围盒与间距规则", "en": "Leaf Cells, Bounding Box & Spacing Rules" },
-  "goal": { "zh": "用统一 paper-ink 连续矢量动画看清矩形坐标、2.5D M1 叠层、两种包围盒口径与纵轴投影间距判定。", "en": "Master rectangle coordinates, fused 2.5D M1 layer separation, honest bbox rules, and Y-projection spacing checks." },
-  "byline": { "zh": "统一双语配音 · 讲解思路与叠层视角改编自 muranfei (Lab 02–03)", "en": "Unified bilingual narration · Pedagogy & 2.5D peek adapted from muranfei (Lab 02–03)" },
-  "chips": [
-    { "k": { "zh": "风格", "en": "Style" }, "v": { "zh": "paper-ink 矢量", "en": "paper-ink SVG" } },
-    { "k": { "zh": "音色", "en": "Voices" }, "v": { "zh": "统一双语", "en": "Unified pair" } },
-    { "k": { "zh": "融合", "en": "Fused" }, "v": { "zh": "2.5D 叠层", "en": "2.5D peek" } }
-  ],
+  "goal": { "zh": "用矩形四元组、2.5D 叠层投影、有符号间距与锚点不等式，建立版图压缩的严格几何模型。", "en": "Build a rigorous geometric model using rectangle tuples, 2.5D layer stacks, signed gaps, and anchor inequalities." },
+  "byline": { "zh": "改编自 muranfei (Lab 02–03) · 深度重制版", "en": "Adapted from muranfei (Lab 02–03) · Deep Edition" },
+  "chips": [],
   "originUrl": "https://github.com/muranfei/layout-compaction-labs-02-03",
   "repoUrl": "https://github.com/muranfei/layout-compaction-labs-02-03",
-  "author": "muranfei (rebuilt in paper-ink)",
+  "author": "muranfei",
   "license": { "zh": "课程署名改编", "en": "Course attribution" },
   "stageEmbed": {
     "src": {
       "zh": "lessons/01-leaf-spacing/index.html?lang=zh",
       "en": "lessons/01-leaf-spacing/index.html?lang=en"
     },
-    "embedCss": "css/unified-embed.css",
+    "embedCss": "css/unified-embed.css?v=10",
     "minH": 700
   }
 }

@@ -1,93 +1,82 @@
-import { UI } from "./i18n.mjs";
-
 export const QUIZ = [
   {
-    q: { zh: "1. 在官方 shear_channel_lite(data, x_lo, x_hi, Δy) 中，判定跳过对象的条件是什么？", en: "1. In shear_channel_lite(data, x_lo, x_hi, Δy), when is an object skipped?" },
+    q: { zh: "1. 开区间剪切窗口 [x_lo, x_hi] 移动对象 o 的充要条件是？", en: "1. When does open-interval shear [x_lo, x_hi] move object o?" },
     opts: [
-      { zh: "x1 ≤ x_lo 或 x0 ≥ x_hi（严格开区间）", en: "x1 ≤ x_lo or x0 ≥ x_hi (strict open band)" },
-      { zh: "x1 < x_lo 或 x0 > x_hi（闭区间含端点）", en: "x1 < x_lo or x0 > x_hi (closed band)" },
-      { zh: "只有当对象完全落在窗口内部时才移动", en: "Only objects wholly inside the band move" }
-    ],
-    ans: 0,
-    why: {
-      zh: "源码使用严格开区间：只要与 (x_lo, x_hi) 有正重叠就会移动，恰好相切于端点则跳过。",
-      en: "The reference checks x1 <= x_lo or x0 >= x_hi — touching an endpoint is skipped, any positive overlap moves."
-    },
-    reviewScene: "hit-rule"
-  },
-  {
-    q: { zh: "2. 对 tiny_compact 执行 shear_channel_lite(data, 7, 13, +1)，moved 是什么？", en: "2. Running shear_channel_lite(data, 7, 13, +1) on tiny_compact yields moved = ?" },
-    opts: [
-      { zh: '["B"]', en: '["B"]' },
-      { zh: '["B", "W"]', en: '["B", "W"]' },
-      { zh: '["A", "B", "W"]', en: '["A", "B", "W"]' }
+      { zh: "o.x0 >= x_lo 且 o.x1 <= x_hi", en: "o.x0 >= x_lo and o.x1 <= x_hi" },
+      { zh: "o.x1 > x_lo 且 o.x0 < x_hi", en: "o.x1 > x_lo and o.x0 < x_hi" },
+      { zh: "o.x1 >= x_lo 且 o.x0 <= x_hi", en: "o.x1 >= x_lo and o.x0 <= x_hi" },
     ],
     ans: 1,
-    why: {
-      zh: "导线 W 的横向区间是 [4, 16]，完整跨过 (7, 13)，因此与 B 一起上移到 y = 8。",
-      en: "Wire W spans [4, 16], cutting straight across (7, 13), so it shifts up to y = 8 alongside B."
-    },
-    reviewScene: "wire-surprise"
+    why: { zh: "只有与开区间 (x_lo, x_hi) 存在正长度交集才移动；端点相切严格跳过。", en: "Positive horizontal overlap moves the object; touching edges are skipped." },
+    reviewScene: "open_rule", reviewCue: "showBand",
   },
   {
-    q: { zh: "3. 把窗口取在 [12, 16]（恰贴 B 的右边界 x1=12 与 C 的左边界 x0=16），哪些对象会移动？", en: "3. With band [12, 16] (touching B's x1=12 and C's x0=16), what moves?" },
+    q: { zh: "2. 在 A[0,4]、B[8,12]、C[16,20]、W[4,16] 上执行 [12, 16], Δy=+1，哪些对象移动？", en: "2. On A[0,4], B[8,12], C[16,20], W[4,16], which objects move under [12,16], Δy=+1?" },
     opts: [
-      { zh: "B、W 和 C 全部移动", en: "B, W, and C" },
-      { zh: "只有导线 W 移动", en: "Only wire W" },
-      { zh: "没有任何对象移动", en: "Nothing moves" }
+      { zh: "B, C, W 全部移动", en: "B, C, and W" },
+      { zh: "只有 W 移动", en: "Only W" },
+      { zh: "所有对象都不移动", en: "None" },
     ],
     ans: 1,
-    why: {
-      zh: "因开区间不含端点，B (x1=12) 和 C (x0=16) 均被跳过，只有跨过 [12, 16] 的导线 W 会移动。",
-      en: "Because endpoints are excluded, B (x1=12) and C (x0=16) stay put — only W moves."
-    },
-    reviewScene: "legality"
+    why: { zh: "B.x1=12 与 C.x0=16 均仅相切，严格跳过；只有 W 与 (12,16) 正交叠。", en: "B ends at 12 and C starts at 16 (skipped); only W overlaps (12,16)." },
+    reviewScene: "endpoint_skip", reviewCue: "testEdge",
   },
   {
-    q: { zh: "4. 为什么每次执行 shear_channel_lite 后都必须重新检查间距合法性？", en: "4. Why must legality be re-checked after every shear_channel_lite call?" },
+    q: { zh: "3. 为何窄局部窗口有时会意外抬高顶部导线 W？", en: "3. Why can a narrow local window unexpectedly lift top wire W?" },
     opts: [
-      { zh: "因为函数会随机修改单元宽度", en: "Because it randomly resizes cells" },
-      { zh: "因为刚体平移可能撞上相邻单元或越界，且不会自动插导线弯折", en: "Because rigid shifts may collide, leave bounds, and do not auto-jog wires" },
-      { zh: "因为只移动 X 坐标而 Y 不变", en: "Because only X coordinates change" }
+      { zh: "导线写死在顶层", en: "Wires are pinned globally" },
+      { zh: "判定只看 X 投影，长导线横跨窗口就被整体刚性平移", en: "Pure X-interval overlap moves spanning wires rigidly" },
+      { zh: "d_min 强制推高导线", en: "d_min lifts wires" },
     ],
     ans: 1,
-    why: {
-      zh: "教学版剪切只做刚体纵向平移，不自动校验新间隙或维护连通弯折。",
-      en: "The lite API performs a rigid vertical shift without enforcing spacing or inserting jogs."
-    },
-    reviewScene: "legality"
-  }
+    why: { zh: "纯 X 投影判定会整条拽走横跨窗口的长导线，引发顶轨越界风险。", en: "Spanning wires overlap the window in X and get shifted as rigid bars." },
+    reviewScene: "wire_surprise", reviewCue: "badDrag",
+  },
+  {
+    q: { zh: "4. 在实验版图 P[1,5], Q[6,10], R[7,11], U[14,19], M[2,9] 中，哪个窗口能单独抬升 R？", en: "4. In lab P[1,5], Q[6,10], R[7,11], U[14,19], M[2,9], which window moves ONLY R?" },
+    opts: [
+      { zh: "[8, 12]", en: "[8, 12]" },
+      { zh: "[10, 12]", en: "[10, 12]" },
+      { zh: "[6, 13]", en: "[6, 13]" },
+    ],
+    ans: 1,
+    why: { zh: "[10, 12] 越过 M(9) 与 Q(10)，又停在 U(14) 之前，仅相交 R。", en: "[10, 12] clears M(9) and Q(10) and stops before U(14)." },
+    reviewScene: "lab_handoff", reviewCue: "labPreview",
+  },
+  {
+    q: { zh: "5. R 抬升至 y=[6,8] 后与 P(y=[1,4]) 两轴都分离，P-R 的轴向间距余量应记为？", en: "5. When R rises to y=[6,8] and separates from P(y=[1,4]) on both axes, P-R's axial margin is?" },
+    opts: [
+      { zh: "0", en: "0" },
+      { zh: "N/A（无激活轴向约束）", en: "N/A (no active axial rule)" },
+      { zh: "负数", en: "Negative" },
+    ],
+    ans: 1,
+    why: { zh: "dx>0 且 dy>0 时没有激活的轴向规则，应诚实记为 N/A（null）。", en: "When both dx>0 and dy>0, report N/A (null) honestly." },
+    reviewScene: "why_shear", reviewCue: "showConcept",
+  },
 ];
 
 export function mountQuiz(root, getLang, onReview) {
-  const picked = {};
+  if (!root) return { refresh() {} };
+  const LETTERS = "ABCDEFGH";
   function render() {
-    const lang = getLang();
-    const s = UI[lang] || UI.zh;
-    root.innerHTML = QUIZ.map((item, qi) => {
-      const p = picked[qi];
-      const ok = p === item.ans;
-      return `<div class="quiz-item">
-        <p class="quiz-q">${item.q[lang]}</p>
-        <div class="quiz-opts">
-          ${item.opts.map((op, oi) => {
-            const cls = p === oi ? (oi === item.ans ? "is-ok" : "is-bad") : "";
-            return `<button type="button" class="quiz-opt ${cls}" data-q="${qi}" data-o="${oi}">${op[lang]}</button>`;
-          }).join("")}
-        </div>
-        ${p !== undefined ? `<p class="quiz-why ${ok ? "ok" : "bad"}">${item.why[lang]} <button type="button" class="quiz-review" data-scene="${item.reviewScene}">${s.reviewBtn}</button></p>` : ""}
-      </div>`;
-    }).join("");
-
-    root.querySelectorAll(".quiz-opt").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        picked[Number(btn.dataset.q)] = Number(btn.dataset.o);
-        render();
-      });
-    });
-    root.querySelectorAll(".quiz-review").forEach((btn) => {
-      btn.addEventListener("click", () => onReview(btn.dataset.scene));
+    const lang = getLang(), en = lang === "en";
+    root.innerHTML = QUIZ.map((item, idx) =>
+      `<article class="quiz-item" data-i="${idx}"><p class="quiz-q">${item.q[lang]}</p>` +
+      `<div class="quiz-opts">${item.opts.map((o, j) => `<button type="button" data-j="${j}"><span class="q-let">${LETTERS[j]}</span><span>${o[lang]}</span></button>`).join("")}</div>` +
+      `<p class="quiz-fb" hidden></p></article>`
+    ).join("");
+    root.querySelectorAll(".quiz-item").forEach((art) => {
+      const item = QUIZ[Number(art.dataset.i)], fb = art.querySelector(".quiz-fb");
+      art.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => {
+        const j = Number(btn.dataset.j), ok = j === item.ans;
+        art.querySelectorAll("button").forEach((b, k) => b.className = k === item.ans ? "is-ok" : (k === j ? "is-bad" : ""));
+        fb.hidden = false; fb.className = "quiz-fb " + (ok ? "ok" : "bad");
+        fb.innerHTML = `${ok ? "✓ " : "✗ "}${item.why[lang]} <a href="#watch" class="quiz-rev">${en ? "Review ↗" : "回看讲解 ↗"}</a>`;
+        fb.querySelector(".quiz-rev")?.addEventListener("click", (e) => { e.preventDefault(); onReview?.(item.reviewScene, item.reviewCue); });
+      }));
     });
   }
-  return { render };
+  render();
+  return { refresh: render };
 }

@@ -4,61 +4,57 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Lesson</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d685f'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h14' stroke='%23fcfcf8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/lesson-shell.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314161A'/%3E%3Crect x='22' y='22' width='5' height='5' fill='%23F2E205'/%3E%3Ctext x='14' y='21' text-anchor='middle' font-size='13' font-weight='800' font-family='monospace' fill='%23FFFFFF'%3ELC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/theme.css?v=5">
+  <link rel="stylesheet" href="css/lesson-shell.css?v=5">
 </head>
 <body class="ctc-page">
   <header class="ctc-topbar" id="ctc-topbar">
-    <div class="ctc-topbar-in">
-      <a class="ctc-brand" href="index.html">
-        <span class="glyph" id="tb-badge">C</span>
-        <span class="brand-name" id="tb-brand">Course</span>
-        <em id="tb-sub"></em>
-      </a>
-      <nav class="ctc-topnav" aria-label="Lesson sections">
-        <a href="#ctc-watch" id="jump-watch">01 讲解</a>
-        <a href="#ctc-lab" id="jump-lab" hidden>02 实验</a>
-        <a href="#ctc-quiz" id="jump-quiz" hidden>03 自测</a>
-      </nav>
-      <span class="ctc-topbar-spacer"></span>
+    <div class="ctc-topbar-in ctc-topbar-lesson">
+      <a class="ctc-back-link" id="hub-link" href="index.html">← 目录</a>
       <div class="ctc-pager">
         <a id="pager-prev" href="#" aria-label="Previous lesson">‹</a>
         <select id="lesson-select" aria-label="Select lesson"></select>
         <a id="pager-next" href="#" aria-label="Next lesson">›</a>
       </div>
+      <nav class="ctc-sec-jumps" aria-label="Section navigation">
+        <button type="button" id="jump-watch" data-jump="watch">01 讲解</button>
+        <button type="button" id="jump-lab" data-jump="lab">02 实验</button>
+        <button type="button" id="jump-quiz" data-jump="quiz-section">03 自测</button>
+      </nav>
       <div class="ctc-lang" role="group" aria-label="Language">
         <button type="button" data-lang="zh">中文</button>
         <button type="button" data-lang="en">EN</button>
       </div>
-      <a class="ctc-hub-link" id="hub-link" href="index.html">首页</a>
     </div>
   </header>
 
+  <!-- Wide-screen floating quick navigation rail (hidden below 1340px) -->
+  <aside class="ctc-quick-rail" aria-label="Quick navigation">
+    <a class="ctc-rail-btn" id="rail-hub" href="index.html" title="目录">LC</a>
+    <button type="button" class="ctc-rail-btn" id="rail-menu-btn" aria-expanded="false" aria-controls="rail-drawer" title="切换课程">01</button>
+    <span class="ctc-rail-sep" aria-hidden="true"></span>
+    <button type="button" class="ctc-rail-btn is-active" data-jump="watch" title="讲解">01</button>
+    <button type="button" class="ctc-rail-btn" data-jump="lab" title="实验">02</button>
+    <button type="button" class="ctc-rail-btn" data-jump="quiz-section" title="自测">03</button>
+  </aside>
+  <div class="ctc-rail-drawer" id="rail-drawer" hidden></div>
+
   <main id="ctc-main">
-    <!-- 1. Compact hero band -->
+    <!-- 1. Quiet precision lesson header -->
     <section class="ctc-hero-band">
-      <div class="ctc-wrap ctc-hero">
-        <div class="ctc-hero-copy">
-          <div class="ctc-kicker-row">
-            <span class="ctc-num-pill" id="hero-num">01</span>
-            <p class="ctc-eyebrow" id="hero-kicker"></p>
-          </div>
-          <h1 id="hero-title">Loading...</h1>
-          <p class="ctc-lead" id="hero-goal"></p>
-          <p class="ctc-byline" id="hero-byline"></p>
+      <div class="ctc-wrap ctc-hero-min">
+        <div class="ctc-kicker-row">
+          <span class="ctc-kicker-num" id="hero-num">LESSON 01</span>
+          <span class="ctc-kicker-sep" aria-hidden="true">·</span>
+          <p class="ctc-eyebrow" id="hero-kicker"></p>
         </div>
-        <div class="ctc-hero-side">
-          <div class="ctc-chips" id="hero-chips"></div>
-          <div class="ctc-hero-cta">
-            <a class="ctc-jump-btn" id="hero-lab-btn" href="#ctc-lab" hidden>直达实验 ↓</a>
-            <a class="ctc-ghost-btn" id="hero-origin" href="#" target="_blank" rel="noopener" hidden>原站 ↗</a>
-          </div>
-        </div>
+        <h1 id="hero-title">Loading...</h1>
+        <p class="ctc-lead" id="hero-goal"></p>
       </div>
     </section>
 
-    <!-- 2. Shared dark watch band (locked across ALL lessons via --ctc-stage-a/b) -->
+    <!-- 2. Seamless watch zone -->
     <section class="ctc-band-dark" id="ctc-watch" data-ctc-zone="watch">
       <div class="ctc-wrap">
         <!-- Mode A: native-video unified player -->
@@ -115,14 +111,14 @@
           </div>
         </div>
 
-        <!-- Mode B: stage-embed (real-time canvas / non-MP4 interactive stages only) -->
+        <!-- Mode B: stage-embed -->
         <div class="ctc-embed-stage" id="ctc-stage-box" hidden>
-          <iframe id="ctc-stage-frame" class="ctc-stage-iframe" title="Interactive lesson stage"></iframe>
+          <iframe id="ctc-stage-frame" class="ctc-stage-iframe" title="Interactive lesson stage" allowfullscreen allow="fullscreen"></iframe>
         </div>
       </div>
     </section>
 
-    <!-- 3. Optional compact takeaways card -->
+    <!-- 3. Optional takeaways -->
     <section class="ctc-wrap ctc-section" id="ctc-takeaways-sec" hidden>
       <div class="ctc-panel">
         <div class="ctc-panel-head">
@@ -132,7 +128,7 @@
       </div>
     </section>
 
-    <!-- 4. Unified hands-on lab card (strictly interactive labs, NEVER video players) -->
+    <!-- 4. Optional external lab -->
     <section class="ctc-wrap ctc-section" id="ctc-lab" data-ctc-zone="lab" hidden>
       <div class="ctc-panel ctc-study-lab">
         <div class="ctc-study-head">
@@ -144,7 +140,7 @@
       </div>
     </section>
 
-    <!-- 5. Unified native quiz card (rendered from data/<id>.json) -->
+    <!-- 5. Optional native quiz -->
     <section class="ctc-wrap ctc-section" id="ctc-quiz" data-ctc-zone="quiz" hidden>
       <div class="ctc-panel ctc-study-quiz">
         <div class="ctc-study-head">
@@ -157,7 +153,7 @@
     </section>
   </main>
 
-  <!-- 6. Unified completion & credit footer -->
+  <!-- 6. Quiet editorial footer -->
   <footer class="ctc-foot">
     <div class="ctc-wrap ctc-foot-in">
       <div class="ctc-foot-copy">
@@ -166,13 +162,13 @@
         <p class="ctc-foot-note" id="foot-note"></p>
       </div>
       <div class="ctc-foot-nav">
-        <a id="foot-prev" class="ctc-ghost-btn" href="#">← 上一课</a>
         <a id="foot-hub" class="ctc-ghost-btn" href="index.html">课程目录</a>
-        <a id="foot-next" class="ctc-jump-btn" href="#">下一课 →</a>
+        <a id="foot-prev" class="ctc-ghost-btn" href="#">← 上一课</a>
+        <a id="foot-next" class="ctc-primary-pill ctc-primary-sm" href="#">下一课 →</a>
       </div>
     </div>
   </footer>
 
-  <script src="js/lesson-shell.js"></script>
+  <script src="js/lesson-shell.js?v=6"></script>
 </body>
 </html>

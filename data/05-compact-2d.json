@@ -14,5 +14,5 @@
   "repoUrl": "https://github.com/Su3037/layout-compaction-lesson07-2d",
   "author": "Su3037 (rebuilt in paper-ink)",
   "license": { "zh": "MIT · 署名改编", "en": "MIT · Adapted" },
-  "stageEmbed": { "src": { "zh": "lessons/05-compact-2d/index.html?lang=zh", "en": "lessons/05-compact-2d/index.html?lang=en" }, "embedCss": "css/unified-embed.css", "minH": 700 }
+  "stageEmbed": { "src": { "zh": "lessons/05-compact-2d/index.html?lang=zh", "en": "lessons/05-compact-2d/index.html?lang=en" }, "embedCss": "css/unified-embed.css?v=10", "minH": 700 }
 }

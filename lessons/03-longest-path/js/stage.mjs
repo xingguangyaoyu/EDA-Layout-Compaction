@@ -5,17 +5,17 @@
 import { phaseAt, smooth, interpolate } from "./motion-kit.mjs";
 import { LECTURE_CASE, LAB_CASE, solveLongestPath } from "./model.mjs";
 
-const PAPER = "#fcfcf8";
-const INK = "#172b29";
-const MUTED = "#60736d";
-const GRID = "#e2e6de";
-const RULE = "#c5cec4";
-const TEAL = "#2d685f";
-const TEAL_BG = "#e6eee3";
-const AMBER = "#b45309";
-const AMBER_BG = "#fff7ed";
-const CRIMSON = "#9f1239";
-const CRIMSON_BG = "#fdf2f4";
+const PAPER = "#F4F6F9";
+const INK = "#14161A";
+const MUTED = "#64748B";
+const GRID = "rgba(15,23,42,0.08)";
+const RULE = "rgba(15,23,42,0.22)";
+const TEAL = "#165E50";
+const TEAL_BG = "#E6F5F0";
+const AMBER = "#8F470A";
+const AMBER_BG = "#FDF6E7";
+const CRIMSON = "#C92A2A";
+const CRIMSON_BG = "#FDF2F2";
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const r2 = (n) => Math.round(n * 100) / 100;

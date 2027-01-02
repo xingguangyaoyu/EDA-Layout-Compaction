@@ -15,11 +15,11 @@ const NODE_POS = {
   T: { x: 590, y: 196 },
 };
 
-const TEAL = "#2d685f";
-const AMBER = "#b45309";
-const CRIMSON = "#9f1239";
-const MUTED = "#7b8a84";
-const INK = "#172b29";
+const TEAL = "#165E50";
+const AMBER = "#8F470A";
+const CRIMSON = "#C92A2A";
+const MUTED = "#64748B";
+const INK = "#14161A";
 
 export function mountLab(container) {
   const state = {
@@ -63,8 +63,8 @@ export function mountLab(container) {
       <marker id="lm-ok" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0,0.6 L6.5,3.5 L0,6.4 Z" fill="${TEAL}"/></marker>
     </defs>`;
 
-    // Full-area blank click target
-    out += `<rect class="lab-blank" data-blank="1" x="0" y="0" width="680" height="410" fill="transparent"/>`;
+    // Full-area crisp wafer background & blank click target
+    out += `<rect class="lab-blank" data-blank="1" x="0" y="0" width="680" height="410" fill="#F4F6F9"/>`;
 
     // Mini width gauge at top of SVG
     const barW = Math.min(260, res.width * 9);
@@ -104,7 +104,7 @@ export function mountLab(container) {
       out += `<g class="lab-edge-group" data-edge="${e.id}" role="button" tabindex="0" aria-label="Edge ${e.u} to ${e.v}">
         <line class="lab-edge-hit" x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="transparent" stroke-width="26"/>
         <line class="lab-edge-line" x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${stroke}" stroke-width="${sw}" ${dash ? `stroke-dasharray="${dash}"` : ""} marker-end="url(#${mk})"/>
-        <rect class="lab-pill-bg" x="${mx - pillW / 2}" y="${my - 12}" width="${pillW}" height="24" rx="6" fill="#fcfcf8" stroke="${stroke}" stroke-width="${applied || picked ? 2 : 1.2}"/>
+        <rect class="lab-pill-bg" x="${mx - pillW / 2}" y="${my - 12}" width="${pillW}" height="24" rx="3" fill="#FFFFFF" stroke="${stroke}" stroke-width="${applied || picked ? 2 : 1.2}"/>
         <text x="${mx}" y="${my + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${stroke === MUTED ? INK : stroke}" style="font-variant-numeric:tabular-nums">${pillText}</text>
       </g>`;
     }
